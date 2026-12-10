@@ -1,0 +1,18 @@
+trigger:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - task: UseDotNet@2
+    displayName: Use .NET 10 SDK
+    inputs:
+      packageType: sdk
+      version: 10.x
+
+  - script: dotnet restore GuiaSimRacing.slnx
+    displayName: Restore solution
+
+  - script: dotnet build GuiaSimRacing.slnx --configuration Release --no-restore
+    displayName: Build solution

@@ -1,0 +1,6 @@
+@GuiaSimRacing.Api_HostAddress = http://localhost:5240
+
+GET {{GuiaSimRacing.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

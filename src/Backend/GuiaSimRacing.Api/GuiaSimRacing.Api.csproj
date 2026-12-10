@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.*" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\GuiaSimRacing.Communication\GuiaSimRacing.Communication.csproj" />
+    <ProjectReference Include="..\..\Shared\GuiaSimRacing.Exception\GuiaSimRacing.Exception.csproj" />
+    <ProjectReference Include="..\GuiaSimRacing.Application\GuiaSimRacing.Application.csproj" />
+    <ProjectReference Include="..\GuiaSimRacing.Infrastructure\GuiaSimRacing.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

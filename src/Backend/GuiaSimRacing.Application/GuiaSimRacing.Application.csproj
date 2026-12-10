@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\GuiaSimRacing.Communication\GuiaSimRacing.Communication.csproj" />
+    <ProjectReference Include="..\..\Shared\GuiaSimRacing.Exception\GuiaSimRacing.Exception.csproj" />
+    <ProjectReference Include="..\GuiaSimRacing.Domain\GuiaSimRacing.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
