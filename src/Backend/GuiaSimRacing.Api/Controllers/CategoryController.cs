@@ -1,6 +1,8 @@
 using Asp.Versioning;
+using GuiaSimRacing.Application.UseCases.Categories.Delete;
 using GuiaSimRacing.Application.UseCases.Categories.GetAll;
 using GuiaSimRacing.Application.UseCases.Categories.Register;
+using GuiaSimRacing.Application.UseCases.Categories.Update;
 using GuiaSimRacing.Communication.Requests;
 using GuiaSimRacing.Communication.Responses;
 using Microsoft.AspNetCore.Mvc;
@@ -37,5 +39,37 @@ public class CategoryController : ControllerBase
         var result = await useCase.Execute(request);
 
         return Created(string.Empty, result);
+    }
+
+    /// <summary>
+    /// Renomeia a categoria.
+    /// </summary>
+    [HttpPut("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Update(
+        [FromServices] IUpdateCategoryUseCase useCase,
+        [FromRoute] Guid id,
+        [FromBody] RequestCategoryJson request)
+    {
+        await useCase.Execute(id, request);
+
+        return NoContent();
+    }
+
+    /// <summary>
+    /// Exclui a categoria. Os produtos continuam existindo, apenas deixam de estar nela.
+    /// </summary>
+    [HttpDelete("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Delete(
+        [FromServices] IDeleteCategoryUseCase useCase,
+        [FromRoute] Guid id)
+    {
+        await useCase.Execute(id);
+
+        return NoContent();
     }
 }

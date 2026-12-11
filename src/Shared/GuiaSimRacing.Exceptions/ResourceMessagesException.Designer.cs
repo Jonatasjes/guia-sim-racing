@@ -159,5 +159,14 @@ namespace GuiaSimRacing.Exceptions {
                 return ResourceManager.GetString("CATEGORIES_NOT_FOUND", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Categoria não encontrada..
+        /// </summary>
+        public static string CATEGORY_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("CATEGORY_NOT_FOUND", resourceCulture);
+            }
+        }
     }
 }

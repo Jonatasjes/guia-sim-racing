@@ -15,6 +15,20 @@ Accept: application/json
 
 ###
 
+PUT {{GuiaSimRacing.Api_HostAddress}}/api/v1/categories/{{categoryId}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Volantes e bases"
+}
+
+###
+
+DELETE {{GuiaSimRacing.Api_HostAddress}}/api/v1/categories/{{categoryId}}
+
+###
+
 POST {{GuiaSimRacing.Api_HostAddress}}/api/v1/products
 Content-Type: application/json
 Accept: application/json
