@@ -1,14 +1,18 @@
 <Solution>
   <Folder Name="/src/" />
   <Folder Name="/src/Backend/">
+    <Project Path="src/Backend/GuiaSimRacing.Api/GuiaSimRacing.Api.csproj" />
     <Project Path="src/Backend/GuiaSimRacing.Application/GuiaSimRacing.Application.csproj" />
     <Project Path="src/Backend/GuiaSimRacing.Domain/GuiaSimRacing.Domain.csproj" />
     <Project Path="src/Backend/GuiaSimRacing.Infrastructure/GuiaSimRacing.Infrastructure.csproj" />
-    <Project Path="src/Backend/GuiaSimRacing.Api/GuiaSimRacing.Api.csproj" />
   </Folder>
   <Folder Name="/src/Shared/">
     <Project Path="src/Shared/GuiaSimRacing.Communication/GuiaSimRacing.Communication.csproj" />
-    <Project Path="src/Shared/GuiaSimRacing.Exception/GuiaSimRacing.Exception.csproj" />
+    <Project Path="src/Shared/GuiaSimRacing.Exceptions/GuiaSimRacing.Exceptions.csproj" />
   </Folder>
-  <Folder Name="/tests/" />
+  <Folder Name="/tests/">
+    <File Path="tests/coverlet.runsettings" />
+    <Project Path="tests/CommonTestUtilities/CommonTestUtilities.csproj" />
+    <Project Path="tests/Validators.Tests/Validators.Tests.csproj" />
+  </Folder>
 </Solution>

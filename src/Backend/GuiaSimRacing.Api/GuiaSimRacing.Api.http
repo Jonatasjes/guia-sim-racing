@@ -1,6 +1,38 @@
 @GuiaSimRacing.Api_HostAddress = http://localhost:5240
 
-GET {{GuiaSimRacing.Api_HostAddress}}/weatherforecast/
+POST {{GuiaSimRacing.Api_HostAddress}}/api/v1/categories
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Volantes"
+}
+
+###
+
+GET {{GuiaSimRacing.Api_HostAddress}}/api/v1/categories
+Accept: application/json
+
+###
+
+POST {{GuiaSimRacing.Api_HostAddress}}/api/v1/products
+Content-Type: application/json
+Accept: application/json
+Accept-Language: pt-BR
+
+{
+  "name": "Volante de corrida",
+  "brand": "Logitech",
+  "model": "G923",
+  "tier": "Intermediate",
+  "reviewContent": "Volante com force feedback para começar no sim racing.",
+  "youtubeUrl": "https://www.youtube.com/watch?v=example",
+  "categoryIds": ["{{categoryId}}"]
+}
+
+###
+
+GET {{GuiaSimRacing.Api_HostAddress}}/api/v1/products/{{id}}
 Accept: application/json
 
 ###

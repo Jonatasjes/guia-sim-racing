@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="NAME_REQUIRED" xml:space="preserve">
+    <value>Nome é obrigatório.</value>
+  </data>
+  <data name="PRODUCT_NAME_MAX_LENGTH" xml:space="preserve">
+    <value>O nome do produto aceita no máximo 200 caracteres.</value>
+  </data>
+  <data name="PRODUCT_BRAND_MAX_LENGTH" xml:space="preserve">
+    <value>A marca aceita no máximo 100 caracteres.</value>
+  </data>
+  <data name="PRODUCT_MODEL_MAX_LENGTH" xml:space="preserve">
+    <value>O modelo aceita no máximo 150 caracteres.</value>
+  </data>
+  <data name="PRODUCT_TIER_INVALID" xml:space="preserve">
+    <value>Tier deve ser Entry, Intermediate ou Professional.</value>
+  </data>
+  <data name="PRODUCT_YOUTUBE_URL_INVALID" xml:space="preserve">
+    <value>Informe uma URL válida usando HTTP ou HTTPS.</value>
+  </data>
+  <data name="PRODUCT_NOT_FOUND" xml:space="preserve">
+    <value>Produto não encontrado.</value>
+  </data>
+  <data name="UNKNOWN_ERROR" xml:space="preserve">
+    <value>Erro desconhecido.</value>
+  </data>
+  <data name="CATEGORY_NAME_MAX_LENGTH" xml:space="preserve">
+    <value>O nome da categoria aceita no máximo 100 caracteres.</value>
+  </data>
+  <data name="CATEGORY_ALREADY_EXISTS" xml:space="preserve">
+    <value>Já existe uma categoria com esse nome.</value>
+  </data>
+  <data name="CATEGORIES_NOT_FOUND" xml:space="preserve">
+    <value>Uma ou mais categorias não foram encontradas.</value>
+  </data>
+</root>

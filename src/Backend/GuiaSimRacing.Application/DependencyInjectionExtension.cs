@@ -1,0 +1,26 @@
+using GuiaSimRacing.Application.UseCases.Categories.GetAll;
+using GuiaSimRacing.Application.UseCases.Categories.Register;
+using GuiaSimRacing.Application.UseCases.Products.GetById;
+using GuiaSimRacing.Application.UseCases.Products.Register;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace GuiaSimRacing.Application;
+
+public static class DependencyInjectionExtension
+{
+    public static IServiceCollection AddApplication(this IServiceCollection services)
+    {
+        services.AddUseCases();
+
+        return services;
+    }
+
+    private static void AddUseCases(this IServiceCollection services)
+    {
+        services.AddScoped<IRegisterProductUseCase, RegisterProductUseCase>();
+        services.AddScoped<IGetProductByIdUseCase, GetProductByIdUseCase>();
+
+        services.AddScoped<IRegisterCategoryUseCase, RegisterCategoryUseCase>();
+        services.AddScoped<IGetAllCategoriesUseCase, GetAllCategoriesUseCase>();
+    }
+}

@@ -16,3 +16,17 @@ steps:
 
   - script: dotnet build GuiaSimRacing.slnx --configuration Release --no-restore
     displayName: Build solution
+
+  - task: DotNetCoreCLI@2
+    displayName: Test
+    inputs:
+      command: test
+      projects: GuiaSimRacing.slnx
+      publishTestResults: true
+      arguments: '--configuration Release --no-build --settings tests/coverlet.runsettings'
+
+  - task: PublishCodeCoverageResults@2
+    displayName: Publish code coverage
+    inputs:
+      codeCoverageTool: Cobertura
+      summaryFileLocation: '$(Agent.TempDirectory)/**/coverage.cobertura.xml'
