@@ -15,6 +15,7 @@ public class RequestProductJsonBuilder
             .RuleFor(request => request.Tier, f => f.PickRandom<ProductTier>())
             .RuleFor(request => request.ReviewContent, f => f.Lorem.Paragraph())
             .RuleFor(request => request.YoutubeUrl, f => $"https://www.youtube.com/watch?v={f.Random.AlphaNumeric(11)}")
+            .RuleFor(request => request.ImageUrl, f => f.Image.PicsumUrl())
             .RuleFor(request => request.CategoryIds, f => [Guid.NewGuid(), Guid.NewGuid()]);
     }
 }

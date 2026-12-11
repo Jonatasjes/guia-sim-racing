@@ -104,7 +104,7 @@ public class ProductController : ControllerBase
 
     /// <summary>
     /// Altera só os campos enviados. Campo ausente ou null mantém o valor atual;
-    /// string vazia em brand, model, reviewContent ou youtubeUrl limpa o campo;
+    /// string vazia em brand, model, reviewContent, youtubeUrl ou imageUrl limpa o campo;
     /// categoryIds vazio remove todas as categorias.
     /// </summary>
     [HttpPatch("{id}")]

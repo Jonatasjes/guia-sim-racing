@@ -9,5 +9,6 @@ public class ResponseProductSummaryJson
     public string? Brand { get; set; }
     public string? Model { get; set; }
     public ProductTier Tier { get; set; }
+    public string? ImageUrl { get; set; }
     public List<ResponseCategoryJson> Categories { get; set; } = [];
 }

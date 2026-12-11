@@ -26,6 +26,12 @@ public class ProductValidator : AbstractValidator<RequestProductJson>
             RuleFor(product => product.YoutubeUrl)
                 .Must(BeAValidHttpUrl).WithMessage(ResourceMessagesException.PRODUCT_YOUTUBE_URL_INVALID);
         });
+
+        When(product => string.IsNullOrWhiteSpace(product.ImageUrl) == false, () =>
+        {
+            RuleFor(product => product.ImageUrl)
+                .Must(BeAValidHttpUrl).WithMessage(ResourceMessagesException.PRODUCT_IMAGE_URL_INVALID);
+        });
     }
 
     private static bool BeAValidHttpUrl(string? url)

@@ -10,5 +10,6 @@ public class Product : EntityBase
     public ProductTier Tier { get; set; }
     public string? ReviewContent { get; set; }
     public string? YoutubeUrl { get; set; }
+    public string? ImageUrl { get; set; }
     public ICollection<Category> Categories { get; set; } = [];
 }

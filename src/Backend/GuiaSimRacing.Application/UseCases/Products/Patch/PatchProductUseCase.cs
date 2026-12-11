@@ -40,6 +40,7 @@ public class PatchProductUseCase : IPatchProductUseCase
             Tier = request.Tier ?? (Communication.Enums.ProductTier)product.Tier,
             ReviewContent = request.ReviewContent ?? product.ReviewContent,
             YoutubeUrl = request.YoutubeUrl ?? product.YoutubeUrl,
+            ImageUrl = request.ImageUrl ?? product.ImageUrl,
             CategoryIds = request.CategoryIds ?? product.Categories.Select(category => category.Id).ToList()
         };
 

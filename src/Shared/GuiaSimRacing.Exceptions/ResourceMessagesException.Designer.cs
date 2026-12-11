@@ -168,5 +168,14 @@ namespace GuiaSimRacing.Exceptions {
                 return ResourceManager.GetString("CATEGORY_NOT_FOUND", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Informe uma URL de imagem válida usando HTTP ou HTTPS..
+        /// </summary>
+        public static string PRODUCT_IMAGE_URL_INVALID {
+            get {
+                return ResourceManager.GetString("PRODUCT_IMAGE_URL_INVALID", resourceCulture);
+            }
+        }
     }
 }

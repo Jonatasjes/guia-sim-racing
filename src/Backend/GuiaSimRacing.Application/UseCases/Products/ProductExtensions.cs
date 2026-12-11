@@ -18,6 +18,7 @@ internal static class ProductExtensions
         product.Tier = (Domain.Enums.ProductTier)request.Tier;
         product.ReviewContent = NullIfEmpty(request.ReviewContent);
         product.YoutubeUrl = NullIfEmpty(request.YoutubeUrl);
+        product.ImageUrl = NullIfEmpty(request.ImageUrl);
 
         product.Categories.Clear();
 

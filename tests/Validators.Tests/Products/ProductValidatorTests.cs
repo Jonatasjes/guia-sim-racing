@@ -31,6 +31,7 @@ public class ProductValidatorTests
         request.CategoryIds = [];
         request.ReviewContent = null;
         request.YoutubeUrl = null;
+        request.ImageUrl = null;
 
         var result = validator.Validate(request);
 
@@ -161,6 +162,24 @@ public class ProductValidatorTests
         {
             errors.Count.ShouldBe(1);
             errors.ShouldContain(e => e.ErrorMessage.Equals(ResourceMessagesException.PRODUCT_YOUTUBE_URL_INVALID));
+        });
+    }
+
+    [Fact]
+    public void Validate_ShouldHaveError_WhenImageUrlIsNotAUrl()
+    {
+        var validator = new ProductValidator();
+
+        var request = RequestProductJsonBuilder.Build();
+        request.ImageUrl = "not a url";
+
+        var result = validator.Validate(request);
+
+        result.IsValid.ShouldBeFalse();
+        result.Errors.ShouldSatisfyAllConditions(errors =>
+        {
+            errors.Count.ShouldBe(1);
+            errors.ShouldContain(e => e.ErrorMessage.Equals(ResourceMessagesException.PRODUCT_IMAGE_URL_INVALID));
         });
     }
 }

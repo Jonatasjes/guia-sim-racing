@@ -41,6 +41,7 @@ Accept-Language: pt-BR
   "tier": "Intermediate",
   "reviewContent": "Volante com force feedback para começar no sim racing.",
   "youtubeUrl": "https://www.youtube.com/watch?v=example",
+  "imageUrl": "https://example.com/images/g923.webp",
   "categoryIds": ["{{categoryId}}"]
 }
 
@@ -79,6 +80,7 @@ Accept: application/json
   "tier": "Intermediate",
   "reviewContent": "Review completa atualizada.",
   "youtubeUrl": "https://www.youtube.com/watch?v=example",
+  "imageUrl": "https://example.com/images/g923.webp",
   "categoryIds": ["{{categoryId}}"]
 }
 

@@ -77,4 +77,7 @@
   <data name="CATEGORY_NOT_FOUND" xml:space="preserve">
     <value>Categoria não encontrada.</value>
   </data>
+  <data name="PRODUCT_IMAGE_URL_INVALID" xml:space="preserve">
+    <value>Informe uma URL de imagem válida usando HTTP ou HTTPS.</value>
+  </data>
 </root>

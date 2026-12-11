@@ -10,5 +10,6 @@ public class RequestProductJson
     public ProductTier Tier { get; set; }
     public string? ReviewContent { get; set; }
     public string? YoutubeUrl { get; set; }
+    public string? ImageUrl { get; set; }
     public List<Guid> CategoryIds { get; set; } = [];
 }
