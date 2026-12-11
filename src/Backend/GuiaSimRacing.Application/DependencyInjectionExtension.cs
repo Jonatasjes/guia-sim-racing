@@ -1,5 +1,6 @@
 using GuiaSimRacing.Application.UseCases.Categories.GetAll;
 using GuiaSimRacing.Application.UseCases.Categories.Register;
+using GuiaSimRacing.Application.UseCases.Products.GetAll;
 using GuiaSimRacing.Application.UseCases.Products.GetById;
 using GuiaSimRacing.Application.UseCases.Products.Patch;
 using GuiaSimRacing.Application.UseCases.Products.Register;
@@ -20,6 +21,7 @@ public static class DependencyInjectionExtension
     private static void AddUseCases(this IServiceCollection services)
     {
         services.AddScoped<IRegisterProductUseCase, RegisterProductUseCase>();
+        services.AddScoped<IGetAllProductsUseCase, GetAllProductsUseCase>();
         services.AddScoped<IGetProductByIdUseCase, GetProductByIdUseCase>();
         services.AddScoped<IUpdateProductUseCase, UpdateProductUseCase>();
         services.AddScoped<IPatchProductUseCase, PatchProductUseCase>();

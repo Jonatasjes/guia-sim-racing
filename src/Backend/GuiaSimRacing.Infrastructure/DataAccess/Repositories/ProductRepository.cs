@@ -23,6 +23,22 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
             .FirstOrDefaultAsync(product => product.Id == id);
     }
 
+    public async Task<(int TotalCount, List<Product> Items)> GetAll(int page, int pageSize)
+    {
+        var totalCount = await _dbContext.Products.CountAsync();
+
+        var items = await _dbContext.Products
+            .AsNoTracking()
+            .Include(product => product.Categories.OrderBy(category => category.Name))
+            .OrderBy(product => product.Name)
+            .ThenBy(product => product.Id)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync();
+
+        return (totalCount, items);
+    }
+
     async Task<Product?> IProductUpdateOnlyRepository.GetById(Guid id)
     {
         return await _dbContext.Products

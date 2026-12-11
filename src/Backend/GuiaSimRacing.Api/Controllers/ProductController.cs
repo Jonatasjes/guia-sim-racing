@@ -1,4 +1,5 @@
 using Asp.Versioning;
+using GuiaSimRacing.Application.UseCases.Products.GetAll;
 using GuiaSimRacing.Application.UseCases.Products.GetById;
 using GuiaSimRacing.Application.UseCases.Products.Patch;
 using GuiaSimRacing.Application.UseCases.Products.Register;
@@ -14,6 +15,23 @@ namespace GuiaSimRacing.Api.Controllers;
 [ApiController]
 public class ProductController : ControllerBase
 {
+    /// <summary>
+    /// Lista os produtos em ordem alfabética, de forma paginada.
+    /// </summary>
+    /// <param name="page">Página atual, começando em 1.</param>
+    /// <param name="pageSize">Quantidade de produtos por página (máximo 100).</param>
+    [HttpGet]
+    [ProducesResponseType(typeof(ResponseListPaginatedJson<ResponseProductSummaryJson>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetAll(
+        [FromServices] IGetAllProductsUseCase useCase,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 10)
+    {
+        var result = await useCase.Execute(page, pageSize);
+
+        return Ok(result);
+    }
+
     /// <summary>
     /// Busca um produto pelo id.
     /// </summary>
