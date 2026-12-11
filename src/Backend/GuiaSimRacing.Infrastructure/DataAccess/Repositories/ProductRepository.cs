@@ -16,6 +16,16 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
 
     public async Task Add(Product product) => await _dbContext.Products.AddAsync(product);
 
+    public async Task<bool> DeleteById(Guid id)
+    {
+        var rows = await _dbContext
+            .Products
+            .Where(product => product.Id == id)
+            .ExecuteDeleteAsync();
+
+        return rows > 0;
+    }
+
     async Task<Product?> IProductReadOnlyRepository.GetById(Guid id)
     {
         return await _dbContext.Products

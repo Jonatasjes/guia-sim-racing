@@ -79,3 +79,7 @@ Accept: application/json
 }
 
 ###
+
+DELETE {{GuiaSimRacing.Api_HostAddress}}/api/v1/products/{{id}}
+
+###
