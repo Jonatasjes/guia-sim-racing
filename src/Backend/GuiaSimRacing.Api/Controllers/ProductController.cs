@@ -1,5 +1,5 @@
 using Asp.Versioning;
-using GuiaSimRacing.Application.UseCases.Products.GetAll;
+using GuiaSimRacing.Application.UseCases.Products.Filter;
 using GuiaSimRacing.Application.UseCases.Products.GetById;
 using GuiaSimRacing.Application.UseCases.Products.Patch;
 using GuiaSimRacing.Application.UseCases.Products.Register;
@@ -16,18 +16,37 @@ namespace GuiaSimRacing.Api.Controllers;
 public class ProductController : ControllerBase
 {
     /// <summary>
-    /// Lista os produtos em ordem alfabética, de forma paginada.
+    /// Lista todos os produtos em ordem alfabética, de forma paginada.
     /// </summary>
     /// <param name="page">Página atual, começando em 1.</param>
     /// <param name="pageSize">Quantidade de produtos por página (máximo 100).</param>
     [HttpGet]
     [ProducesResponseType(typeof(ResponseListPaginatedJson<ResponseProductSummaryJson>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetAll(
-        [FromServices] IGetAllProductsUseCase useCase,
+        [FromServices] IFilterProductsUseCase useCase,
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 10)
     {
-        var result = await useCase.Execute(page, pageSize);
+        var result = await useCase.Execute(page, pageSize, null);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Filtra os produtos, em ordem alfabética e de forma paginada.
+    /// Filtros não enviados (ou listas vazias) não restringem o resultado.
+    /// </summary>
+    /// <param name="page">Página atual, começando em 1.</param>
+    /// <param name="pageSize">Quantidade de produtos por página (máximo 100).</param>
+    [HttpPost("filter")]
+    [ProducesResponseType(typeof(ResponseListPaginatedJson<ResponseProductSummaryJson>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> Filter(
+        [FromServices] IFilterProductsUseCase useCase,
+        [FromBody] RequestFilterProductJson? filter,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 10)
+    {
+        var result = await useCase.Execute(page, pageSize, filter);
 
         return Ok(result);
     }

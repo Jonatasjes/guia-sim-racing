@@ -1,3 +1,4 @@
+using GuiaSimRacing.Domain.Dtos;
 using GuiaSimRacing.Domain.Entities;
 using GuiaSimRacing.Domain.Repositories.Product;
 using Microsoft.EntityFrameworkCore;
@@ -23,12 +24,32 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
             .FirstOrDefaultAsync(product => product.Id == id);
     }
 
-    public async Task<(int TotalCount, List<Product> Items)> GetAll(int page, int pageSize)
+    public async Task<(int TotalCount, List<Product> Items)> Filter(int page, int pageSize, ProductFilterDto? filter)
     {
-        var totalCount = await _dbContext.Products.CountAsync();
+        var query = _dbContext.Products.AsNoTracking();
 
-        var items = await _dbContext.Products
-            .AsNoTracking()
+        if (filter is not null)
+        {
+            if (string.IsNullOrWhiteSpace(filter.Search) == false)
+            {
+                var pattern = $"%{EscapeLikePattern(filter.Search.Trim())}%";
+
+                query = query.Where(product =>
+                    EF.Functions.ILike(product.Name, pattern) ||
+                    (product.Brand != null && EF.Functions.ILike(product.Brand, pattern)) ||
+                    (product.Model != null && EF.Functions.ILike(product.Model, pattern)));
+            }
+
+            if (filter.Tiers is { Count: > 0 })
+                query = query.Where(product => filter.Tiers.Contains(product.Tier));
+
+            if (filter.CategoryIds is { Count: > 0 })
+                query = query.Where(product => product.Categories.Any(category => filter.CategoryIds.Contains(category.Id)));
+        }
+
+        var totalCount = await query.CountAsync();
+
+        var items = await query
             .Include(product => product.Categories.OrderBy(category => category.Name))
             .OrderBy(product => product.Name)
             .ThenBy(product => product.Id)
@@ -38,6 +59,10 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
 
         return (totalCount, items);
     }
+
+    // Evita que % e _ digitados pelo usuário virem curingas no ILIKE.
+    private static string EscapeLikePattern(string value) =>
+        value.Replace(@"\", @"\\").Replace("%", @"\%").Replace("_", @"\_");
 
     async Task<Product?> IProductUpdateOnlyRepository.GetById(Guid id)
     {

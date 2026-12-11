@@ -37,6 +37,18 @@ Accept: application/json
 
 ###
 
+POST {{GuiaSimRacing.Api_HostAddress}}/api/v1/products/filter?page=1&pageSize=10
+Content-Type: application/json
+Accept: application/json
+
+{
+  "search": "logitech",
+  "tiers": ["Entry", "Intermediate"],
+  "categoryIds": ["{{categoryId}}"]
+}
+
+###
+
 GET {{GuiaSimRacing.Api_HostAddress}}/api/v1/products/{{id}}
 Accept: application/json
 
