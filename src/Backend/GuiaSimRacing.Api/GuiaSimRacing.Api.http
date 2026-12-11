@@ -36,3 +36,29 @@ GET {{GuiaSimRacing.Api_HostAddress}}/api/v1/products/{{id}}
 Accept: application/json
 
 ###
+
+PUT {{GuiaSimRacing.Api_HostAddress}}/api/v1/products/{{id}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Volante de corrida G923",
+  "brand": "Logitech",
+  "model": "G923",
+  "tier": "Intermediate",
+  "reviewContent": "Review completa atualizada.",
+  "youtubeUrl": "https://www.youtube.com/watch?v=example",
+  "categoryIds": ["{{categoryId}}"]
+}
+
+###
+
+PATCH {{GuiaSimRacing.Api_HostAddress}}/api/v1/products/{{id}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "tier": "Professional"
+}
+
+###

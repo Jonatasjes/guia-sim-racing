@@ -1,6 +1,8 @@
 using Asp.Versioning;
 using GuiaSimRacing.Application.UseCases.Products.GetById;
+using GuiaSimRacing.Application.UseCases.Products.Patch;
 using GuiaSimRacing.Application.UseCases.Products.Register;
+using GuiaSimRacing.Application.UseCases.Products.Update;
 using GuiaSimRacing.Communication.Requests;
 using GuiaSimRacing.Communication.Responses;
 using Microsoft.AspNetCore.Mvc;
@@ -42,5 +44,42 @@ public class ProductController : ControllerBase
         var version = RouteData.Values["version"]?.ToString() ?? "1.0";
 
         return CreatedAtAction(nameof(GetById), new { version, id = result.Id }, result);
+    }
+
+    /// <summary>
+    /// Substitui todos os dados do produto. Campos opcionais não enviados ficam vazios
+    /// e categoryIds não enviado remove todas as categorias.
+    /// </summary>
+    [HttpPut("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Update(
+        [FromServices] IUpdateProductUseCase useCase,
+        [FromRoute] Guid id,
+        [FromBody] RequestProductJson request)
+    {
+        await useCase.Execute(id, request);
+
+        return NoContent();
+    }
+
+    /// <summary>
+    /// Altera só os campos enviados. Campo ausente ou null mantém o valor atual;
+    /// string vazia em brand, model, reviewContent ou youtubeUrl limpa o campo;
+    /// categoryIds vazio remove todas as categorias.
+    /// </summary>
+    [HttpPatch("{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Patch(
+        [FromServices] IPatchProductUseCase useCase,
+        [FromRoute] Guid id,
+        [FromBody] RequestPatchProductJson request)
+    {
+        await useCase.Execute(id, request);
+
+        return NoContent();
     }
 }

@@ -3,9 +3,6 @@ using GuiaSimRacing.Communication.Responses;
 using GuiaSimRacing.Domain.Repositories;
 using GuiaSimRacing.Domain.Repositories.Category;
 using GuiaSimRacing.Domain.Repositories.Product;
-using GuiaSimRacing.Exceptions;
-using GuiaSimRacing.Exceptions.ExceptionsBase;
-using Mapster;
 
 namespace GuiaSimRacing.Application.UseCases.Products.Register;
 
@@ -27,17 +24,12 @@ public class RegisterProductUseCase : IRegisterProductUseCase
 
     public async Task<ResponseRegisteredProductJson> Execute(RequestProductJson request)
     {
-        ValidateAndThrowOnFailures(request);
+        request.ValidateAndThrowOnFailures();
 
-        var categoryIds = request.CategoryIds.Distinct().ToList();
+        var categories = await _categoryRepository.GetByIdsOrThrow(request.CategoryIds);
 
-        var categories = await _categoryRepository.GetByIds(categoryIds);
-
-        if (categories.Count != categoryIds.Count)
-            throw new ErrorOnValidationException([ResourceMessagesException.CATEGORIES_NOT_FOUND]);
-
-        var product = request.Adapt<Domain.Entities.Product>();
-        product.Categories = categories;
+        var product = new Domain.Entities.Product();
+        product.ApplyChanges(request, categories);
 
         await _repository.Add(product);
 
@@ -47,13 +39,5 @@ public class RegisterProductUseCase : IRegisterProductUseCase
         {
             Id = product.Id
         };
-    }
-
-    private static void ValidateAndThrowOnFailures(RequestProductJson request)
-    {
-        var result = new ProductValidator().Validate(request);
-
-        if (result.IsValid == false)
-            throw new ErrorOnValidationException(result.Errors.Select(error => error.ErrorMessage).ToList());
     }
 }
