@@ -1,0 +1,18 @@
+using GuiaSimRacing.Communication.Enums;
+
+namespace GuiaSimRacing.Communication.Responses;
+
+public class ResponseProductSummaryJson
+{
+    public Guid Id { get; set; }
+    public string Sku { get; set; } = string.Empty;
+    public string Name { get; set; } = string.Empty;
+    public string Brand { get; set; } = string.Empty;
+    public string Model { get; set; } = string.Empty;
+    public string? Series { get; set; }
+    public CatalogStatus Status { get; set; }
+    public ProductType ProductType { get; set; }
+    public List<Platform> Platforms { get; set; } = [];
+    public TargetLevel? TargetLevel { get; set; }
+    public string? ImageUrl { get; set; }
+}
