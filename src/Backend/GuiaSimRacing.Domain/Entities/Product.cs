@@ -4,12 +4,20 @@ namespace GuiaSimRacing.Domain.Entities;
 
 public class Product : EntityBase
 {
+    public string Sku { get; set; } = string.Empty;
     public string Name { get; set; } = string.Empty;
-    public string? Brand { get; set; }
-    public string? Model { get; set; }
-    public ProductTier Tier { get; set; }
-    public string? ReviewContent { get; set; }
-    public string? YoutubeUrl { get; set; }
+    public string Brand { get; set; } = string.Empty;
+    public string Model { get; set; } = string.Empty;
+    public string? Series { get; set; }
+    public CatalogStatus Status { get; set; } = CatalogStatus.Active;
+    public ProductType ProductType { get; set; }
+    public Platform Platforms { get; set; }
+    public string? Url { get; set; }
     public string? ImageUrl { get; set; }
-    public ICollection<Category> Categories { get; set; } = [];
+    public decimal? WeightKg { get; set; }
+    public ConnectionType Connection { get; set; }
+    public TargetLevel? TargetLevel { get; set; }
+    public string? LevelNotes { get; set; }
+    public string? Notes { get; set; }
+    public ICollection<ProductComponent> Components { get; set; } = [];
 }

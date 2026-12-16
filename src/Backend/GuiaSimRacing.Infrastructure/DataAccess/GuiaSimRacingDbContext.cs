@@ -9,22 +9,21 @@ internal class GuiaSimRacingDbContext : DbContext
     {
     }
 
+    public DbSet<Component> Components { get; set; }
+    public DbSet<WheelBase> WheelBases { get; set; }
+    public DbSet<SteeringWheel> SteeringWheels { get; set; }
+    public DbSet<Pedal> Pedals { get; set; }
+    public DbSet<Shifter> Shifters { get; set; }
+    public DbSet<Handbrake> Handbrakes { get; set; }
+    public DbSet<Accessory> Accessories { get; set; }
     public DbSet<Product> Products { get; set; }
-    public DbSet<Category> Categories { get; set; }
+    public DbSet<ProductComponent> ProductComponents { get; set; }
+    public DbSet<Compatibility> Compatibilities { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
-        modelBuilder.Entity<Product>().Property(product => product.Tier).HasConversion<string>();
-
-        modelBuilder.Entity<Product>()
-            .HasMany(product => product.Categories)
-            .WithMany()
-            .UsingEntity(
-                "ProductCategories",
-                right => right.HasOne(typeof(Category)).WithMany().HasForeignKey("CategoryId"),
-                left => left.HasOne(typeof(Product)).WithMany().HasForeignKey("ProductId"),
-                join => join.HasKey("ProductId", "CategoryId"));
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(GuiaSimRacingDbContext).Assembly);
     }
 }
