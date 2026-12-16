@@ -23,6 +23,7 @@ internal class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.Property(product => product.WeightKg).HasPrecision(6, 2);
         builder.Property(product => product.TargetLevel).HasConversion<string>().HasMaxLength(20);
         builder.Property(product => product.LevelNotes).HasMaxLength(300);
+        builder.Property(product => product.YoutubeUrl).HasMaxLength(500);
 
         builder.HasMany(product => product.Components)
             .WithOne(productComponent => productComponent.Product)

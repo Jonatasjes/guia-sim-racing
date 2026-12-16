@@ -19,5 +19,7 @@ public class Product : EntityBase
     public TargetLevel? TargetLevel { get; set; }
     public string? LevelNotes { get; set; }
     public string? Notes { get; set; }
+    public string? ReviewContent { get; set; }
+    public string? YoutubeUrl { get; set; }
     public ICollection<ProductComponent> Components { get; set; } = [];
 }
