@@ -1,5 +1,9 @@
 using FluentMigrator.Runner;
 using GuiaSimRacing.Domain.Repositories;
+using GuiaSimRacing.Domain.Repositories.Compatibility;
+using GuiaSimRacing.Domain.Repositories.Component;
+using GuiaSimRacing.Domain.Repositories.Product;
+using GuiaSimRacing.Infrastructure.DataAccess.Repositories;
 using GuiaSimRacing.Infrastructure.DataAccess;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -39,5 +43,14 @@ public static class DependencyInjectionExtension
     private static void AddRepositories(this IServiceCollection services)
     {
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+        services.AddScoped<IComponentWriteOnlyRepository, ComponentRepository>();
+        services.AddScoped<IComponentUpdateOnlyRepository, ComponentRepository>();
+
+        services.AddScoped<IProductWriteOnlyRepository, ProductRepository>();
+        services.AddScoped<IProductUpdateOnlyRepository, ProductRepository>();
+
+        services.AddScoped<ICompatibilityWriteOnlyRepository, CompatibilityRepository>();
+        services.AddScoped<ICompatibilityUpdateOnlyRepository, CompatibilityRepository>();
     }
 }

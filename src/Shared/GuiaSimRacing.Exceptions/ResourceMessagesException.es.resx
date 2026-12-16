@@ -80,4 +80,55 @@
   <data name="PRODUCT_IMAGE_URL_INVALID" xml:space="preserve">
     <value>Informe una URL de imagen válida usando HTTP o HTTPS.</value>
   </data>
+  <data name="CATALOG_FILE_REQUIRED" xml:space="preserve">
+    <value>Envía la planilla del catálogo en formato .xlsx.</value>
+  </data>
+  <data name="CATALOG_FILE_INVALID" xml:space="preserve">
+    <value>No fue posible leer la planilla. Envía un archivo .xlsx válido.</value>
+  </data>
+  <data name="CATALOG_SHEET_MISSING" xml:space="preserve">
+    <value>La pestaña {0} no se encontró en la planilla.</value>
+  </data>
+  <data name="CATALOG_COLUMN_MISSING" xml:space="preserve">
+    <value>Pestaña {0}: no se encontró la columna {1}.</value>
+  </data>
+  <data name="CATALOG_FIELD_REQUIRED" xml:space="preserve">
+    <value>Pestaña {0}, fila {1}: el campo {2} es obligatorio.</value>
+  </data>
+  <data name="CATALOG_FIELD_INVALID" xml:space="preserve">
+    <value>Pestaña {0}, fila {1}: el valor "{2}" no es válido para el campo {3}.</value>
+  </data>
+  <data name="CATALOG_FIELD_MAX_LENGTH" xml:space="preserve">
+    <value>Pestaña {0}, fila {1}: el campo {2} acepta como máximo {3} caracteres.</value>
+  </data>
+  <data name="CATALOG_FIELD_MUST_BE_POSITIVE" xml:space="preserve">
+    <value>Pestaña {0}, fila {1}: el campo {2} debe ser mayor que cero.</value>
+  </data>
+  <data name="CATALOG_SKU_DUPLICATED" xml:space="preserve">
+    <value>Pestaña {0}, fila {1}: el SKU {2} aparece más de una vez.</value>
+  </data>
+  <data name="CATALOG_COMPONENT_NOT_FOUND" xml:space="preserve">
+    <value>Pestaña {0}, fila {1}: el SKU {2} del campo {3} no existe en las pestañas de componentes.</value>
+  </data>
+  <data name="CATALOG_PRODUCT_NOT_FOUND" xml:space="preserve">
+    <value>Pestaña {0}, fila {1}: el producto {2} no existe en la pestaña Products.</value>
+  </data>
+  <data name="CATALOG_PRODUCT_WITHOUT_COMPONENTS" xml:space="preserve">
+    <value>Pestaña Products, fila {0}: el producto {1} no tiene componentes en la pestaña ProductComponents.</value>
+  </data>
+  <data name="CATALOG_COMPONENT_TYPE_CHANGED" xml:space="preserve">
+    <value>Pestaña {0}, fila {1}: el SKU {2} ya está registrado como otro tipo de componente.</value>
+  </data>
+  <data name="CATALOG_ROW_DUPLICATED" xml:space="preserve">
+    <value>Pestaña {0}, fila {1}: este vínculo ya aparece en otra fila.</value>
+  </data>
+  <data name="CATALOG_SAME_SOURCE_AND_TARGET" xml:space="preserve">
+    <value>Pestaña {0}, fila {1}: SourceSKU y TargetSKU no pueden ser iguales.</value>
+  </data>
+  <data name="CATALOG_HOLDING_TORQUE_ABOVE_PEAK" xml:space="preserve">
+    <value>Pestaña {0}, fila {1}: HoldingTorqueNm no puede ser mayor que PeakTorqueNm.</value>
+  </data>
+  <data name="CATALOG_LOAD_CELL_WITHOUT_SENSOR" xml:space="preserve">
+    <value>Pestaña {0}, fila {1}: LoadCellCapacityKg solo puede completarse cuando BrakeSensor es celda de carga.</value>
+  </data>
 </root>

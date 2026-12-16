@@ -80,4 +80,55 @@
   <data name="PRODUCT_IMAGE_URL_INVALID" xml:space="preserve">
     <value>Provide a valid image URL using HTTP or HTTPS.</value>
   </data>
+  <data name="CATALOG_FILE_REQUIRED" xml:space="preserve">
+    <value>Send the catalog spreadsheet as an .xlsx file.</value>
+  </data>
+  <data name="CATALOG_FILE_INVALID" xml:space="preserve">
+    <value>The spreadsheet could not be read. Send a valid .xlsx file.</value>
+  </data>
+  <data name="CATALOG_SHEET_MISSING" xml:space="preserve">
+    <value>Sheet {0} was not found in the spreadsheet.</value>
+  </data>
+  <data name="CATALOG_COLUMN_MISSING" xml:space="preserve">
+    <value>Sheet {0}: column {1} was not found.</value>
+  </data>
+  <data name="CATALOG_FIELD_REQUIRED" xml:space="preserve">
+    <value>Sheet {0}, row {1}: field {2} is required.</value>
+  </data>
+  <data name="CATALOG_FIELD_INVALID" xml:space="preserve">
+    <value>Sheet {0}, row {1}: value "{2}" is not valid for field {3}.</value>
+  </data>
+  <data name="CATALOG_FIELD_MAX_LENGTH" xml:space="preserve">
+    <value>Sheet {0}, row {1}: field {2} accepts at most {3} characters.</value>
+  </data>
+  <data name="CATALOG_FIELD_MUST_BE_POSITIVE" xml:space="preserve">
+    <value>Sheet {0}, row {1}: field {2} must be greater than zero.</value>
+  </data>
+  <data name="CATALOG_SKU_DUPLICATED" xml:space="preserve">
+    <value>Sheet {0}, row {1}: SKU {2} appears more than once.</value>
+  </data>
+  <data name="CATALOG_COMPONENT_NOT_FOUND" xml:space="preserve">
+    <value>Sheet {0}, row {1}: SKU {2} in field {3} does not exist in the component sheets.</value>
+  </data>
+  <data name="CATALOG_PRODUCT_NOT_FOUND" xml:space="preserve">
+    <value>Sheet {0}, row {1}: product {2} does not exist in the Products sheet.</value>
+  </data>
+  <data name="CATALOG_PRODUCT_WITHOUT_COMPONENTS" xml:space="preserve">
+    <value>Sheet Products, row {0}: product {1} has no components in the ProductComponents sheet.</value>
+  </data>
+  <data name="CATALOG_COMPONENT_TYPE_CHANGED" xml:space="preserve">
+    <value>Sheet {0}, row {1}: SKU {2} is already registered as another component type.</value>
+  </data>
+  <data name="CATALOG_ROW_DUPLICATED" xml:space="preserve">
+    <value>Sheet {0}, row {1}: this link already appears in another row.</value>
+  </data>
+  <data name="CATALOG_SAME_SOURCE_AND_TARGET" xml:space="preserve">
+    <value>Sheet {0}, row {1}: SourceSKU and TargetSKU cannot be the same.</value>
+  </data>
+  <data name="CATALOG_HOLDING_TORQUE_ABOVE_PEAK" xml:space="preserve">
+    <value>Sheet {0}, row {1}: HoldingTorqueNm cannot be greater than PeakTorqueNm.</value>
+  </data>
+  <data name="CATALOG_LOAD_CELL_WITHOUT_SENSOR" xml:space="preserve">
+    <value>Sheet {0}, row {1}: LoadCellCapacityKg can only be filled when BrakeSensor is a load cell.</value>
+  </data>
 </root>

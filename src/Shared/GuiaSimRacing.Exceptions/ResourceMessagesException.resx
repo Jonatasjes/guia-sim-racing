@@ -80,4 +80,55 @@
   <data name="PRODUCT_IMAGE_URL_INVALID" xml:space="preserve">
     <value>Informe uma URL de imagem válida usando HTTP ou HTTPS.</value>
   </data>
+  <data name="CATALOG_FILE_REQUIRED" xml:space="preserve">
+    <value>Envie a planilha do catálogo em formato .xlsx.</value>
+  </data>
+  <data name="CATALOG_FILE_INVALID" xml:space="preserve">
+    <value>Não foi possível ler a planilha. Envie um arquivo .xlsx válido.</value>
+  </data>
+  <data name="CATALOG_SHEET_MISSING" xml:space="preserve">
+    <value>A aba {0} não foi encontrada na planilha.</value>
+  </data>
+  <data name="CATALOG_COLUMN_MISSING" xml:space="preserve">
+    <value>Aba {0}: a coluna {1} não foi encontrada.</value>
+  </data>
+  <data name="CATALOG_FIELD_REQUIRED" xml:space="preserve">
+    <value>Aba {0}, linha {1}: o campo {2} é obrigatório.</value>
+  </data>
+  <data name="CATALOG_FIELD_INVALID" xml:space="preserve">
+    <value>Aba {0}, linha {1}: o valor "{2}" não é válido para o campo {3}.</value>
+  </data>
+  <data name="CATALOG_FIELD_MAX_LENGTH" xml:space="preserve">
+    <value>Aba {0}, linha {1}: o campo {2} aceita no máximo {3} caracteres.</value>
+  </data>
+  <data name="CATALOG_FIELD_MUST_BE_POSITIVE" xml:space="preserve">
+    <value>Aba {0}, linha {1}: o campo {2} precisa ser maior que zero.</value>
+  </data>
+  <data name="CATALOG_SKU_DUPLICATED" xml:space="preserve">
+    <value>Aba {0}, linha {1}: o SKU {2} aparece mais de uma vez.</value>
+  </data>
+  <data name="CATALOG_COMPONENT_NOT_FOUND" xml:space="preserve">
+    <value>Aba {0}, linha {1}: o SKU {2} do campo {3} não existe nas abas de componentes.</value>
+  </data>
+  <data name="CATALOG_PRODUCT_NOT_FOUND" xml:space="preserve">
+    <value>Aba {0}, linha {1}: o produto {2} não existe na aba Products.</value>
+  </data>
+  <data name="CATALOG_PRODUCT_WITHOUT_COMPONENTS" xml:space="preserve">
+    <value>Aba Products, linha {0}: o produto {1} não tem nenhum componente na aba ProductComponents.</value>
+  </data>
+  <data name="CATALOG_COMPONENT_TYPE_CHANGED" xml:space="preserve">
+    <value>Aba {0}, linha {1}: o SKU {2} já está cadastrado como outro tipo de componente.</value>
+  </data>
+  <data name="CATALOG_ROW_DUPLICATED" xml:space="preserve">
+    <value>Aba {0}, linha {1}: esta ligação já aparece em outra linha.</value>
+  </data>
+  <data name="CATALOG_SAME_SOURCE_AND_TARGET" xml:space="preserve">
+    <value>Aba {0}, linha {1}: o SourceSKU e o TargetSKU não podem ser iguais.</value>
+  </data>
+  <data name="CATALOG_HOLDING_TORQUE_ABOVE_PEAK" xml:space="preserve">
+    <value>Aba {0}, linha {1}: o HoldingTorqueNm não pode ser maior que o PeakTorqueNm.</value>
+  </data>
+  <data name="CATALOG_LOAD_CELL_WITHOUT_SENSOR" xml:space="preserve">
+    <value>Aba {0}, linha {1}: o LoadCellCapacityKg só pode ser preenchido quando o BrakeSensor é célula de carga.</value>
+  </data>
 </root>

@@ -177,5 +177,158 @@ namespace GuiaSimRacing.Exceptions {
                 return ResourceManager.GetString("PRODUCT_IMAGE_URL_INVALID", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aba {0}: a coluna {1} não foi encontrada..
+        /// </summary>
+        public static string CATALOG_COLUMN_MISSING {
+            get {
+                return ResourceManager.GetString("CATALOG_COLUMN_MISSING", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aba {0}, linha {1}: o SKU {2} do campo {3} não existe nas abas de componentes..
+        /// </summary>
+        public static string CATALOG_COMPONENT_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("CATALOG_COMPONENT_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aba {0}, linha {1}: o SKU {2} já está cadastrado como outro tipo de componente..
+        /// </summary>
+        public static string CATALOG_COMPONENT_TYPE_CHANGED {
+            get {
+                return ResourceManager.GetString("CATALOG_COMPONENT_TYPE_CHANGED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aba {0}, linha {1}: o valor "{2}" não é válido para o campo {3}..
+        /// </summary>
+        public static string CATALOG_FIELD_INVALID {
+            get {
+                return ResourceManager.GetString("CATALOG_FIELD_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aba {0}, linha {1}: o campo {2} aceita no máximo {3} caracteres..
+        /// </summary>
+        public static string CATALOG_FIELD_MAX_LENGTH {
+            get {
+                return ResourceManager.GetString("CATALOG_FIELD_MAX_LENGTH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aba {0}, linha {1}: o campo {2} precisa ser maior que zero..
+        /// </summary>
+        public static string CATALOG_FIELD_MUST_BE_POSITIVE {
+            get {
+                return ResourceManager.GetString("CATALOG_FIELD_MUST_BE_POSITIVE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aba {0}, linha {1}: o campo {2} é obrigatório..
+        /// </summary>
+        public static string CATALOG_FIELD_REQUIRED {
+            get {
+                return ResourceManager.GetString("CATALOG_FIELD_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Não foi possível ler a planilha. Envie um arquivo .xlsx válido..
+        /// </summary>
+        public static string CATALOG_FILE_INVALID {
+            get {
+                return ResourceManager.GetString("CATALOG_FILE_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Envie a planilha do catálogo em formato .xlsx..
+        /// </summary>
+        public static string CATALOG_FILE_REQUIRED {
+            get {
+                return ResourceManager.GetString("CATALOG_FILE_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aba {0}, linha {1}: o HoldingTorqueNm não pode ser maior que o PeakTorqueNm..
+        /// </summary>
+        public static string CATALOG_HOLDING_TORQUE_ABOVE_PEAK {
+            get {
+                return ResourceManager.GetString("CATALOG_HOLDING_TORQUE_ABOVE_PEAK", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aba {0}, linha {1}: o LoadCellCapacityKg só pode ser preenchido quando o BrakeSensor é célula de carga..
+        /// </summary>
+        public static string CATALOG_LOAD_CELL_WITHOUT_SENSOR {
+            get {
+                return ResourceManager.GetString("CATALOG_LOAD_CELL_WITHOUT_SENSOR", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aba {0}, linha {1}: o produto {2} não existe na aba Products..
+        /// </summary>
+        public static string CATALOG_PRODUCT_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("CATALOG_PRODUCT_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aba Products, linha {0}: o produto {1} não tem nenhum componente na aba ProductComponents..
+        /// </summary>
+        public static string CATALOG_PRODUCT_WITHOUT_COMPONENTS {
+            get {
+                return ResourceManager.GetString("CATALOG_PRODUCT_WITHOUT_COMPONENTS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aba {0}, linha {1}: esta ligação já aparece em outra linha..
+        /// </summary>
+        public static string CATALOG_ROW_DUPLICATED {
+            get {
+                return ResourceManager.GetString("CATALOG_ROW_DUPLICATED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aba {0}, linha {1}: o SourceSKU e o TargetSKU não podem ser iguais..
+        /// </summary>
+        public static string CATALOG_SAME_SOURCE_AND_TARGET {
+            get {
+                return ResourceManager.GetString("CATALOG_SAME_SOURCE_AND_TARGET", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A aba {0} não foi encontrada na planilha..
+        /// </summary>
+        public static string CATALOG_SHEET_MISSING {
+            get {
+                return ResourceManager.GetString("CATALOG_SHEET_MISSING", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aba {0}, linha {1}: o SKU {2} aparece mais de uma vez..
+        /// </summary>
+        public static string CATALOG_SKU_DUPLICATED {
+            get {
+                return ResourceManager.GetString("CATALOG_SKU_DUPLICATED", resourceCulture);
+            }
+        }
     }
 }
