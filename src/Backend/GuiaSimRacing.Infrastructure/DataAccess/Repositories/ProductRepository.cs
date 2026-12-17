@@ -17,6 +17,15 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
 
     public async Task Add(Product product) => await _dbContext.Products.AddAsync(product);
 
+    public async Task<bool> DeleteById(Guid id)
+    {
+        var rows = await _dbContext.Products
+            .Where(product => product.Id == id)
+            .ExecuteDeleteAsync();
+
+        return rows > 0;
+    }
+
     public async Task<(int TotalCount, List<Product> Items)> GetPaginated(int page, int pageSize, ProductFilterDto? filter)
     {
         var query = _dbContext.Products.AsNoTracking();
