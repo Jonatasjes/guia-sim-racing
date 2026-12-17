@@ -131,4 +131,19 @@
   <data name="CATALOG_LOAD_CELL_WITHOUT_SENSOR" xml:space="preserve">
     <value>Sheet {0}, row {1}: LoadCellCapacityKg can only be filled when BrakeSensor is a load cell.</value>
   </data>
+  <data name="FILTER_SEARCH_MAX_LENGTH" xml:space="preserve">
+    <value>Search can have at most 100 characters.</value>
+  </data>
+  <data name="FILTER_VALUE_INVALID" xml:space="preserve">
+    <value>One of the filter values is not valid.</value>
+  </data>
+  <data name="FILTER_VALUE_NEGATIVE" xml:space="preserve">
+    <value>Filter minimum and maximum values cannot be negative.</value>
+  </data>
+  <data name="FILTER_PEAK_TORQUE_RANGE_INVALID" xml:space="preserve">
+    <value>Minimum torque cannot be greater than maximum torque.</value>
+  </data>
+  <data name="FILTER_LOAD_CELL_RANGE_INVALID" xml:space="preserve">
+    <value>Minimum load cell capacity cannot be greater than the maximum.</value>
+  </data>
 </root>

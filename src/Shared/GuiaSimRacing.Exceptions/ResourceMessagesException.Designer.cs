@@ -330,5 +330,50 @@ namespace GuiaSimRacing.Exceptions {
                 return ResourceManager.GetString("CATALOG_SKU_DUPLICATED", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A busca pode ter no máximo 100 caracteres..
+        /// </summary>
+        public static string FILTER_SEARCH_MAX_LENGTH {
+            get {
+                return ResourceManager.GetString("FILTER_SEARCH_MAX_LENGTH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Um dos valores enviados nos filtros não é válido..
+        /// </summary>
+        public static string FILTER_VALUE_INVALID {
+            get {
+                return ResourceManager.GetString("FILTER_VALUE_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Os valores mínimos e máximos dos filtros não podem ser negativos..
+        /// </summary>
+        public static string FILTER_VALUE_NEGATIVE {
+            get {
+                return ResourceManager.GetString("FILTER_VALUE_NEGATIVE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O torque mínimo não pode ser maior que o torque máximo..
+        /// </summary>
+        public static string FILTER_PEAK_TORQUE_RANGE_INVALID {
+            get {
+                return ResourceManager.GetString("FILTER_PEAK_TORQUE_RANGE_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A célula de carga mínima não pode ser maior que a máxima..
+        /// </summary>
+        public static string FILTER_LOAD_CELL_RANGE_INVALID {
+            get {
+                return ResourceManager.GetString("FILTER_LOAD_CELL_RANGE_INVALID", resourceCulture);
+            }
+        }
     }
 }

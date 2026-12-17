@@ -131,4 +131,19 @@
   <data name="CATALOG_LOAD_CELL_WITHOUT_SENSOR" xml:space="preserve">
     <value>Aba {0}, linha {1}: o LoadCellCapacityKg só pode ser preenchido quando o BrakeSensor é célula de carga.</value>
   </data>
+  <data name="FILTER_SEARCH_MAX_LENGTH" xml:space="preserve">
+    <value>A busca pode ter no máximo 100 caracteres.</value>
+  </data>
+  <data name="FILTER_VALUE_INVALID" xml:space="preserve">
+    <value>Um dos valores enviados nos filtros não é válido.</value>
+  </data>
+  <data name="FILTER_VALUE_NEGATIVE" xml:space="preserve">
+    <value>Os valores mínimos e máximos dos filtros não podem ser negativos.</value>
+  </data>
+  <data name="FILTER_PEAK_TORQUE_RANGE_INVALID" xml:space="preserve">
+    <value>O torque mínimo não pode ser maior que o torque máximo.</value>
+  </data>
+  <data name="FILTER_LOAD_CELL_RANGE_INVALID" xml:space="preserve">
+    <value>A célula de carga mínima não pode ser maior que a máxima.</value>
+  </data>
 </root>

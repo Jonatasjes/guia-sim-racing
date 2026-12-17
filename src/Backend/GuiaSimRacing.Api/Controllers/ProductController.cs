@@ -1,6 +1,7 @@
 using Asp.Versioning;
+using GuiaSimRacing.Application.UseCases.Products.Filter;
 using GuiaSimRacing.Application.UseCases.Products.GetById;
-using GuiaSimRacing.Application.UseCases.Products.GetPaginated;
+using GuiaSimRacing.Communication.Requests;
 using GuiaSimRacing.Communication.Responses;
 using Microsoft.AspNetCore.Mvc;
 
@@ -24,11 +25,36 @@ public class ProductController : ControllerBase
     [HttpGet]
     [ProducesResponseType(typeof(ResponseListPaginatedJson<ResponseProductSummaryJson>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetPaginated(
-        [FromServices] IGetPaginatedProductsUseCase useCase,
+        [FromServices] IFilterProductsUseCase useCase,
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 10)
     {
-        var result = await useCase.Execute(page, pageSize);
+        var result = await useCase.Execute(page, pageSize, null);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Filtra os produtos, em ordem alfabética e de forma paginada.
+    /// </summary>
+    /// <remarks>
+    /// Filtros não enviados (ou listas vazias) não restringem o resultado. Filtros diferentes
+    /// se somam (E); dentro de uma lista, vale qualquer valor (OU). A paginação segue as mesmas
+    /// regras da listagem. Se compatibleWithProductId não existir, a resposta é 404.
+    /// </remarks>
+    /// <param name="page">Página atual, começando em 1.</param>
+    /// <param name="pageSize">Quantidade de produtos por página (máximo 100).</param>
+    [HttpPost("filter")]
+    [ProducesResponseType(typeof(ResponseListPaginatedJson<ResponseProductSummaryJson>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Filter(
+        [FromServices] IFilterProductsUseCase useCase,
+        [FromBody] RequestFilterProductJson filter,
+        [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 10)
+    {
+        var result = await useCase.Execute(page, pageSize, filter);
 
         return Ok(result);
     }

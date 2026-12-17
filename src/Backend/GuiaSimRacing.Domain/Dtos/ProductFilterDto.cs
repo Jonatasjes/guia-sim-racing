@@ -1,0 +1,23 @@
+using GuiaSimRacing.Domain.Enums;
+
+namespace GuiaSimRacing.Domain.Dtos;
+
+public record ProductFilterDto
+{
+    public string? Search { get; init; }
+    public List<ProductType>? ProductTypes { get; init; }
+
+    /// <summary>Marcas já em minúsculas.</summary>
+    public List<string>? Brands { get; init; }
+
+    /// <summary>Plataformas juntas num valor só; o produto precisa ter pelo menos uma delas.</summary>
+    public Platform? Platforms { get; init; }
+
+    public List<TargetLevel>? TargetLevels { get; init; }
+    public List<CatalogStatus>? Statuses { get; init; }
+    public Guid? CompatibleWithProductId { get; init; }
+    public decimal? MinPeakTorqueNm { get; init; }
+    public decimal? MaxPeakTorqueNm { get; init; }
+    public decimal? MinLoadCellCapacityKg { get; init; }
+    public decimal? MaxLoadCellCapacityKg { get; init; }
+}

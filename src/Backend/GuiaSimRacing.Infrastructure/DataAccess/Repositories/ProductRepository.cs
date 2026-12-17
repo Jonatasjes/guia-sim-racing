@@ -1,3 +1,4 @@
+using GuiaSimRacing.Domain.Dtos;
 using GuiaSimRacing.Domain.Entities;
 using GuiaSimRacing.Domain.Enums;
 using GuiaSimRacing.Domain.Repositories.Product;
@@ -16,9 +17,12 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
 
     public async Task Add(Product product) => await _dbContext.Products.AddAsync(product);
 
-    public async Task<(int TotalCount, List<Product> Items)> GetPaginated(int page, int pageSize)
+    public async Task<(int TotalCount, List<Product> Items)> GetPaginated(int page, int pageSize, ProductFilterDto? filter)
     {
         var query = _dbContext.Products.AsNoTracking();
+
+        if (filter is not null)
+            query = ApplyFilter(query, filter);
 
         var totalCount = await query.CountAsync();
 
@@ -31,6 +35,82 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
 
         return (totalCount, items);
     }
+
+    private IQueryable<Product> ApplyFilter(IQueryable<Product> query, ProductFilterDto filter)
+    {
+        if (string.IsNullOrWhiteSpace(filter.Search) == false)
+        {
+            var pattern = $"%{EscapeLikePattern(filter.Search.Trim())}%";
+
+            query = query.Where(product =>
+                EF.Functions.ILike(product.Name, pattern) ||
+                EF.Functions.ILike(product.Brand, pattern) ||
+                EF.Functions.ILike(product.Model, pattern) ||
+                EF.Functions.ILike(product.Sku, pattern));
+        }
+
+        if (filter.ProductTypes is { Count: > 0 })
+            query = query.Where(product => filter.ProductTypes.Contains(product.ProductType));
+
+        if (filter.Brands is { Count: > 0 })
+            query = query.Where(product => filter.Brands.Contains(product.Brand.ToLower()));
+
+        if (filter.Platforms is { } platforms && platforms != Platform.None)
+            query = query.Where(product => (product.Platforms & platforms) != Platform.None);
+
+        if (filter.TargetLevels is { Count: > 0 })
+            query = query.Where(product => product.TargetLevel != null && filter.TargetLevels.Contains(product.TargetLevel.Value));
+
+        if (filter.Statuses is { Count: > 0 })
+            query = query.Where(product => filter.Statuses.Contains(product.Status));
+
+        if (filter.CompatibleWithProductId is { } otherProductId)
+        {
+            var otherComponentIds = _dbContext.ProductComponents
+                .Where(productComponent => productComponent.ProductId == otherProductId)
+                .Select(productComponent => productComponent.ComponentId);
+
+            // A compatibilidade vale nos dois sentidos: tanto faz quem está como origem ou destino.
+            query = query.Where(product =>
+                product.Id != otherProductId &&
+                product.Components.Any(productComponent =>
+                    _dbContext.Compatibilities.Any(compatibility =>
+                        (compatibility.SourceId == productComponent.ComponentId && otherComponentIds.Contains(compatibility.TargetId)) ||
+                        (compatibility.TargetId == productComponent.ComponentId && otherComponentIds.Contains(compatibility.SourceId)))));
+        }
+
+        if (filter.MinPeakTorqueNm is not null || filter.MaxPeakTorqueNm is not null)
+        {
+            var min = filter.MinPeakTorqueNm;
+            var max = filter.MaxPeakTorqueNm;
+
+            // Mínimo e máximo dentro do mesmo Any: a mesma base precisa atender aos dois.
+            query = query.Where(product => product.Components.Any(productComponent =>
+                productComponent.Component is WheelBase &&
+                (min == null || ((WheelBase)productComponent.Component).PeakTorqueNm >= min) &&
+                (max == null || ((WheelBase)productComponent.Component).PeakTorqueNm <= max)));
+        }
+
+        if (filter.MinLoadCellCapacityKg is not null || filter.MaxLoadCellCapacityKg is not null)
+        {
+            var min = filter.MinLoadCellCapacityKg;
+            var max = filter.MaxLoadCellCapacityKg;
+
+            query = query.Where(product => product.Components.Any(productComponent =>
+                productComponent.Component is Pedal &&
+                ((Pedal)productComponent.Component).LoadCellCapacityKg != null &&
+                (min == null || ((Pedal)productComponent.Component).LoadCellCapacityKg >= min) &&
+                (max == null || ((Pedal)productComponent.Component).LoadCellCapacityKg <= max)));
+        }
+
+        return query;
+    }
+
+    // Evita que % e _ digitados pelo usuário virem curingas no ILIKE.
+    private static string EscapeLikePattern(string value) =>
+        value.Replace(@"\", @"\\").Replace("%", @"\%").Replace("_", @"\_");
+
+    public async Task<bool> ExistsById(Guid id) => await _dbContext.Products.AnyAsync(product => product.Id == id);
 
     public async Task<Product?> GetById(Guid id)
     {
