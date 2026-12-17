@@ -17,20 +17,204 @@ internal static class ProductExtensions
         Series = product.Series,
         Status = (CommunicationEnums.CatalogStatus)product.Status,
         ProductType = (CommunicationEnums.ProductType)product.ProductType,
-        Platforms = product.Platforms.ToPlatformList(),
+        Platforms = product.Platforms.ToFlagList<DomainEnums.Platform, CommunicationEnums.Platform>(),
         TargetLevel = (CommunicationEnums.TargetLevel?)product.TargetLevel,
         ImageUrl = product.ImageUrl
     };
 
-    /// <summary>
-    /// No domínio, Platform é [Flags] (um valor só guarda todas as plataformas).
-    /// Na resposta vira uma lista, que é mais simples de consumir no front.
-    /// </summary>
-    private static List<CommunicationEnums.Platform> ToPlatformList(this DomainEnums.Platform platforms)
+    /// <param name="standaloneProductIds">
+    /// Id do produto avulso de cada componente que também é vendido sozinho, para o front
+    /// linkar a página dele.
+    /// </param>
+    public static ResponseProductJson ToResponse(
+        this Product product,
+        List<Compatibility> compatibilities,
+        IReadOnlyDictionary<Guid, Guid> standaloneProductIds) => new()
     {
-        return Enum.GetValues<DomainEnums.Platform>()
-            .Where(platform => platform != DomainEnums.Platform.None && platforms.HasFlag(platform))
-            .Select(platform => Enum.Parse<CommunicationEnums.Platform>(platform.ToString()))
+        Id = product.Id,
+        Sku = product.Sku,
+        Name = product.Name,
+        Brand = product.Brand,
+        Model = product.Model,
+        Series = product.Series,
+        Status = (CommunicationEnums.CatalogStatus)product.Status,
+        ProductType = (CommunicationEnums.ProductType)product.ProductType,
+        Platforms = product.Platforms.ToFlagList<DomainEnums.Platform, CommunicationEnums.Platform>(),
+        Url = product.Url,
+        ImageUrl = product.ImageUrl,
+        WeightKg = product.WeightKg,
+        Connections = product.Connection.ToFlagList<DomainEnums.ConnectionType, CommunicationEnums.ConnectionType>(),
+        TargetLevel = (CommunicationEnums.TargetLevel?)product.TargetLevel,
+        LevelNotes = product.LevelNotes,
+        Notes = product.Notes,
+        ReviewContent = product.ReviewContent,
+        YoutubeUrl = product.YoutubeUrl,
+        Components = product.Components
+            .OrderBy(productComponent => productComponent.Component.ComponentType)
+            .ThenBy(productComponent => productComponent.Component.Sku)
+            .Select(productComponent => productComponent.ToResponse(compatibilities, standaloneProductIds))
+            .ToList()
+    };
+
+    private static ResponseProductComponentJson ToResponse(
+        this ProductComponent productComponent,
+        List<Compatibility> compatibilities,
+        IReadOnlyDictionary<Guid, Guid> standaloneProductIds)
+    {
+        var component = productComponent.Component;
+
+        var response = new ResponseProductComponentJson
+        {
+            Id = component.Id,
+            ProductId = standaloneProductIds.GetProductId(component.Id),
+            Sku = component.Sku,
+            ComponentType = (CommunicationEnums.ComponentType)component.ComponentType,
+            Brand = component.Brand,
+            Model = component.Model,
+            Series = component.Series,
+            Status = (CommunicationEnums.CatalogStatus)component.Status,
+            WeightKg = component.WeightKg,
+            Connections = component.Connection.ToFlagList<DomainEnums.ConnectionType, CommunicationEnums.ConnectionType>(),
+            Notes = component.Notes,
+            Quantity = productComponent.Quantity,
+            Compatibilities = compatibilities
+                .Where(compatibility => compatibility.SourceId == component.Id || compatibility.TargetId == component.Id)
+                .OrderBy(compatibility => compatibility.CompatibilityType)
+                .ThenBy(compatibility => compatibility.Target.Brand)
+                .ThenBy(compatibility => compatibility.Target.Model)
+                .Select(compatibility => compatibility.ToResponse(standaloneProductIds))
+                .ToList()
+        };
+
+        switch (component)
+        {
+            case WheelBase wheelBase:
+                response.WheelBase = new ResponseWheelBaseDetailsJson
+                {
+                    DriveType = (CommunicationEnums.WheelBaseDriveType)wheelBase.DriveType,
+                    PeakTorqueNm = wheelBase.PeakTorqueNm,
+                    HoldingTorqueNm = wheelBase.HoldingTorqueNm,
+                    MaxRotationDeg = wheelBase.MaxRotationDeg,
+                    QuickReleaseStandard = wheelBase.QuickReleaseStandard,
+                    IntegratedSteeringWheel = wheelBase.IntegratedSteeringWheel,
+                    PowerSupplyIncluded = wheelBase.PowerSupplyIncluded,
+                    Cooling = (CommunicationEnums.CoolingType?)wheelBase.Cooling,
+                    MountTypes = wheelBase.MountTypes.ToFlagList<DomainEnums.MountType, CommunicationEnums.MountType>(),
+                    HasDisplay = wheelBase.HasDisplay
+                };
+                break;
+
+            case SteeringWheel steeringWheel:
+                response.SteeringWheel = new ResponseSteeringWheelDetailsJson
+                {
+                    ItemType = (CommunicationEnums.SteeringWheelItemType)steeringWheel.ItemType,
+                    Shape = (CommunicationEnums.SteeringWheelShape?)steeringWheel.Shape,
+                    GripMaterial = (CommunicationEnums.GripMaterial?)steeringWheel.GripMaterial,
+                    ButtonCount = steeringWheel.ButtonCount,
+                    EncoderCount = steeringWheel.EncoderCount,
+                    MultiPositionSwitchCount = steeringWheel.MultiPositionSwitchCount,
+                    HasFunkySwitch = steeringWheel.HasFunkySwitch,
+                    HasShiftPaddles = steeringWheel.HasShiftPaddles,
+                    ShiftPaddleSensor = (CommunicationEnums.PaddleSensor?)steeringWheel.ShiftPaddleSensor,
+                    HasClutchPaddles = steeringWheel.HasClutchPaddles,
+                    HasDisplay = steeringWheel.HasDisplay,
+                    HasRevLights = steeringWheel.HasRevLights,
+                    QuickReleaseStandard = steeringWheel.QuickReleaseStandard,
+                    DiameterMm = steeringWheel.DiameterMm
+                };
+                break;
+
+            case Pedal pedal:
+                response.Pedal = new ResponsePedalDetailsJson
+                {
+                    Composition = (CommunicationEnums.PedalComposition)pedal.Composition,
+                    ThrottleSensor = (CommunicationEnums.PedalSensor?)pedal.ThrottleSensor,
+                    BrakeSensor = (CommunicationEnums.PedalSensor?)pedal.BrakeSensor,
+                    ClutchSensor = (CommunicationEnums.PedalSensor?)pedal.ClutchSensor,
+                    BrakeMaxForceKg = pedal.BrakeMaxForceKg,
+                    LoadCellCapacityKg = pedal.LoadCellCapacityKg,
+                    AdjustableTravel = pedal.AdjustableTravel,
+                    AdjustableStiffness = pedal.AdjustableStiffness,
+                    HasVibration = pedal.HasVibration,
+                    Invertible = pedal.Invertible,
+                    HasBasePlate = pedal.HasBasePlate
+                };
+                break;
+
+            case Shifter shifter:
+                response.Shifter = new ResponseShifterDetailsJson
+                {
+                    ShifterType = (CommunicationEnums.ShifterType)shifter.ShifterType,
+                    HPatternGears = shifter.HPatternGears,
+                    SensorType = (CommunicationEnums.ShifterSensor?)shifter.SensorType,
+                    Mechanism = (CommunicationEnums.ShifterMechanism?)shifter.Mechanism,
+                    CombinedWith = shifter.CombinedWith?.ToReference(standaloneProductIds)
+                };
+                break;
+
+            case Handbrake handbrake:
+                response.Handbrake = new ResponseHandbrakeDetailsJson
+                {
+                    SensorType = (CommunicationEnums.HandbrakeSensor?)handbrake.SensorType,
+                    Orientation = (CommunicationEnums.HandbrakeOrientation?)handbrake.Orientation,
+                    MaxForceKg = handbrake.MaxForceKg,
+                    AdjustableTension = handbrake.AdjustableTension,
+                    CombinedWith = handbrake.CombinedWith?.ToReference(standaloneProductIds)
+                };
+                break;
+
+            case Accessory accessory:
+                response.Accessory = new ResponseAccessoryDetailsJson
+                {
+                    AccessoryType = (CommunicationEnums.AccessoryType)accessory.AccessoryType
+                };
+                break;
+        }
+
+        return response;
+    }
+
+    private static ResponseCompatibilityJson ToResponse(this Compatibility compatibility, IReadOnlyDictionary<Guid, Guid> standaloneProductIds) => new()
+    {
+        Id = compatibility.Id,
+        CompatibilityType = (CommunicationEnums.CompatibilityType)compatibility.CompatibilityType,
+        ConnectionMode = (CommunicationEnums.ConnectionMode)compatibility.ConnectionMode,
+        Source = compatibility.Source.ToReference(standaloneProductIds),
+        Target = compatibility.Target.ToReference(standaloneProductIds),
+        Required = compatibility.Required?.ToReference(standaloneProductIds),
+        Platforms = compatibility.Platforms.ToFlagList<DomainEnums.Platform, CommunicationEnums.Platform>(),
+        Notes = compatibility.Notes,
+        SourceReference = compatibility.SourceReference
+    };
+
+    private static ResponseComponentReferenceJson ToReference(this Component component, IReadOnlyDictionary<Guid, Guid> standaloneProductIds) => new()
+    {
+        Id = component.Id,
+        Sku = component.Sku,
+        ComponentType = (CommunicationEnums.ComponentType)component.ComponentType,
+        Brand = component.Brand,
+        Model = component.Model,
+        Series = component.Series,
+        ProductId = standaloneProductIds.GetProductId(component.Id)
+    };
+
+    private static Guid? GetProductId(this IReadOnlyDictionary<Guid, Guid> standaloneProductIds, Guid componentId)
+    {
+        return standaloneProductIds.TryGetValue(componentId, out var productId) ? productId : null;
+    }
+
+    /// <summary>
+    /// No domínio, alguns enums são [Flags] (um valor só guarda várias opções, ex.: Platform).
+    /// Na resposta viram uma lista, que é mais simples de consumir no front. A conversão é feita
+    /// pelo nome, então os nomes precisam ser iguais nos dois enums.
+    /// </summary>
+    private static List<TTarget> ToFlagList<TSource, TTarget>(this TSource flags)
+        where TSource : struct, Enum
+        where TTarget : struct, Enum
+    {
+        return Enum.GetValues<TSource>()
+            .Where(flag => Convert.ToInt64(flag) != 0 && flags.HasFlag(flag))
+            .Select(flag => Enum.Parse<TTarget>(flag.ToString()))
             .ToList();
     }
 }

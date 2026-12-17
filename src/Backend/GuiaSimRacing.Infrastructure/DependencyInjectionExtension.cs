@@ -52,6 +52,7 @@ public static class DependencyInjectionExtension
         services.AddScoped<IProductUpdateOnlyRepository, ProductRepository>();
 
         services.AddScoped<ICompatibilityWriteOnlyRepository, CompatibilityRepository>();
+        services.AddScoped<ICompatibilityReadOnlyRepository, CompatibilityRepository>();
         services.AddScoped<ICompatibilityUpdateOnlyRepository, CompatibilityRepository>();
     }
 }

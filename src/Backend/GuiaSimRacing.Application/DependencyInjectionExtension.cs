@@ -1,4 +1,5 @@
 using GuiaSimRacing.Application.UseCases.Catalog.Import;
+using GuiaSimRacing.Application.UseCases.Products.GetById;
 using GuiaSimRacing.Application.UseCases.Products.GetPaginated;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -17,5 +18,6 @@ public static class DependencyInjectionExtension
     {
         services.AddScoped<IImportCatalogUseCase, ImportCatalogUseCase>();
         services.AddScoped<IGetPaginatedProductsUseCase, GetPaginatedProductsUseCase>();
+        services.AddScoped<IGetProductByIdUseCase, GetProductByIdUseCase>();
     }
 }

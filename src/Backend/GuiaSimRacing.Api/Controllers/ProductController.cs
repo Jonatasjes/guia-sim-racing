@@ -1,4 +1,5 @@
 using Asp.Versioning;
+using GuiaSimRacing.Application.UseCases.Products.GetById;
 using GuiaSimRacing.Application.UseCases.Products.GetPaginated;
 using GuiaSimRacing.Communication.Responses;
 using Microsoft.AspNetCore.Mvc;
@@ -28,6 +29,27 @@ public class ProductController : ControllerBase
         [FromQuery] int pageSize = 10)
     {
         var result = await useCase.Execute(page, pageSize);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Busca um produto pelo id, com tudo o que se relaciona a ele.
+    /// </summary>
+    /// <remarks>
+    /// Traz os dados do produto, os componentes que vêm nele (cada um com os detalhes do seu
+    /// tipo: base, volante, pedal, câmbio, freio de mão ou acessório) e as compatibilidades
+    /// de cada componente.
+    /// </remarks>
+    /// <param name="id">Id do produto.</param>
+    [HttpGet("{id:guid}")]
+    [ProducesResponseType(typeof(ResponseProductJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetById(
+        [FromServices] IGetProductByIdUseCase useCase,
+        [FromRoute] Guid id)
+    {
+        var result = await useCase.Execute(id);
 
         return Ok(result);
     }

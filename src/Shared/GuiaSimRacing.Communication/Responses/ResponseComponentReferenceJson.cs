@@ -1,0 +1,17 @@
+using GuiaSimRacing.Communication.Enums;
+
+namespace GuiaSimRacing.Communication.Responses;
+
+/// <summary>Dados resumidos de um componente citado por outro (compatibilidade, peça combinada).</summary>
+public class ResponseComponentReferenceJson
+{
+    public Guid Id { get; set; }
+    public string Sku { get; set; } = string.Empty;
+    public ComponentType ComponentType { get; set; }
+    public string Brand { get; set; } = string.Empty;
+    public string Model { get; set; } = string.Empty;
+    public string? Series { get; set; }
+
+    /// <summary>Id do produto avulso desse componente, quando ele também é vendido sozinho. Null se só vem em kits.</summary>
+    public Guid? ProductId { get; set; }
+}

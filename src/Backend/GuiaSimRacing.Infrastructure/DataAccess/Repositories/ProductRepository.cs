@@ -1,4 +1,5 @@
 using GuiaSimRacing.Domain.Entities;
+using GuiaSimRacing.Domain.Enums;
 using GuiaSimRacing.Domain.Repositories.Product;
 using Microsoft.EntityFrameworkCore;
 
@@ -29,6 +30,37 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
             .ToListAsync();
 
         return (totalCount, items);
+    }
+
+    public async Task<Product?> GetById(Guid id)
+    {
+        // Com TPT, carregar o Component já traz os dados da tabela do tipo (WheelBases, Pedals...).
+        return await _dbContext.Products
+            .AsNoTracking()
+            .Include(product => product.Components)
+                .ThenInclude(productComponent => productComponent.Component)
+                    .ThenInclude(component => ((Shifter)component).CombinedWith)
+            .Include(product => product.Components)
+                .ThenInclude(productComponent => productComponent.Component)
+                    .ThenInclude(component => ((Handbrake)component).CombinedWith)
+            .FirstOrDefaultAsync(product => product.Id == id);
+    }
+
+    public async Task<Dictionary<Guid, Guid>> GetStandaloneProductIdsByComponentIds(List<Guid> componentIds)
+    {
+        var links = await _dbContext.ProductComponents
+            .AsNoTracking()
+            .Where(productComponent =>
+                componentIds.Contains(productComponent.ComponentId) &&
+                productComponent.Product.ProductType != ProductType.Kit)
+            .OrderBy(productComponent => productComponent.Product.Name)
+            .Select(productComponent => new { productComponent.ComponentId, productComponent.ProductId })
+            .ToListAsync();
+
+        // Se o mesmo componente for vendido avulso em mais de um produto, fica o primeiro pelo nome.
+        return links
+            .GroupBy(link => link.ComponentId)
+            .ToDictionary(group => group.Key, group => group.First().ProductId);
     }
 
     public async Task<List<Product>> GetAll()
