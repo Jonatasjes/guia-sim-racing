@@ -26,6 +26,12 @@ public class ResponseProductComponentJson
     public List<ConnectionType> Connections { get; set; } = [];
     public string? Notes { get; set; }
 
+    /// <summary>Imagem principal da peça. Null se ela não tem imagem.</summary>
+    public string? MainImageUrl { get; set; }
+
+    /// <summary>Imagens da peça, na ordem de exibição.</summary>
+    public List<string> ImageUrls { get; set; } = [];
+
     /// <summary>Quantas unidades desse componente vêm no produto.</summary>
     public short Quantity { get; set; }
 

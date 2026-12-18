@@ -18,4 +18,7 @@ public abstract class Component : EntityBase
     public decimal? WeightKg { get; set; }
     public ConnectionType Connection { get; set; }
     public string? Notes { get; set; }
+
+    /// <summary>Links das imagens da peça, na ordem de exibição. A primeira é a imagem principal.</summary>
+    public List<string> ImageUrls { get; set; } = [];
 }

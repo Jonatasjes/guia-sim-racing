@@ -19,7 +19,7 @@ internal static class ProductExtensions
         ProductType = (CommunicationEnums.ProductType)product.ProductType,
         Platforms = product.Platforms.ToFlagList<DomainEnums.Platform, CommunicationEnums.Platform>(),
         TargetLevel = (CommunicationEnums.TargetLevel?)product.TargetLevel,
-        ImageUrl = product.ImageUrl
+        ImageUrl = product.ResolveImageUrls().FirstOrDefault()
     };
 
     /// <param name="standaloneProductIds">
@@ -41,7 +41,8 @@ internal static class ProductExtensions
         ProductType = (CommunicationEnums.ProductType)product.ProductType,
         Platforms = product.Platforms.ToFlagList<DomainEnums.Platform, CommunicationEnums.Platform>(),
         Url = product.Url,
-        ImageUrl = product.ImageUrl,
+        MainImageUrl = product.ResolveImageUrls().FirstOrDefault(),
+        ImageUrls = product.ResolveImageUrls(),
         WeightKg = product.WeightKg,
         Connections = product.Connection.ToFlagList<DomainEnums.ConnectionType, CommunicationEnums.ConnectionType>(),
         TargetLevel = (CommunicationEnums.TargetLevel?)product.TargetLevel,
@@ -49,9 +50,7 @@ internal static class ProductExtensions
         Notes = product.Notes,
         ReviewContent = product.ReviewContent,
         YoutubeUrl = product.YoutubeUrl,
-        Components = product.Components
-            .OrderBy(productComponent => productComponent.Component.ComponentType)
-            .ThenBy(productComponent => productComponent.Component.Sku)
+        Components = product.OrderedComponents()
             .Select(productComponent => productComponent.ToResponse(compatibilities, standaloneProductIds))
             .ToList()
     };
@@ -76,6 +75,8 @@ internal static class ProductExtensions
             WeightKg = component.WeightKg,
             Connections = component.Connection.ToFlagList<DomainEnums.ConnectionType, CommunicationEnums.ConnectionType>(),
             Notes = component.Notes,
+            MainImageUrl = component.ImageUrls.FirstOrDefault(),
+            ImageUrls = [.. component.ImageUrls],
             Quantity = productComponent.Quantity,
             Compatibilities = compatibilities
                 .Where(compatibility => compatibility.SourceId == component.Id || compatibility.TargetId == component.Id)
@@ -195,8 +196,41 @@ internal static class ProductExtensions
         Brand = component.Brand,
         Model = component.Model,
         Series = component.Series,
+        MainImageUrl = component.ImageUrls.FirstOrDefault(),
         ProductId = standaloneProductIds.GetProductId(component.Id)
     };
+
+    /// <summary>
+    /// Imagens que representam o produto: as próprias; se não tiver, as do componente, quando é
+    /// um só (produto avulso); num kit sem imagem própria, a principal de cada componente.
+    /// Os componentes precisam estar carregados.
+    /// </summary>
+    private static List<string> ResolveImageUrls(this Product product)
+    {
+        if (product.ImageUrls.Count > 0)
+            return [.. product.ImageUrls];
+
+        var components = product.OrderedComponents()
+            .Select(productComponent => productComponent.Component)
+            .ToList();
+
+        if (components.Count == 1)
+            return [.. components[0].ImageUrls];
+
+        return components
+            .Select(component => component.ImageUrls.FirstOrDefault())
+            .OfType<string>()
+            .Distinct()
+            .ToList();
+    }
+
+    /// <summary>Componentes na ordem usada em toda a resposta: por tipo (base, volante, pedal...) e SKU.</summary>
+    private static IEnumerable<ProductComponent> OrderedComponents(this Product product)
+    {
+        return product.Components
+            .OrderBy(productComponent => productComponent.Component.ComponentType)
+            .ThenBy(productComponent => productComponent.Component.Sku);
+    }
 
     private static Guid? GetProductId(this IReadOnlyDictionary<Guid, Guid> standaloneProductIds, Guid componentId)
     {

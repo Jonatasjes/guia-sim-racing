@@ -16,4 +16,6 @@ internal sealed class ComponentRepository : IComponentWriteOnlyRepository, IComp
     public async Task Add(Component component) => await _dbContext.Components.AddAsync(component);
 
     public async Task<List<Component>> GetAll() => await _dbContext.Components.ToListAsync();
+
+    public async Task<Component?> GetById(Guid id) => await _dbContext.Components.FirstOrDefaultAsync(component => component.Id == id);
 }

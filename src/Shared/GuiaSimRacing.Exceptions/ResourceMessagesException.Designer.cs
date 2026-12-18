@@ -375,5 +375,41 @@ namespace GuiaSimRacing.Exceptions {
                 return ResourceManager.GetString("FILTER_LOAD_CELL_RANGE_INVALID", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informe pelo menos um link de imagem..
+        /// </summary>
+        public static string IMAGES_REQUIRED {
+            get {
+                return ResourceManager.GetString("IMAGES_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O link da imagem pode ter no máximo 500 caracteres..
+        /// </summary>
+        public static string IMAGE_URL_MAX_LENGTH {
+            get {
+                return ResourceManager.GetString("IMAGE_URL_MAX_LENGTH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cada produto ou componente pode ter no máximo {0} imagens..
+        /// </summary>
+        public static string IMAGES_LIMIT {
+            get {
+                return ResourceManager.GetString("IMAGES_LIMIT", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Componente não encontrado..
+        /// </summary>
+        public static string COMPONENT_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("COMPONENT_NOT_FOUND", resourceCulture);
+            }
+        }
     }
 }

@@ -19,6 +19,7 @@ internal class ComponentConfiguration : IEntityTypeConfiguration<Component>
         builder.Property(component => component.Series).HasMaxLength(60);
         builder.Property(component => component.Status).HasConversion<string>().HasMaxLength(20);
         builder.Property(component => component.WeightKg).HasPrecision(6, 2);
+        builder.Property(component => component.ImageUrls).HasColumnType("text[]");
     }
 }
 

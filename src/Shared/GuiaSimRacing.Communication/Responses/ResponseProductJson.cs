@@ -14,7 +14,16 @@ public class ResponseProductJson
     public ProductType ProductType { get; set; }
     public List<Platform> Platforms { get; set; } = [];
     public string? Url { get; set; }
-    public string? ImageUrl { get; set; }
+
+    /// <summary>Imagem principal (a primeira de <see cref="ImageUrls"/>). Null se não houver nenhuma imagem.</summary>
+    public string? MainImageUrl { get; set; }
+
+    /// <summary>
+    /// Imagens para a galeria, na ordem de exibição: as próprias do produto; se ele não tiver,
+    /// as do componente (produto avulso) ou a principal de cada componente (kit).
+    /// </summary>
+    public List<string> ImageUrls { get; set; } = [];
+
     public decimal? WeightKg { get; set; }
     public List<ConnectionType> Connections { get; set; } = [];
     public TargetLevel? TargetLevel { get; set; }

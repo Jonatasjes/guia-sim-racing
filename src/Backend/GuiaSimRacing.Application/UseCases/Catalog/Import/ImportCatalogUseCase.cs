@@ -93,6 +93,10 @@ public class ImportCatalogUseCase : IImportCatalogUseCase
                 }
 
                 component.CopyFrom(draft.Entity);
+
+                if (draft.HasImageColumn)
+                    component.ImageUrls = draft.Entity.ImageUrls;
+
                 summary.Updated++;
             }
             else
@@ -208,12 +212,14 @@ public class ImportCatalogUseCase : IImportCatalogUseCase
         target.ProductType = source.ProductType;
         target.Platforms = source.Platforms;
         target.Url = source.Url;
-        target.ImageUrl = source.ImageUrl;
         target.WeightKg = source.WeightKg;
         target.Connection = source.Connection;
         target.TargetLevel = source.TargetLevel;
         target.LevelNotes = source.LevelNotes;
         target.Notes = source.Notes;
+
+        if (draft.HasImageColumn)
+            target.ImageUrls = source.ImageUrls;
 
         if (draft.HasReviewColumns)
         {

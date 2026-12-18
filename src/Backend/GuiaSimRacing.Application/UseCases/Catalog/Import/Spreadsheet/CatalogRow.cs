@@ -176,6 +176,43 @@ internal sealed class CatalogRow
         return default;
     }
 
+    /// <summary>
+    /// Lê uma lista de URLs separadas por ";", mantendo a ordem e ignorando repetidas.
+    /// Cada URL precisa ser HTTP ou HTTPS e respeitar o tamanho máximo.
+    /// </summary>
+    public List<string> UrlList(string column, int itemMaxLength)
+    {
+        var text = ReadText(column);
+
+        if (text is null)
+            return [];
+
+        var urls = new List<string>();
+
+        foreach (var item in text.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            if (item.Length > itemMaxLength)
+            {
+                AddError(ResourceMessagesException.CATALOG_FIELD_MAX_LENGTH, column, itemMaxLength);
+                continue;
+            }
+
+            var isHttpUrl = Uri.TryCreate(item, UriKind.Absolute, out var uri)
+                && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
+
+            if (isHttpUrl == false)
+            {
+                AddInvalidError(column, item);
+                continue;
+            }
+
+            if (urls.Contains(item) == false)
+                urls.Add(item);
+        }
+
+        return urls;
+    }
+
     public void AddError(string messageFormat, params object[] extraArguments)
     {
         object[] arguments = [SheetName, Number, .. extraArguments];

@@ -13,7 +13,11 @@ public class Product : EntityBase
     public ProductType ProductType { get; set; }
     public Platform Platforms { get; set; }
     public string? Url { get; set; }
-    public string? ImageUrl { get; set; }
+    /// <summary>
+    /// Imagens próprias do produto (ex.: foto do kit montado), na ordem de exibição. Opcional:
+    /// sem imagens próprias, o produto usa as dos componentes.
+    /// </summary>
+    public List<string> ImageUrls { get; set; } = [];
     public decimal? WeightKg { get; set; }
     public ConnectionType Connection { get; set; }
     public TargetLevel? TargetLevel { get; set; }

@@ -146,4 +146,16 @@
   <data name="FILTER_LOAD_CELL_RANGE_INVALID" xml:space="preserve">
     <value>Minimum load cell capacity cannot be greater than the maximum.</value>
   </data>
+  <data name="IMAGES_REQUIRED" xml:space="preserve">
+    <value>Provide at least one image URL.</value>
+  </data>
+  <data name="IMAGE_URL_MAX_LENGTH" xml:space="preserve">
+    <value>The image URL can have at most 500 characters.</value>
+  </data>
+  <data name="IMAGES_LIMIT" xml:space="preserve">
+    <value>Each product or component can have at most {0} images.</value>
+  </data>
+  <data name="COMPONENT_NOT_FOUND" xml:space="preserve">
+    <value>Component not found.</value>
+  </data>
 </root>

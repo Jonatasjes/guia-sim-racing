@@ -14,5 +14,7 @@ public class ResponseProductSummaryJson
     public ProductType ProductType { get; set; }
     public List<Platform> Platforms { get; set; } = [];
     public TargetLevel? TargetLevel { get; set; }
+
+    /// <summary>Imagem principal do produto (a própria ou, se não tiver, a dos componentes). Null se não houver nenhuma.</summary>
     public string? ImageUrl { get; set; }
 }

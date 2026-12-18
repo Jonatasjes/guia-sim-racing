@@ -7,4 +7,6 @@ internal abstract class DatabaseVersions
     internal const int ADD_PRODUCT_IMAGE_URL = 3;
     internal const int CATALOG_SCHEMA = 4;
     internal const int ADD_PRODUCT_REVIEW = 5;
+    internal const int PRODUCT_IMAGE_URLS = 6;
+    internal const int COMPONENT_IMAGE_URLS = 7;
 }

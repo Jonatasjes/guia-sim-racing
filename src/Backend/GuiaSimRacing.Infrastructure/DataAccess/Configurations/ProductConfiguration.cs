@@ -19,7 +19,7 @@ internal class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.Property(product => product.Status).HasConversion<string>().HasMaxLength(20);
         builder.Property(product => product.ProductType).HasConversion<string>().HasMaxLength(20);
         builder.Property(product => product.Url).HasMaxLength(500);
-        builder.Property(product => product.ImageUrl).HasMaxLength(500);
+        builder.Property(product => product.ImageUrls).HasColumnType("text[]");
         builder.Property(product => product.WeightKg).HasPrecision(6, 2);
         builder.Property(product => product.TargetLevel).HasConversion<string>().HasMaxLength(20);
         builder.Property(product => product.LevelNotes).HasMaxLength(300);

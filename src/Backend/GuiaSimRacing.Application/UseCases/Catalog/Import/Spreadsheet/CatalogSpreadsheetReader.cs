@@ -180,6 +180,9 @@ internal static class CatalogSpreadsheetReader
         if (sheet is null)
             return;
 
+        // Coluna opcional, como na aba Products: sem ela, as imagens do banco são mantidas.
+        var hasImageColumn = sheet.HasColumn("ImageUrls");
+
         foreach (var row in sheet.Rows())
         {
             var component = createComponent(row);
@@ -193,15 +196,18 @@ internal static class CatalogSpreadsheetReader
             component.Connection = row.Flags<ConnectionType>("Connection");
             component.Notes = row.OptionalText("Notes");
 
+            if (hasImageColumn)
+                component.ImageUrls = row.UrlList("ImageUrls", URL_MAX_LENGTH);
+
             var combinedWithSku = combinedWithColumn is null ? null : row.OptionalText(combinedWithColumn);
 
-            catalog.Components.Add(new ComponentDraft(sheet.Name, row.Number, component, combinedWithSku));
+            catalog.Components.Add(new ComponentDraft(sheet.Name, row.Number, component, combinedWithSku, hasImageColumn));
         }
     }
 
     private static void ReadProducts(XLWorkbook workbook, CatalogSpreadsheet catalog)
     {
-        string[] columns = ["SKU", "Status", "Name", "Brand", "Model", "Series", "ProductType", "Platforms", "Url", "ImageUrl",
+        string[] columns = ["SKU", "Status", "Name", "Brand", "Model", "Series", "ProductType", "Platforms", "Url",
             "WeightKg", "Connection", "Notes", "TargetLevel", "LevelNotes"];
 
         var sheet = CatalogSheet.Open(workbook, "Products", columns, catalog.Errors);
@@ -210,6 +216,13 @@ internal static class CatalogSpreadsheetReader
             return;
 
         var hasReviewColumns = sheet.HasColumn("ReviewContent") && sheet.HasColumn("YoutubeUrl");
+
+        // Imagens: links separados por ";", o primeiro é a imagem principal. A coluna é opcional:
+        // sem ela, as imagens do banco (por exemplo, cadastradas pelo endpoint) são mantidas.
+        // "ImageUrl" é o nome antigo da coluna e continua aceito.
+        var imageColumn = sheet.HasColumn("ImageUrls") ? "ImageUrls"
+            : sheet.HasColumn("ImageUrl") ? "ImageUrl"
+            : null;
 
         foreach (var row in sheet.Rows())
         {
@@ -224,7 +237,7 @@ internal static class CatalogSpreadsheetReader
                 ProductType = row.RequiredEnum<ProductType>("ProductType"),
                 Platforms = row.Flags<Platform>("Platforms"),
                 Url = row.OptionalText("Url", URL_MAX_LENGTH),
-                ImageUrl = row.OptionalText("ImageUrl", URL_MAX_LENGTH),
+                ImageUrls = imageColumn is null ? [] : row.UrlList(imageColumn, URL_MAX_LENGTH),
                 WeightKg = row.OptionalPositiveDecimal("WeightKg"),
                 Connection = row.Flags<ConnectionType>("Connection"),
                 Notes = row.OptionalText("Notes"),
@@ -238,7 +251,7 @@ internal static class CatalogSpreadsheetReader
                 product.YoutubeUrl = row.OptionalText("YoutubeUrl", URL_MAX_LENGTH);
             }
 
-            catalog.Products.Add(new ProductDraft(row.Number, product, hasReviewColumns));
+            catalog.Products.Add(new ProductDraft(row.Number, product, hasReviewColumns, imageColumn is not null));
         }
     }
 

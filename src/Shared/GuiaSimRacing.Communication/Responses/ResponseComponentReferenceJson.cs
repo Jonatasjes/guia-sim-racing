@@ -12,6 +12,9 @@ public class ResponseComponentReferenceJson
     public string Model { get; set; } = string.Empty;
     public string? Series { get; set; }
 
+    /// <summary>Imagem principal da peça. Null se ela não tem imagem.</summary>
+    public string? MainImageUrl { get; set; }
+
     /// <summary>Id do produto avulso desse componente, quando ele também é vendido sozinho. Null se só vem em kits.</summary>
     public Guid? ProductId { get; set; }
 }

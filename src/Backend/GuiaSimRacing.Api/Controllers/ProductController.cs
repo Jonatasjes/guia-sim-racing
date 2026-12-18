@@ -1,4 +1,5 @@
 using Asp.Versioning;
+using GuiaSimRacing.Application.UseCases.Products.AddImages;
 using GuiaSimRacing.Application.UseCases.Products.Delete;
 using GuiaSimRacing.Application.UseCases.Products.Filter;
 using GuiaSimRacing.Application.UseCases.Products.GetById;
@@ -100,5 +101,30 @@ public class ProductController : ControllerBase
         await useCase.Execute(id);
 
         return NoContent();
+    }
+
+    /// <summary>
+    /// Adiciona imagens próprias ao produto (ex.: foto do kit montado).
+    /// </summary>
+    /// <remarks>
+    /// Só é preciso quando o produto tem foto própria: sem ela, o produto usa as imagens dos
+    /// componentes. As imagens entram no fim da lista, na ordem enviada; a primeira é a principal.
+    /// Links que o produto já tem são ignorados, e o limite é de 20 imagens. Se a aba Products
+    /// tiver a coluna ImageUrls (ou ImageUrl), a próxima importação substitui a lista pela da planilha.
+    /// A resposta traz só as imagens próprias do produto.
+    /// </remarks>
+    /// <param name="id">Id do produto.</param>
+    [HttpPost("{id:guid}/images")]
+    [ProducesResponseType(typeof(ResponseImagesJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> AddImages(
+        [FromServices] IAddProductImagesUseCase useCase,
+        [FromRoute] Guid id,
+        [FromBody] RequestAddImagesJson request)
+    {
+        var result = await useCase.Execute(id, request);
+
+        return Ok(result);
     }
 }
