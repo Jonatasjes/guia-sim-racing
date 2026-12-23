@@ -78,7 +78,7 @@
     <value>Categoria não encontrada.</value>
   </data>
   <data name="PRODUCT_IMAGE_URL_INVALID" xml:space="preserve">
-    <value>Informe uma URL de imagem válida usando HTTP ou HTTPS.</value>
+    <value>Informe uma URL de imagem válida (HTTP, HTTPS ou caminho começando com "/").</value>
   </data>
   <data name="CATALOG_FILE_REQUIRED" xml:space="preserve">
     <value>Envie a planilha do catálogo em formato .xlsx.</value>

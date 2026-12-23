@@ -197,7 +197,7 @@ internal static class CatalogSpreadsheetReader
             component.Notes = row.OptionalText("Notes");
 
             if (hasImageColumn)
-                component.ImageUrls = row.UrlList("ImageUrls", URL_MAX_LENGTH);
+                component.ImageUrls = row.ImageUrlList("ImageUrls", URL_MAX_LENGTH);
 
             var combinedWithSku = combinedWithColumn is null ? null : row.OptionalText(combinedWithColumn);
 
@@ -237,7 +237,7 @@ internal static class CatalogSpreadsheetReader
                 ProductType = row.RequiredEnum<ProductType>("ProductType"),
                 Platforms = row.Flags<Platform>("Platforms"),
                 Url = row.OptionalText("Url", URL_MAX_LENGTH),
-                ImageUrls = imageColumn is null ? [] : row.UrlList(imageColumn, URL_MAX_LENGTH),
+                ImageUrls = imageColumn is null ? [] : row.ImageUrlList(imageColumn, URL_MAX_LENGTH),
                 WeightKg = row.OptionalPositiveDecimal("WeightKg"),
                 Connection = row.Flags<ConnectionType>("Connection"),
                 Notes = row.OptionalText("Notes"),

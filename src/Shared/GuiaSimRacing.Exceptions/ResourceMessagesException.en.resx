@@ -78,7 +78,7 @@
     <value>Category not found.</value>
   </data>
   <data name="PRODUCT_IMAGE_URL_INVALID" xml:space="preserve">
-    <value>Provide a valid image URL using HTTP or HTTPS.</value>
+    <value>Provide a valid image URL (HTTP, HTTPS or a path starting with "/").</value>
   </data>
   <data name="CATALOG_FILE_REQUIRED" xml:space="preserve">
     <value>Send the catalog spreadsheet as an .xlsx file.</value>

@@ -170,7 +170,7 @@ namespace GuiaSimRacing.Exceptions {
         }
 
         /// <summary>
-        ///   Looks up a localized string similar to Informe uma URL de imagem válida usando HTTP ou HTTPS..
+        ///   Looks up a localized string similar to Informe uma URL de imagem válida (HTTP, HTTPS ou caminho começando com &quot;/&quot;)..
         /// </summary>
         public static string PRODUCT_IMAGE_URL_INVALID {
             get {

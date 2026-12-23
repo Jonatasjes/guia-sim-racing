@@ -28,6 +28,18 @@ public class RequestAddImagesValidatorTests
         result.IsValid.ShouldBeTrue();
     }
 
+    [Theory]
+    [InlineData("/GTX2-BLK300BLK-img-01.png")]
+    [InlineData("/images/products/kit-g923.webp")]
+    public void Success_WhenUrlIsRootRelativePath(string url)
+    {
+        var request = new RequestAddImagesJson { ImageUrls = [url] };
+
+        var result = new RequestAddImagesValidator().Validate(request);
+
+        result.IsValid.ShouldBeTrue();
+    }
+
     [Fact]
     public void Error_WhenListIsEmpty()
     {
@@ -41,6 +53,9 @@ public class RequestAddImagesValidatorTests
     [InlineData("imagem.webp")]
     [InlineData("ftp://images.example.com/1.webp")]
     [InlineData("javascript:alert(1)")]
+    [InlineData("//images.example.com/1.webp")]
+    [InlineData("/imagem com espaco.webp")]
+    [InlineData("/pasta\\imagem.webp")]
     public void Error_WhenUrlIsInvalid(string url)
     {
         var request = RequestAddImagesJsonBuilder.Build(count: 1);

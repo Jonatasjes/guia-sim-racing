@@ -1,4 +1,5 @@
 using ClosedXML.Excel;
+using GuiaSimRacing.Application.UseCases.Images;
 using GuiaSimRacing.Exceptions;
 using System.Globalization;
 
@@ -177,10 +178,11 @@ internal sealed class CatalogRow
     }
 
     /// <summary>
-    /// Lê uma lista de URLs separadas por ";", mantendo a ordem e ignorando repetidas.
-    /// Cada URL precisa ser HTTP ou HTTPS e respeitar o tamanho máximo.
+    /// Lê uma lista de links de imagem separados por ";", mantendo a ordem (o primeiro é a imagem
+    /// principal) e ignorando repetidos. Cada link precisa ser http/https ou um caminho a partir
+    /// da raiz ("/foto.png") e respeitar o tamanho máximo.
     /// </summary>
-    public List<string> UrlList(string column, int itemMaxLength)
+    public List<string> ImageUrlList(string column, int itemMaxLength)
     {
         var text = ReadText(column);
 
@@ -197,10 +199,7 @@ internal sealed class CatalogRow
                 continue;
             }
 
-            var isHttpUrl = Uri.TryCreate(item, UriKind.Absolute, out var uri)
-                && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps);
-
-            if (isHttpUrl == false)
+            if (ImageUrlRules.IsValid(item) == false)
             {
                 AddInvalidError(column, item);
                 continue;
