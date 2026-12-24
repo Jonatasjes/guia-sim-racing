@@ -429,5 +429,23 @@ namespace GuiaSimRacing.Exceptions {
                 return ResourceManager.GetString("YOUTUBE_URL_MAX_LENGTH", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O review pode ter no máximo {0} caracteres..
+        /// </summary>
+        public static string REVIEW_CONTENT_MAX_LENGTH {
+            get {
+                return ResourceManager.GetString("REVIEW_CONTENT_MAX_LENGTH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A visão geral pode ter no máximo {0} caracteres..
+        /// </summary>
+        public static string PRODUCT_NOTES_MAX_LENGTH {
+            get {
+                return ResourceManager.GetString("PRODUCT_NOTES_MAX_LENGTH", resourceCulture);
+            }
+        }
     }
 }

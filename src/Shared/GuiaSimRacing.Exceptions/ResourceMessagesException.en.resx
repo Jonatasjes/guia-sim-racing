@@ -164,4 +164,10 @@
   <data name="YOUTUBE_URL_MAX_LENGTH" xml:space="preserve">
     <value>The video link can have at most 500 characters.</value>
   </data>
+  <data name="REVIEW_CONTENT_MAX_LENGTH" xml:space="preserve">
+    <value>The review can have at most {0} characters.</value>
+  </data>
+  <data name="PRODUCT_NOTES_MAX_LENGTH" xml:space="preserve">
+    <value>The overview can have at most {0} characters.</value>
+  </data>
 </root>

@@ -3,6 +3,8 @@ using GuiaSimRacing.Application.UseCases.Products.AddImages;
 using GuiaSimRacing.Application.UseCases.Products.Delete;
 using GuiaSimRacing.Application.UseCases.Products.Filter;
 using GuiaSimRacing.Application.UseCases.Products.GetById;
+using GuiaSimRacing.Application.UseCases.Products.UpdateNotes;
+using GuiaSimRacing.Application.UseCases.Products.UpdateReview;
 using GuiaSimRacing.Application.UseCases.Products.UpdateYoutubeUrl;
 using GuiaSimRacing.Communication.Requests;
 using GuiaSimRacing.Communication.Responses;
@@ -145,6 +147,52 @@ public class ProductController : ControllerBase
         [FromServices] IUpdateProductYoutubeUrlUseCase useCase,
         [FromRoute] Guid id,
         [FromBody] RequestUpdateYoutubeUrlJson request)
+    {
+        await useCase.Execute(id, request);
+
+        return NoContent();
+    }
+
+    /// <summary>
+    /// Grava o texto do review do produto, em HTML (como sai do editor do admin). Enviar vazio
+    /// remove o texto.
+    /// </summary>
+    /// <remarks>
+    /// O site limpa o HTML antes de exibir, deixando só títulos, parágrafos, negrito, itálico,
+    /// listas, citações e links. Se a aba Products da planilha tiver as colunas ReviewContent e
+    /// YoutubeUrl, a próxima importação substitui o texto pelo da planilha.
+    /// </remarks>
+    /// <param name="id">Id do produto.</param>
+    [HttpPut("{id:guid}/review")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> UpdateReview(
+        [FromServices] IUpdateProductReviewUseCase useCase,
+        [FromRoute] Guid id,
+        [FromBody] RequestUpdateReviewJson request)
+    {
+        await useCase.Execute(id, request);
+
+        return NoContent();
+    }
+
+    /// <summary>
+    /// Grava a visão geral do produto, em texto simples. Enviar vazio remove o texto.
+    /// </summary>
+    /// <remarks>
+    /// As quebras de linha são mantidas. A coluna Notes da aba Products é obrigatória na
+    /// planilha, então a próxima importação sempre substitui este texto pelo da planilha.
+    /// </remarks>
+    /// <param name="id">Id do produto.</param>
+    [HttpPut("{id:guid}/notes")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> UpdateNotes(
+        [FromServices] IUpdateProductNotesUseCase useCase,
+        [FromRoute] Guid id,
+        [FromBody] RequestUpdateProductNotesJson request)
     {
         await useCase.Execute(id, request);
 
