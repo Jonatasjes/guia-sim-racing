@@ -158,4 +158,10 @@
   <data name="COMPONENT_NOT_FOUND" xml:space="preserve">
     <value>Componente no encontrado.</value>
   </data>
+  <data name="YOUTUBE_URL_INVALID" xml:space="preserve">
+    <value>Informe un enlace de video de YouTube (youtube.com o youtu.be).</value>
+  </data>
+  <data name="YOUTUBE_URL_MAX_LENGTH" xml:space="preserve">
+    <value>El enlace del video puede tener como máximo 500 caracteres.</value>
+  </data>
 </root>

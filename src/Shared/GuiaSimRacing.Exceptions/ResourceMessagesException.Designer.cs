@@ -411,5 +411,23 @@ namespace GuiaSimRacing.Exceptions {
                 return ResourceManager.GetString("COMPONENT_NOT_FOUND", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informe um link de vídeo do YouTube (youtube.com ou youtu.be)..
+        /// </summary>
+        public static string YOUTUBE_URL_INVALID {
+            get {
+                return ResourceManager.GetString("YOUTUBE_URL_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O link do vídeo pode ter no máximo 500 caracteres..
+        /// </summary>
+        public static string YOUTUBE_URL_MAX_LENGTH {
+            get {
+                return ResourceManager.GetString("YOUTUBE_URL_MAX_LENGTH", resourceCulture);
+            }
+        }
     }
 }

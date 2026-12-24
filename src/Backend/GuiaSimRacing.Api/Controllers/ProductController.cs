@@ -3,6 +3,7 @@ using GuiaSimRacing.Application.UseCases.Products.AddImages;
 using GuiaSimRacing.Application.UseCases.Products.Delete;
 using GuiaSimRacing.Application.UseCases.Products.Filter;
 using GuiaSimRacing.Application.UseCases.Products.GetById;
+using GuiaSimRacing.Application.UseCases.Products.UpdateYoutubeUrl;
 using GuiaSimRacing.Communication.Requests;
 using GuiaSimRacing.Communication.Responses;
 using Microsoft.AspNetCore.Mvc;
@@ -126,5 +127,27 @@ public class ProductController : ControllerBase
         var result = await useCase.Execute(id, request);
 
         return Ok(result);
+    }
+
+    /// <summary>
+    /// Grava o link do vídeo de review do produto no YouTube. Enviar vazio remove o vídeo.
+    /// </summary>
+    /// <remarks>
+    /// Aceita links do youtube.com e do youtu.be. Se a aba Products da planilha tiver as colunas
+    /// ReviewContent e YoutubeUrl, a próxima importação substitui o link pelo da planilha.
+    /// </remarks>
+    /// <param name="id">Id do produto.</param>
+    [HttpPut("{id:guid}/youtube")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> UpdateYoutubeUrl(
+        [FromServices] IUpdateProductYoutubeUrlUseCase useCase,
+        [FromRoute] Guid id,
+        [FromBody] RequestUpdateYoutubeUrlJson request)
+    {
+        await useCase.Execute(id, request);
+
+        return NoContent();
     }
 }
