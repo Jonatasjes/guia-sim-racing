@@ -11,6 +11,15 @@ using GuiaSimRacing.Application.UseCases.Comparisons.Update;
 using GuiaSimRacing.Application.UseCases.Components.AddImages;
 using GuiaSimRacing.Application.UseCases.Components.Filter;
 using GuiaSimRacing.Application.UseCases.Components.GetById;
+using GuiaSimRacing.Application.UseCases.Listings.AddPrice;
+using GuiaSimRacing.Application.UseCases.Listings.ConfirmPrice;
+using GuiaSimRacing.Application.UseCases.Listings.Create;
+using GuiaSimRacing.Application.UseCases.Listings.RegisterError;
+using GuiaSimRacing.Application.UseCases.Listings.Update;
+using GuiaSimRacing.Application.UseCases.Prices.GetByProduct;
+using GuiaSimRacing.Application.UseCases.Prices.GetHistory;
+using GuiaSimRacing.Application.UseCases.Prices.GetPaginated;
+using GuiaSimRacing.Application.UseCases.Prices.GetSummary;
 using GuiaSimRacing.Application.UseCases.Products.AddImages;
 using GuiaSimRacing.Application.UseCases.Products.Delete;
 using GuiaSimRacing.Application.UseCases.Products.Filter;
@@ -18,6 +27,9 @@ using GuiaSimRacing.Application.UseCases.Products.GetById;
 using GuiaSimRacing.Application.UseCases.Products.UpdateNotes;
 using GuiaSimRacing.Application.UseCases.Products.UpdateReview;
 using GuiaSimRacing.Application.UseCases.Products.UpdateYoutubeUrl;
+using GuiaSimRacing.Application.UseCases.Sellers.Create;
+using GuiaSimRacing.Application.UseCases.Sellers.GetAll;
+using GuiaSimRacing.Application.UseCases.Sellers.Update;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace GuiaSimRacing.Application;
@@ -53,5 +65,17 @@ public static class DependencyInjectionExtension
         services.AddScoped<ICreateComparisonUseCase, CreateComparisonUseCase>();
         services.AddScoped<IUpdateComparisonUseCase, UpdateComparisonUseCase>();
         services.AddScoped<IDeleteComparisonUseCase, DeleteComparisonUseCase>();
+        services.AddScoped<ICreateSellerUseCase, CreateSellerUseCase>();
+        services.AddScoped<IGetAllSellersUseCase, GetAllSellersUseCase>();
+        services.AddScoped<IUpdateSellerUseCase, UpdateSellerUseCase>();
+        services.AddScoped<IAddListingPriceUseCase, AddListingPriceUseCase>();
+        services.AddScoped<IConfirmListingPriceUseCase, ConfirmListingPriceUseCase>();
+        services.AddScoped<ICreateListingUseCase, CreateListingUseCase>();
+        services.AddScoped<IRegisterCollectionErrorUseCase, RegisterCollectionErrorUseCase>();
+        services.AddScoped<IUpdateListingUseCase, UpdateListingUseCase>();
+        services.AddScoped<IGetPricesByProductUseCase, GetPricesByProductUseCase>();
+        services.AddScoped<IGetPriceHistoryUseCase, GetPriceHistoryUseCase>();
+        services.AddScoped<IGetPaginatedPricesUseCase, GetPaginatedPricesUseCase>();
+        services.AddScoped<IGetPriceSummaryUseCase, GetPriceSummaryUseCase>();
     }
 }

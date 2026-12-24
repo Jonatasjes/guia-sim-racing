@@ -4,7 +4,9 @@ using GuiaSimRacing.Domain.Repositories.Catalog;
 using GuiaSimRacing.Domain.Repositories.Comparison;
 using GuiaSimRacing.Domain.Repositories.Compatibility;
 using GuiaSimRacing.Domain.Repositories.Component;
+using GuiaSimRacing.Domain.Repositories.Listing;
 using GuiaSimRacing.Domain.Repositories.Product;
+using GuiaSimRacing.Domain.Repositories.Seller;
 using GuiaSimRacing.Infrastructure.DataAccess.Repositories;
 using GuiaSimRacing.Infrastructure.DataAccess;
 using Microsoft.EntityFrameworkCore;
@@ -61,6 +63,14 @@ public static class DependencyInjectionExtension
         services.AddScoped<IComparisonWriteOnlyRepository, ComparisonRepository>();
         services.AddScoped<IComparisonReadOnlyRepository, ComparisonRepository>();
         services.AddScoped<IComparisonUpdateOnlyRepository, ComparisonRepository>();
+
+        services.AddScoped<ISellerWriteOnlyRepository, SellerRepository>();
+        services.AddScoped<ISellerReadOnlyRepository, SellerRepository>();
+        services.AddScoped<ISellerUpdateOnlyRepository, SellerRepository>();
+
+        services.AddScoped<IListingWriteOnlyRepository, ListingRepository>();
+        services.AddScoped<IListingReadOnlyRepository, ListingRepository>();
+        services.AddScoped<IListingUpdateOnlyRepository, ListingRepository>();
 
         services.AddScoped<ICatalogImportWriteOnlyRepository, CatalogRepository>();
         services.AddScoped<ICatalogSummaryReadOnlyRepository, CatalogRepository>();

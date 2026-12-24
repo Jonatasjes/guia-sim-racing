@@ -11,4 +11,5 @@ internal abstract class DatabaseVersions
     internal const int COMPONENT_IMAGE_URLS = 7;
     internal const int TABLE_CATALOG_IMPORTS = 8;
     internal const int TABLE_COMPARISONS = 9;
+    internal const int TABLES_PRICES = 10;
 }

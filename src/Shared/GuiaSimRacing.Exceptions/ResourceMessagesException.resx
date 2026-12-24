@@ -212,4 +212,49 @@
   <data name="COMPARISON_PRODUCTS_DIFFERENT_TYPES" xml:space="preserve">
     <value>Só é possível comparar produtos do mesmo tipo.</value>
   </data>
+  <data name="SELLER_NOT_FOUND" xml:space="preserve">
+    <value>Loja não encontrada.</value>
+  </data>
+  <data name="SELLER_NAME_REQUIRED" xml:space="preserve">
+    <value>Informe o nome da loja.</value>
+  </data>
+  <data name="SELLER_NAME_MAX_LENGTH" xml:space="preserve">
+    <value>O nome da loja pode ter no máximo {0} caracteres.</value>
+  </data>
+  <data name="SELLER_NAME_ALREADY_EXISTS" xml:space="preserve">
+    <value>Já existe uma loja com o nome '{0}'.</value>
+  </data>
+  <data name="SELLER_WEBSITE_INVALID" xml:space="preserve">
+    <value>Informe o site da loja com http:// ou https:// e no máximo {0} caracteres.</value>
+  </data>
+  <data name="LISTING_NOT_FOUND" xml:space="preserve">
+    <value>Anúncio não encontrado.</value>
+  </data>
+  <data name="LISTING_URL_INVALID" xml:space="preserve">
+    <value>Informe o link do anúncio com http:// ou https:// e no máximo {0} caracteres.</value>
+  </data>
+  <data name="LISTING_SELLER_CODE_MAX_LENGTH" xml:space="preserve">
+    <value>O código do produto na loja pode ter no máximo {0} caracteres.</value>
+  </data>
+  <data name="LISTING_ALREADY_EXISTS" xml:space="preserve">
+    <value>Este link já está cadastrado para o produto nesta loja.</value>
+  </data>
+  <data name="LISTING_WITHOUT_PRICE" xml:space="preserve">
+    <value>O anúncio ainda não tem preço para confirmar.</value>
+  </data>
+  <data name="PRICE_VALUE_INVALID" xml:space="preserve">
+    <value>O preço deve ser maior que zero, com até 2 casas decimais.</value>
+  </data>
+  <data name="PRICE_INSTALLMENTS_INVALID" xml:space="preserve">
+    <value>Informe o valor parcelado junto com o número de parcelas.</value>
+  </data>
+  <data name="PRICE_SHIPPING_INVALID" xml:space="preserve">
+    <value>O frete não pode ser negativo e aceita até 2 casas decimais.</value>
+  </data>
+  <data name="PRICE_COLLECTED_AT_FUTURE" xml:space="preserve">
+    <value>A data do preço não pode estar no futuro.</value>
+  </data>
+  <data name="COLLECTION_ERROR_REQUIRED" xml:space="preserve">
+    <value>Informe o erro da coleta.</value>
+  </data>
 </root>

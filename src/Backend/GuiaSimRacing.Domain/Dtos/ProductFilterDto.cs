@@ -4,6 +4,12 @@ namespace GuiaSimRacing.Domain.Dtos;
 
 public record ProductFilterDto
 {
+    /// <summary>Só estes produtos. Null não restringe; lista vazia não traz nenhum.</summary>
+    public List<Guid>? Ids { get; init; }
+
+    /// <summary>Todos menos estes produtos.</summary>
+    public List<Guid>? ExcludedIds { get; init; }
+
     public string? Search { get; init; }
     public List<ProductType>? ProductTypes { get; init; }
 

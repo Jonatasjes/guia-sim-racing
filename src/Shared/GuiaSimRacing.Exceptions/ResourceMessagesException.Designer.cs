@@ -573,5 +573,140 @@ namespace GuiaSimRacing.Exceptions {
                 return ResourceManager.GetString("COMPARISON_PRODUCTS_DIFFERENT_TYPES", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Loja não encontrada..
+        /// </summary>
+        public static string SELLER_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("SELLER_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informe o nome da loja..
+        /// </summary>
+        public static string SELLER_NAME_REQUIRED {
+            get {
+                return ResourceManager.GetString("SELLER_NAME_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O nome da loja pode ter no máximo {0} caracteres..
+        /// </summary>
+        public static string SELLER_NAME_MAX_LENGTH {
+            get {
+                return ResourceManager.GetString("SELLER_NAME_MAX_LENGTH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Já existe uma loja com o nome '{0}'..
+        /// </summary>
+        public static string SELLER_NAME_ALREADY_EXISTS {
+            get {
+                return ResourceManager.GetString("SELLER_NAME_ALREADY_EXISTS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informe o site da loja com http:// ou https:// e no máximo {0} caracteres..
+        /// </summary>
+        public static string SELLER_WEBSITE_INVALID {
+            get {
+                return ResourceManager.GetString("SELLER_WEBSITE_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Anúncio não encontrado..
+        /// </summary>
+        public static string LISTING_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("LISTING_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informe o link do anúncio com http:// ou https:// e no máximo {0} caracteres..
+        /// </summary>
+        public static string LISTING_URL_INVALID {
+            get {
+                return ResourceManager.GetString("LISTING_URL_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O código do produto na loja pode ter no máximo {0} caracteres..
+        /// </summary>
+        public static string LISTING_SELLER_CODE_MAX_LENGTH {
+            get {
+                return ResourceManager.GetString("LISTING_SELLER_CODE_MAX_LENGTH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Este link já está cadastrado para o produto nesta loja..
+        /// </summary>
+        public static string LISTING_ALREADY_EXISTS {
+            get {
+                return ResourceManager.GetString("LISTING_ALREADY_EXISTS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O anúncio ainda não tem preço para confirmar..
+        /// </summary>
+        public static string LISTING_WITHOUT_PRICE {
+            get {
+                return ResourceManager.GetString("LISTING_WITHOUT_PRICE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O preço deve ser maior que zero, com até 2 casas decimais..
+        /// </summary>
+        public static string PRICE_VALUE_INVALID {
+            get {
+                return ResourceManager.GetString("PRICE_VALUE_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informe o valor parcelado junto com o número de parcelas..
+        /// </summary>
+        public static string PRICE_INSTALLMENTS_INVALID {
+            get {
+                return ResourceManager.GetString("PRICE_INSTALLMENTS_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O frete não pode ser negativo e aceita até 2 casas decimais..
+        /// </summary>
+        public static string PRICE_SHIPPING_INVALID {
+            get {
+                return ResourceManager.GetString("PRICE_SHIPPING_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A data do preço não pode estar no futuro..
+        /// </summary>
+        public static string PRICE_COLLECTED_AT_FUTURE {
+            get {
+                return ResourceManager.GetString("PRICE_COLLECTED_AT_FUTURE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informe o erro da coleta..
+        /// </summary>
+        public static string COLLECTION_ERROR_REQUIRED {
+            get {
+                return ResourceManager.GetString("COLLECTION_ERROR_REQUIRED", resourceCulture);
+            }
+        }
     }
 }

@@ -51,6 +51,12 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
 
     private IQueryable<Product> ApplyFilter(IQueryable<Product> query, ProductFilterDto filter)
     {
+        if (filter.Ids is not null)
+            query = query.Where(product => filter.Ids.Contains(product.Id));
+
+        if (filter.ExcludedIds is { Count: > 0 })
+            query = query.Where(product => filter.ExcludedIds.Contains(product.Id) == false);
+
         if (string.IsNullOrWhiteSpace(filter.Search) == false)
         {
             var pattern = $"%{EscapeLikePattern(filter.Search.Trim())}%";
@@ -150,6 +156,8 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
         value.Replace(@"\", @"\\").Replace("%", @"\%").Replace("_", @"\_");
 
     public async Task<bool> ExistsById(Guid id) => await _dbContext.Products.AnyAsync(product => product.Id == id);
+
+    public async Task<int> Count() => await _dbContext.Products.CountAsync();
 
     public async Task<Dictionary<Guid, ProductType>> GetTypesByIds(List<Guid> ids)
     {

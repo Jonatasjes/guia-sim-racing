@@ -19,6 +19,8 @@ public interface IProductReadOnlyRepository
 
     Task<bool> ExistsById(Guid id);
 
+    Task<int> Count();
+
     /// <summary>O tipo de cada produto informado. Ids que não existem ficam de fora.</summary>
     Task<Dictionary<Guid, ProductType>> GetTypesByIds(List<Guid> ids);
 

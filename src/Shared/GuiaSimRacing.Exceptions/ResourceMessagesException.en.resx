@@ -212,4 +212,49 @@
   <data name="COMPARISON_PRODUCTS_DIFFERENT_TYPES" xml:space="preserve">
     <value>Only products of the same type can be compared.</value>
   </data>
+  <data name="SELLER_NOT_FOUND" xml:space="preserve">
+    <value>Seller not found.</value>
+  </data>
+  <data name="SELLER_NAME_REQUIRED" xml:space="preserve">
+    <value>Enter the seller name.</value>
+  </data>
+  <data name="SELLER_NAME_MAX_LENGTH" xml:space="preserve">
+    <value>The seller name can have at most {0} characters.</value>
+  </data>
+  <data name="SELLER_NAME_ALREADY_EXISTS" xml:space="preserve">
+    <value>There is already a seller named '{0}'.</value>
+  </data>
+  <data name="SELLER_WEBSITE_INVALID" xml:space="preserve">
+    <value>Enter the seller website with http:// or https:// and at most {0} characters.</value>
+  </data>
+  <data name="LISTING_NOT_FOUND" xml:space="preserve">
+    <value>Listing not found.</value>
+  </data>
+  <data name="LISTING_URL_INVALID" xml:space="preserve">
+    <value>Enter the listing link with http:// or https:// and at most {0} characters.</value>
+  </data>
+  <data name="LISTING_SELLER_CODE_MAX_LENGTH" xml:space="preserve">
+    <value>The seller product code can have at most {0} characters.</value>
+  </data>
+  <data name="LISTING_ALREADY_EXISTS" xml:space="preserve">
+    <value>This link is already registered for the product at this seller.</value>
+  </data>
+  <data name="LISTING_WITHOUT_PRICE" xml:space="preserve">
+    <value>The listing has no price to confirm yet.</value>
+  </data>
+  <data name="PRICE_VALUE_INVALID" xml:space="preserve">
+    <value>The price must be greater than zero, with up to 2 decimal places.</value>
+  </data>
+  <data name="PRICE_INSTALLMENTS_INVALID" xml:space="preserve">
+    <value>Enter the installment price together with the number of installments.</value>
+  </data>
+  <data name="PRICE_SHIPPING_INVALID" xml:space="preserve">
+    <value>Shipping cannot be negative and accepts up to 2 decimal places.</value>
+  </data>
+  <data name="PRICE_COLLECTED_AT_FUTURE" xml:space="preserve">
+    <value>The price date cannot be in the future.</value>
+  </data>
+  <data name="COLLECTION_ERROR_REQUIRED" xml:space="preserve">
+    <value>Enter the collection error.</value>
+  </data>
 </root>

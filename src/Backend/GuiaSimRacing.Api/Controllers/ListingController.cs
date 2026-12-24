@@ -1,0 +1,102 @@
+using Asp.Versioning;
+using GuiaSimRacing.Application.UseCases.Listings.AddPrice;
+using GuiaSimRacing.Application.UseCases.Listings.ConfirmPrice;
+using GuiaSimRacing.Application.UseCases.Listings.RegisterError;
+using GuiaSimRacing.Application.UseCases.Listings.Update;
+using GuiaSimRacing.Communication.Requests;
+using GuiaSimRacing.Communication.Responses;
+using Microsoft.AspNetCore.Mvc;
+
+namespace GuiaSimRacing.Api.Controllers;
+
+[ApiVersion("1.0")]
+[Route("api/v{version:apiVersion}/listings")]
+[ApiController]
+public class ListingController : ControllerBase
+{
+    /// <summary>
+    /// Substitui os dados do anúncio. O produto e o histórico de preços não mudam.
+    /// </summary>
+    /// <remarks>
+    /// Não há exclusão: com isActive false, o anúncio sai do melhor preço e da média, e o histórico
+    /// continua guardado.
+    /// </remarks>
+    /// <param name="id">Id do anúncio.</param>
+    [HttpPut("{id:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Update(
+        [FromServices] IUpdateListingUseCase useCase,
+        [FromRoute] Guid id,
+        [FromBody] RequestListingJson request)
+    {
+        await useCase.Execute(id, request);
+
+        return NoContent();
+    }
+
+    /// <summary>
+    /// Acrescenta um preço ao histórico do anúncio.
+    /// </summary>
+    /// <remarks>
+    /// Vale para o lançamento à mão e para a coleta automática. O preço atual é o de collectedAt mais
+    /// recente, então dá para lançar preços antigos sem mudar o atual.
+    /// </remarks>
+    /// <param name="id">Id do anúncio.</param>
+    [HttpPost("{id:guid}/prices")]
+    [ProducesResponseType(typeof(ResponsePriceJson), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> AddPrice(
+        [FromServices] IAddListingPriceUseCase useCase,
+        [FromRoute] Guid id,
+        [FromBody] RequestPriceJson request)
+    {
+        var result = await useCase.Execute(id, request);
+
+        return Created(string.Empty, result);
+    }
+
+    /// <summary>
+    /// Confirma que o preço atual do anúncio está certo, para ele deixar de ser suspeito.
+    /// </summary>
+    /// <remarks>
+    /// O preço passa a contar no melhor preço e na média. A confirmação continua valendo nas próximas
+    /// coletas enquanto o preço for o mesmo.
+    /// </remarks>
+    /// <param name="id">Id do anúncio.</param>
+    [HttpPost("{id:guid}/confirm-price")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> ConfirmPrice(
+        [FromServices] IConfirmListingPriceUseCase useCase,
+        [FromRoute] Guid id)
+    {
+        await useCase.Execute(id);
+
+        return NoContent();
+    }
+
+    /// <summary>
+    /// Registra que a coleta do anúncio falhou (uso da coleta automática).
+    /// </summary>
+    /// <remarks>
+    /// O anúncio fica desatualizado até receber um novo preço.
+    /// </remarks>
+    /// <param name="id">Id do anúncio.</param>
+    [HttpPost("{id:guid}/collection-errors")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> RegisterCollectionError(
+        [FromServices] IRegisterCollectionErrorUseCase useCase,
+        [FromRoute] Guid id,
+        [FromBody] RequestCollectionErrorJson request)
+    {
+        await useCase.Execute(id, request);
+
+        return NoContent();
+    }
+}

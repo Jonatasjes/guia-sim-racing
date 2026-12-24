@@ -212,4 +212,49 @@
   <data name="COMPARISON_PRODUCTS_DIFFERENT_TYPES" xml:space="preserve">
     <value>Solo se pueden comparar productos del mismo tipo.</value>
   </data>
+  <data name="SELLER_NOT_FOUND" xml:space="preserve">
+    <value>Tienda no encontrada.</value>
+  </data>
+  <data name="SELLER_NAME_REQUIRED" xml:space="preserve">
+    <value>Indique el nombre de la tienda.</value>
+  </data>
+  <data name="SELLER_NAME_MAX_LENGTH" xml:space="preserve">
+    <value>El nombre de la tienda puede tener como máximo {0} caracteres.</value>
+  </data>
+  <data name="SELLER_NAME_ALREADY_EXISTS" xml:space="preserve">
+    <value>Ya existe una tienda con el nombre '{0}'.</value>
+  </data>
+  <data name="SELLER_WEBSITE_INVALID" xml:space="preserve">
+    <value>Indique el sitio de la tienda con http:// o https:// y como máximo {0} caracteres.</value>
+  </data>
+  <data name="LISTING_NOT_FOUND" xml:space="preserve">
+    <value>Anuncio no encontrado.</value>
+  </data>
+  <data name="LISTING_URL_INVALID" xml:space="preserve">
+    <value>Indique el enlace del anuncio con http:// o https:// y como máximo {0} caracteres.</value>
+  </data>
+  <data name="LISTING_SELLER_CODE_MAX_LENGTH" xml:space="preserve">
+    <value>El código del producto en la tienda puede tener como máximo {0} caracteres.</value>
+  </data>
+  <data name="LISTING_ALREADY_EXISTS" xml:space="preserve">
+    <value>Este enlace ya está registrado para el producto en esta tienda.</value>
+  </data>
+  <data name="LISTING_WITHOUT_PRICE" xml:space="preserve">
+    <value>El anuncio todavía no tiene un precio para confirmar.</value>
+  </data>
+  <data name="PRICE_VALUE_INVALID" xml:space="preserve">
+    <value>El precio debe ser mayor que cero, con hasta 2 decimales.</value>
+  </data>
+  <data name="PRICE_INSTALLMENTS_INVALID" xml:space="preserve">
+    <value>Indique el valor a plazos junto con el número de cuotas.</value>
+  </data>
+  <data name="PRICE_SHIPPING_INVALID" xml:space="preserve">
+    <value>El envío no puede ser negativo y acepta hasta 2 decimales.</value>
+  </data>
+  <data name="PRICE_COLLECTED_AT_FUTURE" xml:space="preserve">
+    <value>La fecha del precio no puede estar en el futuro.</value>
+  </data>
+  <data name="COLLECTION_ERROR_REQUIRED" xml:space="preserve">
+    <value>Indique el error de la recolección.</value>
+  </data>
 </root>

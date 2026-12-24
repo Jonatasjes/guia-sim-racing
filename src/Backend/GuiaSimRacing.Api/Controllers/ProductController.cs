@@ -1,5 +1,8 @@
 using Asp.Versioning;
 using GuiaSimRacing.Application.UseCases.Comparisons.GetByProduct;
+using GuiaSimRacing.Application.UseCases.Listings.Create;
+using GuiaSimRacing.Application.UseCases.Prices.GetByProduct;
+using GuiaSimRacing.Application.UseCases.Prices.GetHistory;
 using GuiaSimRacing.Application.UseCases.Products.AddImages;
 using GuiaSimRacing.Application.UseCases.Products.Delete;
 using GuiaSimRacing.Application.UseCases.Products.Filter;
@@ -107,13 +110,69 @@ public class ProductController : ControllerBase
     }
 
     /// <summary>
+    /// Preços do produto: melhor preço, média e todos os anúncios, inclusive os inativos.
+    /// </summary>
+    /// <param name="id">Id do produto.</param>
+    [HttpGet("{id:guid}/prices")]
+    [ProducesResponseType(typeof(ResponseProductPricesJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetPrices(
+        [FromServices] IGetPricesByProductUseCase useCase,
+        [FromRoute] Guid id)
+    {
+        var result = await useCase.Execute(id);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Histórico de preços do produto para o gráfico, separado por anúncio.
+    /// </summary>
+    /// <param name="id">Id do produto.</param>
+    /// <param name="days">Quantos dias para trás (máximo 730).</param>
+    [HttpGet("{id:guid}/prices/history")]
+    [ProducesResponseType(typeof(List<ResponsePriceHistoryJson>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetPriceHistory(
+        [FromServices] IGetPriceHistoryUseCase useCase,
+        [FromRoute] Guid id,
+        [FromQuery] int days = 90)
+    {
+        var result = await useCase.Execute(id, days);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Cadastra um anúncio do produto numa loja, ainda sem preço.
+    /// </summary>
+    /// <remarks>
+    /// O preço é lançado depois, em listings/{id}/prices.
+    /// </remarks>
+    /// <param name="id">Id do produto.</param>
+    [HttpPost("{id:guid}/listings")]
+    [ProducesResponseType(typeof(ResponseListingJson), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> CreateListing(
+        [FromServices] ICreateListingUseCase useCase,
+        [FromRoute] Guid id,
+        [FromBody] RequestListingJson request)
+    {
+        var result = await useCase.Execute(id, request);
+
+        return Created(string.Empty, result);
+    }
+
+    /// <summary>
     /// Exclui o produto.
     /// </summary>
     /// <remarks>
     /// Remove o produto e a ligação dele com os componentes. Os componentes e as compatibilidades
     /// continuam existindo, porque podem fazer parte de outros produtos. O produto também sai das
-    /// comparações, e a que ficar com menos de 2 produtos deixa de aparecer no site. Se o produto ainda estiver
-    /// na planilha do catálogo, a próxima importação cria ele de novo.
+    /// comparações, e a que ficar com menos de 2 produtos deixa de aparecer no site. Os anúncios e o
+    /// histórico de preços dele são apagados. Se o produto ainda estiver na planilha do catálogo, a próxima
+    /// importação cria ele de novo, sem os preços.
     /// </remarks>
     /// <param name="id">Id do produto.</param>
     [HttpDelete("{id:guid}")]

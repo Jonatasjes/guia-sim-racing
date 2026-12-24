@@ -22,6 +22,9 @@ internal class GuiaSimRacingDbContext : DbContext
     public DbSet<CatalogImport> CatalogImports { get; set; }
     public DbSet<Comparison> Comparisons { get; set; }
     public DbSet<ComparisonProduct> ComparisonProducts { get; set; }
+    public DbSet<Seller> Sellers { get; set; }
+    public DbSet<Listing> Listings { get; set; }
+    public DbSet<PriceSnapshot> PriceSnapshots { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
