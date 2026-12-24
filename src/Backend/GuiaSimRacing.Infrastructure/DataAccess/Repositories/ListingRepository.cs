@@ -18,6 +18,15 @@ internal sealed class ListingRepository : IListingWriteOnlyRepository, IListingR
 
     public async Task AddPrice(PriceSnapshot price) => await _dbContext.PriceSnapshots.AddAsync(price);
 
+    public async Task<bool> DeletePrice(Guid listingId, Guid priceId)
+    {
+        var rows = await _dbContext.PriceSnapshots
+            .Where(price => price.Id == priceId && price.ListingId == listingId)
+            .ExecuteDeleteAsync();
+
+        return rows > 0;
+    }
+
     public async Task<List<CurrentListingDto>> GetCurrent(Guid? productId = null)
     {
         var query = _dbContext.Listings.AsNoTracking();

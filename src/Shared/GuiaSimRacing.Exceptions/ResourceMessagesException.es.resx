@@ -266,4 +266,7 @@
   <data name="PRICE_SOLD_BY_MAX_LENGTH" xml:space="preserve">
     <value>El nombre de quien vende puede tener como máximo {0} caracteres.</value>
   </data>
+  <data name="PRICE_NOT_FOUND" xml:space="preserve">
+    <value>Precio no encontrado.</value>
+  </data>
 </root>

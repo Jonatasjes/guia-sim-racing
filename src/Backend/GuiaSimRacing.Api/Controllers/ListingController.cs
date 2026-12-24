@@ -1,6 +1,7 @@
 using Asp.Versioning;
 using GuiaSimRacing.Application.UseCases.Listings.AddPrice;
 using GuiaSimRacing.Application.UseCases.Listings.ConfirmPrice;
+using GuiaSimRacing.Application.UseCases.Listings.DeletePrice;
 using GuiaSimRacing.Application.UseCases.Listings.RegisterError;
 using GuiaSimRacing.Application.UseCases.Listings.Update;
 using GuiaSimRacing.Communication.Requests;
@@ -57,6 +58,27 @@ public class ListingController : ControllerBase
         var result = await useCase.Execute(id, request);
 
         return Created(string.Empty, result);
+    }
+
+    /// <summary>
+    /// Apaga um preço lançado errado.
+    /// </summary>
+    /// <remarks>
+    /// Se for o preço atual do anúncio, o anterior mais recente volta a valer.
+    /// </remarks>
+    /// <param name="id">Id do anúncio.</param>
+    /// <param name="priceId">Id do preço.</param>
+    [HttpDelete("{id:guid}/prices/{priceId:guid}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> DeletePrice(
+        [FromServices] IDeleteListingPriceUseCase useCase,
+        [FromRoute] Guid id,
+        [FromRoute] Guid priceId)
+    {
+        await useCase.Execute(id, priceId);
+
+        return NoContent();
     }
 
     /// <summary>

@@ -735,5 +735,14 @@ namespace GuiaSimRacing.Exceptions {
                 return ResourceManager.GetString("PRICE_SOLD_BY_MAX_LENGTH", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Preço não encontrado..
+        /// </summary>
+        public static string PRICE_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("PRICE_NOT_FOUND", resourceCulture);
+            }
+        }
     }
 }

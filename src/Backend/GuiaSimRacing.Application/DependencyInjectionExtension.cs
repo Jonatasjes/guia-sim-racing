@@ -14,6 +14,7 @@ using GuiaSimRacing.Application.UseCases.Components.GetById;
 using GuiaSimRacing.Application.UseCases.Listings.AddPrice;
 using GuiaSimRacing.Application.UseCases.Listings.ConfirmPrice;
 using GuiaSimRacing.Application.UseCases.Listings.Create;
+using GuiaSimRacing.Application.UseCases.Listings.DeletePrice;
 using GuiaSimRacing.Application.UseCases.Listings.RegisterError;
 using GuiaSimRacing.Application.UseCases.Listings.Update;
 using GuiaSimRacing.Application.UseCases.Prices.GetByProduct;
@@ -70,6 +71,7 @@ public static class DependencyInjectionExtension
         services.AddScoped<IUpdateSellerUseCase, UpdateSellerUseCase>();
         services.AddScoped<IAddListingPriceUseCase, AddListingPriceUseCase>();
         services.AddScoped<IConfirmListingPriceUseCase, ConfirmListingPriceUseCase>();
+        services.AddScoped<IDeleteListingPriceUseCase, DeleteListingPriceUseCase>();
         services.AddScoped<ICreateListingUseCase, CreateListingUseCase>();
         services.AddScoped<IRegisterCollectionErrorUseCase, RegisterCollectionErrorUseCase>();
         services.AddScoped<IUpdateListingUseCase, UpdateListingUseCase>();
