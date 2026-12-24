@@ -71,13 +71,13 @@ internal static class CatalogSpreadsheetWriter
 
         WriteSheet(workbook, "Products",
             ["SKU", "Status", "Name", "Brand", "Model", "Series", "ProductType", "Platforms", "Url", "ImageUrls", "WeightKg",
-                "Connection", "Notes", "TargetLevel", "LevelNotes", "ReviewContent", "YoutubeUrl"],
+                "Connection", "Notes", "TargetLevel", "LevelNotes"],
             products.Select(product => new object?[]
             {
                 product.Sku, CatalogValueParser.ToText(product.Status), product.Name, product.Brand, product.Model, product.Series,
                 CatalogValueParser.ToText(product.ProductType), CatalogValueParser.FlagsToText(product.Platforms), product.Url,
                 Images(product.ImageUrls), product.WeightKg, CatalogValueParser.FlagsToText(product.Connection), product.Notes,
-                Text(product.TargetLevel), product.LevelNotes, product.ReviewContent, product.YoutubeUrl
+                Text(product.TargetLevel), product.LevelNotes
             }));
 
         WriteSheet(workbook, "ProductComponents",

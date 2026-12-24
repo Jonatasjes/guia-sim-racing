@@ -215,8 +215,6 @@ internal static class CatalogSpreadsheetReader
         if (sheet is null)
             return;
 
-        var hasReviewColumns = sheet.HasColumn("ReviewContent") && sheet.HasColumn("YoutubeUrl");
-
         // Imagens: links separados por ";", o primeiro é a imagem principal. A coluna é opcional:
         // sem ela, as imagens do banco (por exemplo, cadastradas pelo endpoint) são mantidas.
         // "ImageUrl" é o nome antigo da coluna e continua aceito.
@@ -245,13 +243,7 @@ internal static class CatalogSpreadsheetReader
                 LevelNotes = row.OptionalText("LevelNotes", 300)
             };
 
-            if (hasReviewColumns)
-            {
-                product.ReviewContent = row.OptionalText("ReviewContent");
-                product.YoutubeUrl = row.OptionalText("YoutubeUrl", URL_MAX_LENGTH);
-            }
-
-            catalog.Products.Add(new ProductDraft(row.Number, product, hasReviewColumns, imageColumn is not null));
+            catalog.Products.Add(new ProductDraft(row.Number, product, imageColumn is not null));
         }
     }
 

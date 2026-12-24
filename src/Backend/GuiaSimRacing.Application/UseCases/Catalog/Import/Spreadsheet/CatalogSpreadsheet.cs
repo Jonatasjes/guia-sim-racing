@@ -16,9 +16,8 @@ internal sealed class CatalogSpreadsheet
 /// <param name="HasImageColumn">Indica se a aba trouxe a coluna ImageUrls; se não trouxe, as imagens do banco são mantidas.</param>
 internal sealed record ComponentDraft(string SheetName, int Row, Component Entity, string? CombinedWithSku, bool HasImageColumn);
 
-/// <param name="HasReviewColumns">Indica se a aba trouxe as colunas de review; se não trouxe, a review do banco é mantida.</param>
 /// <param name="HasImageColumn">Indica se a aba trouxe a coluna de imagens; se não trouxe, as imagens do banco são mantidas.</param>
-internal sealed record ProductDraft(int Row, Product Entity, bool HasReviewColumns, bool HasImageColumn);
+internal sealed record ProductDraft(int Row, Product Entity, bool HasImageColumn);
 
 internal sealed record ProductComponentDraft(int Row, string ProductSku, string ComponentSku, short Quantity);
 

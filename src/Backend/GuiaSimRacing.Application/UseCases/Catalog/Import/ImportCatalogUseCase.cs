@@ -227,12 +227,6 @@ public class ImportCatalogUseCase : IImportCatalogUseCase
 
         if (draft.HasImageColumn)
             target.ImageUrls = source.ImageUrls;
-
-        if (draft.HasReviewColumns)
-        {
-            target.ReviewContent = source.ReviewContent;
-            target.YoutubeUrl = source.YoutubeUrl;
-        }
     }
 
     /// <summary>Deixa a composição do produto igual à da planilha, mexendo só no que mudou.</summary>

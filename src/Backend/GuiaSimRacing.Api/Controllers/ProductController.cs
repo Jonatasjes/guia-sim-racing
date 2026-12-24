@@ -135,8 +135,7 @@ public class ProductController : ControllerBase
     /// Grava o link do vídeo de review do produto no YouTube. Enviar vazio remove o vídeo.
     /// </summary>
     /// <remarks>
-    /// Aceita links do youtube.com e do youtu.be. Se a aba Products da planilha tiver as colunas
-    /// ReviewContent e YoutubeUrl, a próxima importação substitui o link pelo da planilha.
+    /// Aceita links do youtube.com e do youtu.be. A importação da planilha não altera o link.
     /// </remarks>
     /// <param name="id">Id do produto.</param>
     [HttpPut("{id:guid}/youtube")]
@@ -159,8 +158,7 @@ public class ProductController : ControllerBase
     /// </summary>
     /// <remarks>
     /// O site limpa o HTML antes de exibir, deixando só títulos, parágrafos, negrito, itálico,
-    /// listas, citações e links. Se a aba Products da planilha tiver as colunas ReviewContent e
-    /// YoutubeUrl, a próxima importação substitui o texto pelo da planilha.
+    /// listas, citações e links. A importação da planilha não altera o texto.
     /// </remarks>
     /// <param name="id">Id do produto.</param>
     [HttpPut("{id:guid}/review")]

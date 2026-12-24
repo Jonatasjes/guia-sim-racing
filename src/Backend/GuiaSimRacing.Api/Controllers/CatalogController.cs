@@ -23,7 +23,8 @@ public class CatalogController : ControllerBase
     /// A planilha precisa ter as abas WheelBases, SteeringWheels, Pedals, Shifters, Handbrakes,
     /// Accessories, Products, ProductComponents e Compatibility, com os cabeçalhos na linha 1.
     /// A importação é tudo ou nada: se alguma linha tiver erro, nada é salvo e a resposta lista
-    /// todos os erros com aba, linha e campo.
+    /// todos os erros com aba, linha e campo. O review (texto e vídeo) não faz parte da planilha:
+    /// as colunas ReviewContent e YoutubeUrl, se existirem, são ignoradas.
     /// </remarks>
     /// <param name="file">Planilha do catálogo em formato .xlsx.</param>
     [HttpPost("import")]
@@ -49,12 +50,11 @@ public class CatalogController : ControllerBase
 
     /// <summary>
     /// Exporta o catálogo inteiro (.xlsx) no mesmo formato da importação: as mesmas abas, os mesmos
-    /// cabeçalhos e os valores em português, incluindo as colunas opcionais ImageUrls,
-    /// ReviewContent e YoutubeUrl.
+    /// cabeçalhos e os valores em português, incluindo a coluna opcional ImageUrls.
     /// </summary>
     /// <remarks>
     /// Dá para editar a planilha exportada e importar de volta. Importar sem mudar nada deixa o
-    /// catálogo igual.
+    /// catálogo igual. O review (texto e vídeo) não faz parte da planilha: é editado só pelo admin.
     /// </remarks>
     [HttpGet("export")]
     [ProducesResponseType(typeof(FileContentResult), StatusCodes.Status200OK, XLSX_CONTENT_TYPE)]
