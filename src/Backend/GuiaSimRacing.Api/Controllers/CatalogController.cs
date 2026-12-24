@@ -1,5 +1,6 @@
 using Asp.Versioning;
 using GuiaSimRacing.Application.UseCases.Catalog.Import;
+using GuiaSimRacing.Application.UseCases.Catalog.Summary;
 using GuiaSimRacing.Communication.Responses;
 using Microsoft.AspNetCore.Mvc;
 
@@ -40,6 +41,20 @@ public class CatalogController : ControllerBase
         buffer.Position = 0;
 
         var result = await useCase.Execute(file is null ? null : buffer);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Resumo do catálogo para o painel inicial: totais de produtos, componentes e
+    /// compatibilidades, produtos por tipo e por marca, quantos estão sem imagem e a data da
+    /// última importação.
+    /// </summary>
+    [HttpGet("summary")]
+    [ProducesResponseType(typeof(ResponseCatalogSummaryJson), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetSummary([FromServices] IGetCatalogSummaryUseCase useCase)
+    {
+        var result = await useCase.Execute();
 
         return Ok(result);
     }

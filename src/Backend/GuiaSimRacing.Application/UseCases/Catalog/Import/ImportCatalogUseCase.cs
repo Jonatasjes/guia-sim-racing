@@ -1,6 +1,7 @@
 using GuiaSimRacing.Application.UseCases.Catalog.Import.Spreadsheet;
 using GuiaSimRacing.Communication.Responses;
 using GuiaSimRacing.Domain.Entities;
+using GuiaSimRacing.Domain.Repositories.Catalog;
 using GuiaSimRacing.Domain.Repositories.Compatibility;
 using GuiaSimRacing.Domain.Repositories.Component;
 using GuiaSimRacing.Domain.Repositories.Product;
@@ -23,6 +24,7 @@ public class ImportCatalogUseCase : IImportCatalogUseCase
     private readonly IProductWriteOnlyRepository _productWriteRepository;
     private readonly ICompatibilityUpdateOnlyRepository _compatibilityReadRepository;
     private readonly ICompatibilityWriteOnlyRepository _compatibilityWriteRepository;
+    private readonly ICatalogImportWriteOnlyRepository _catalogImportRepository;
     private readonly IUnitOfWork _unitOfWork;
 
     public ImportCatalogUseCase(
@@ -32,6 +34,7 @@ public class ImportCatalogUseCase : IImportCatalogUseCase
         IProductWriteOnlyRepository productWriteRepository,
         ICompatibilityUpdateOnlyRepository compatibilityReadRepository,
         ICompatibilityWriteOnlyRepository compatibilityWriteRepository,
+        ICatalogImportWriteOnlyRepository catalogImportRepository,
         IUnitOfWork unitOfWork)
     {
         _componentReadRepository = componentReadRepository;
@@ -40,6 +43,7 @@ public class ImportCatalogUseCase : IImportCatalogUseCase
         _productWriteRepository = productWriteRepository;
         _compatibilityReadRepository = compatibilityReadRepository;
         _compatibilityWriteRepository = compatibilityWriteRepository;
+        _catalogImportRepository = catalogImportRepository;
         _unitOfWork = unitOfWork;
     }
 
@@ -60,6 +64,9 @@ public class ImportCatalogUseCase : IImportCatalogUseCase
         await ImportCompatibilities(catalog, components, errors, response.Compatibilities);
 
         ThrowIfAny(errors);
+
+        // Salvo na mesma transação: só fica registrada a importação que deu certo.
+        await _catalogImportRepository.Add(new CatalogImport { ImportedAt = DateTime.UtcNow });
 
         await _unitOfWork.Commit();
 
