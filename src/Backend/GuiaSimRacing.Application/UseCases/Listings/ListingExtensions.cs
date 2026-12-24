@@ -35,6 +35,7 @@ internal static class ListingExtensions
     {
         listing.SellerId = request.SellerId;
         listing.Url = request.Url.Trim();
+        listing.AffiliateUrl = string.IsNullOrWhiteSpace(request.AffiliateUrl) ? null : request.AffiliateUrl.Trim();
         listing.SellerProductCode = string.IsNullOrWhiteSpace(request.SellerProductCode) ? null : request.SellerProductCode.Trim();
         listing.IsActive = request.IsActive;
     }

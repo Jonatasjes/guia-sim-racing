@@ -2,6 +2,7 @@ using Asp.Versioning;
 using GuiaSimRacing.Application.UseCases.Listings.AddPrice;
 using GuiaSimRacing.Application.UseCases.Listings.ConfirmPrice;
 using GuiaSimRacing.Application.UseCases.Listings.DeletePrice;
+using GuiaSimRacing.Application.UseCases.Listings.GetActive;
 using GuiaSimRacing.Application.UseCases.Listings.RegisterError;
 using GuiaSimRacing.Application.UseCases.Listings.Update;
 using GuiaSimRacing.Communication.Requests;
@@ -15,6 +16,18 @@ namespace GuiaSimRacing.Api.Controllers;
 [ApiController]
 public class ListingController : ControllerBase
 {
+    /// <summary>
+    /// Lista os anúncios ativos de todas as lojas ativas (uso da coleta automática).
+    /// </summary>
+    [HttpGet]
+    [ProducesResponseType(typeof(List<ResponseListingJson>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> GetActive([FromServices] IGetActiveListingsUseCase useCase)
+    {
+        var result = await useCase.Execute();
+
+        return Ok(result);
+    }
+
     /// <summary>
     /// Substitui os dados do anúncio. O produto e o histórico de preços não mudam.
     /// </summary>

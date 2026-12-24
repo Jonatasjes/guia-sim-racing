@@ -15,6 +15,13 @@ public class RequestListingValidator : AbstractValidator<RequestListingJson>
             .Must(url => HttpUrlRules.IsValid(url?.Trim(), URL_MAX_LENGTH))
             .WithMessage(string.Format(ResourceMessagesException.LISTING_URL_INVALID, URL_MAX_LENGTH));
 
+        When(request => string.IsNullOrWhiteSpace(request.AffiliateUrl) == false, () =>
+        {
+            RuleFor(request => request.AffiliateUrl)
+                .Must(url => HttpUrlRules.IsValid(url!.Trim(), URL_MAX_LENGTH))
+                .WithMessage(string.Format(ResourceMessagesException.LISTING_AFFILIATE_URL_INVALID, URL_MAX_LENGTH));
+        });
+
         RuleFor(request => request.SellerProductCode)
             .MaximumLength(SELLER_PRODUCT_CODE_MAX_LENGTH)
             .WithMessage(string.Format(ResourceMessagesException.LISTING_SELLER_CODE_MAX_LENGTH, SELLER_PRODUCT_CODE_MAX_LENGTH));

@@ -38,6 +38,7 @@ internal static class PriceExtensions
             SellerName = seller.Name,
             SellerType = (CommunicationEnums.SellerType)seller.Type,
             Url = listing.Url,
+            AffiliateUrl = listing.AffiliateUrl,
             SellerProductCode = listing.SellerProductCode,
             IsActive = listing.IsActive,
             Status = priced.Status,
@@ -67,6 +68,7 @@ internal static class PriceExtensions
         SellerName = current.Seller.Name,
         SoldBy = current.LatestPrice!.SoldBy,
         Url = current.Listing.Url,
+        AffiliateUrl = current.Listing.AffiliateUrl,
         CashPrice = current.LatestPrice.CashPrice,
         ShippingPrice = current.LatestPrice.ShippingPrice,
         CollectedAt = current.LatestPrice.CollectedAt

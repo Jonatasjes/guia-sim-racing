@@ -10,6 +10,9 @@ public class ResponseBestPriceJson
     public string? SoldBy { get; set; }
     public string Url { get; set; } = string.Empty;
 
+    /// <summary>Link de afiliado. Null se não foi cadastrado; aí o site usa o url.</summary>
+    public string? AffiliateUrl { get; set; }
+
     /// <summary>Preço à vista, sem o frete.</summary>
     public decimal CashPrice { get; set; }
 

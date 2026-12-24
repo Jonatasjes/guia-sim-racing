@@ -10,6 +10,10 @@ public class ResponseListingJson
     public string SellerName { get; set; } = string.Empty;
     public SellerType SellerType { get; set; }
     public string Url { get; set; } = string.Empty;
+
+    /// <summary>Link de afiliado. Null se não foi cadastrado; aí o site usa o url.</summary>
+    public string? AffiliateUrl { get; set; }
+
     public string? SellerProductCode { get; set; }
     public bool IsActive { get; set; }
     public ListingStatus Status { get; set; }

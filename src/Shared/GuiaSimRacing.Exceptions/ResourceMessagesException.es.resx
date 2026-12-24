@@ -269,4 +269,7 @@
   <data name="PRICE_NOT_FOUND" xml:space="preserve">
     <value>Precio no encontrado.</value>
   </data>
+  <data name="LISTING_AFFILIATE_URL_INVALID" xml:space="preserve">
+    <value>Indique el enlace de afiliado con http:// o https:// y como máximo {0} caracteres.</value>
+  </data>
 </root>

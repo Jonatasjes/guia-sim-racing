@@ -744,5 +744,14 @@ namespace GuiaSimRacing.Exceptions {
                 return ResourceManager.GetString("PRICE_NOT_FOUND", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informe o link de afiliado com http:// ou https:// e no máximo {0} caracteres..
+        /// </summary>
+        public static string LISTING_AFFILIATE_URL_INVALID {
+            get {
+                return ResourceManager.GetString("LISTING_AFFILIATE_URL_INVALID", resourceCulture);
+            }
+        }
     }
 }

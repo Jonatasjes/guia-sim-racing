@@ -24,6 +24,7 @@ internal class ListingConfiguration : IEntityTypeConfiguration<Listing>
 
         builder.HasIndex(listing => new { listing.ProductId, listing.SellerId, listing.Url }).IsUnique();
         builder.Property(listing => listing.Url).HasMaxLength(1000);
+        builder.Property(listing => listing.AffiliateUrl).HasMaxLength(1000);
         builder.Property(listing => listing.SellerProductCode).HasMaxLength(100);
         builder.Property(listing => listing.LastError).HasMaxLength(500);
 

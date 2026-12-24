@@ -1,0 +1,15 @@
+<!-- O Sdk.Web traz o Host, o HttpClientFactory e os user-secrets sem pacotes extras; o worker não abre porta. -->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>guia-sim-racing-worker</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\GuiaSimRacing.Communication\GuiaSimRacing.Communication.csproj" />
+  </ItemGroup>
+
+</Project>

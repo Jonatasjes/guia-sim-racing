@@ -41,4 +41,16 @@ public class RequestSellerAndListingValidatorTests
 
         new RequestListingValidator().Validate(request).IsValid.ShouldBe(isValid);
     }
+
+    [Theory]
+    [InlineData(null, true)]
+    [InlineData("", true)]
+    [InlineData("https://mercadolivre.com/sec/abc", true)]
+    [InlineData("mercadolivre.com/sec/abc", false)]
+    public void ListingAffiliateUrl(string? affiliateUrl, bool isValid)
+    {
+        var request = new RequestListingJson { SellerId = Guid.NewGuid(), Url = "https://loja.com.br/r9", AffiliateUrl = affiliateUrl };
+
+        new RequestListingValidator().Validate(request).IsValid.ShouldBe(isValid);
+    }
 }

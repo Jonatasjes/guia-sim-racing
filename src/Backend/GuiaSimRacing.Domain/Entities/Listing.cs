@@ -7,7 +7,12 @@ public class Listing : EntityBase
     public Product Product { get; set; } = null!;
     public Guid SellerId { get; set; }
     public Seller Seller { get; set; } = null!;
+
+    /// <summary>Página do produto na loja. É por ela que a coleta encontra o preço.</summary>
     public string Url { get; set; } = string.Empty;
+
+    /// <summary>Link de afiliado, gerado à mão no programa da loja. É o que o site mostra, quando houver.</summary>
+    public string? AffiliateUrl { get; set; }
 
     /// <summary>Código do produto na loja.</summary>
     public string? SellerProductCode { get; set; }

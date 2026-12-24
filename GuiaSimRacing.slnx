@@ -5,6 +5,7 @@
     <Project Path="src/Backend/GuiaSimRacing.Application/GuiaSimRacing.Application.csproj" />
     <Project Path="src/Backend/GuiaSimRacing.Domain/GuiaSimRacing.Domain.csproj" />
     <Project Path="src/Backend/GuiaSimRacing.Infrastructure/GuiaSimRacing.Infrastructure.csproj" />
+    <Project Path="src/Backend/GuiaSimRacing.Worker/GuiaSimRacing.Worker.csproj" />
   </Folder>
   <Folder Name="/src/Shared/">
     <Project Path="src/Shared/GuiaSimRacing.Communication/GuiaSimRacing.Communication.csproj" />
@@ -14,5 +15,6 @@
     <File Path="tests/coverlet.runsettings" />
     <Project Path="tests/CommonTestUtilities/CommonTestUtilities.csproj" />
     <Project Path="tests/Validators.Tests/Validators.Tests.csproj" />
+    <Project Path="tests/Worker.Tests/Worker.Tests.csproj" />
   </Folder>
 </Solution>
