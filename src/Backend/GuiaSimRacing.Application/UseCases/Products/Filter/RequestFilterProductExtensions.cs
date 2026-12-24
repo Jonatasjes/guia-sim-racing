@@ -36,6 +36,7 @@ internal static class RequestFilterProductExtensions
         MaxLoadCellCapacityKg = request.MaxLoadCellCapacityKg,
         HasImages = request.HasImages,
         HasReview = request.HasReview,
-        HasTargetLevel = request.HasTargetLevel
+        HasTargetLevel = request.HasTargetLevel,
+        IsActive = request.IsActive
     };
 }

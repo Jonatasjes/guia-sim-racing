@@ -14,4 +14,5 @@ internal abstract class DatabaseVersions
     internal const int TABLES_PRICES = 10;
     internal const int SELLER_TYPE_AND_SOLD_BY = 11;
     internal const int LISTING_AFFILIATE_URL = 12;
+    internal const int PRODUCT_IS_ACTIVE = 13;
 }

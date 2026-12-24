@@ -56,6 +56,15 @@ internal sealed class ListingRepository : IListingWriteOnlyRepository, IListingR
             .ToListAsync();
     }
 
+    public async Task<Dictionary<string, int>> GetSoldByCounts(Guid sellerId)
+    {
+        return await _dbContext.PriceSnapshots
+            .Where(price => price.Listing.SellerId == sellerId && price.SoldBy != null)
+            .GroupBy(price => price.SoldBy!)
+            .Select(group => new { Name = group.Key, Count = group.Count() })
+            .ToDictionaryAsync(group => group.Name, group => group.Count);
+    }
+
     public async Task<bool> Exists(Guid productId, Guid sellerId, string url, Guid? ignoredId)
     {
         return await _dbContext.Listings.AnyAsync(listing =>

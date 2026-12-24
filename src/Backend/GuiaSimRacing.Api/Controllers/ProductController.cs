@@ -7,6 +7,7 @@ using GuiaSimRacing.Application.UseCases.Products.AddImages;
 using GuiaSimRacing.Application.UseCases.Products.Delete;
 using GuiaSimRacing.Application.UseCases.Products.Filter;
 using GuiaSimRacing.Application.UseCases.Products.GetById;
+using GuiaSimRacing.Application.UseCases.Products.UpdateActive;
 using GuiaSimRacing.Application.UseCases.Products.UpdateNotes;
 using GuiaSimRacing.Application.UseCases.Products.UpdateReview;
 using GuiaSimRacing.Application.UseCases.Products.UpdateYoutubeUrl;
@@ -272,6 +273,27 @@ public class ProductController : ControllerBase
         [FromServices] IUpdateProductNotesUseCase useCase,
         [FromRoute] Guid id,
         [FromBody] RequestUpdateProductNotesJson request)
+    {
+        await useCase.Execute(id, request);
+
+        return NoContent();
+    }
+
+    /// <summary>
+    /// Ativa ou desativa o produto no site.
+    /// </summary>
+    /// <remarks>
+    /// Desativar não apaga nada: review, imagens, anúncios e preços continuam guardados. A importação da
+    /// planilha não altera essa escolha.
+    /// </remarks>
+    /// <param name="id">Id do produto.</param>
+    [HttpPut("{id:guid}/active")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> UpdateActive(
+        [FromServices] IUpdateProductActiveUseCase useCase,
+        [FromRoute] Guid id,
+        [FromBody] RequestUpdateProductActiveJson request)
     {
         await useCase.Execute(id, request);
 

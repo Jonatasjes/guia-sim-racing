@@ -145,6 +145,9 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
                     (product.YoutubeUrl == null || product.YoutubeUrl == ""));
         }
 
+        if (filter.IsActive is { } isActive)
+            query = query.Where(product => product.IsActive == isActive);
+
         if (filter.HasTargetLevel is { } hasTargetLevel)
             query = query.Where(product => (product.TargetLevel != null) == hasTargetLevel);
 

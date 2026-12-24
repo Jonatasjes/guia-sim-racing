@@ -21,4 +21,7 @@ public class RequestFilterPricesJson
 
     /// <summary>true: só produtos com algum preço suspeito, ainda não conferido. false: só os sem nenhum.</summary>
     public bool? HasSuspicious { get; set; }
+
+    /// <summary>true: só produtos ativados. false: só os desativados no admin.</summary>
+    public bool? IsActive { get; set; }
 }

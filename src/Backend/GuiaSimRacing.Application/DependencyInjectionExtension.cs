@@ -26,11 +26,13 @@ using GuiaSimRacing.Application.UseCases.Products.AddImages;
 using GuiaSimRacing.Application.UseCases.Products.Delete;
 using GuiaSimRacing.Application.UseCases.Products.Filter;
 using GuiaSimRacing.Application.UseCases.Products.GetById;
+using GuiaSimRacing.Application.UseCases.Products.UpdateActive;
 using GuiaSimRacing.Application.UseCases.Products.UpdateNotes;
 using GuiaSimRacing.Application.UseCases.Products.UpdateReview;
 using GuiaSimRacing.Application.UseCases.Products.UpdateYoutubeUrl;
 using GuiaSimRacing.Application.UseCases.Sellers.Create;
 using GuiaSimRacing.Application.UseCases.Sellers.GetAll;
+using GuiaSimRacing.Application.UseCases.Sellers.GetSoldBy;
 using GuiaSimRacing.Application.UseCases.Sellers.Update;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -57,6 +59,7 @@ public static class DependencyInjectionExtension
         services.AddScoped<IUpdateProductYoutubeUrlUseCase, UpdateProductYoutubeUrlUseCase>();
         services.AddScoped<IUpdateProductReviewUseCase, UpdateProductReviewUseCase>();
         services.AddScoped<IUpdateProductNotesUseCase, UpdateProductNotesUseCase>();
+        services.AddScoped<IUpdateProductActiveUseCase, UpdateProductActiveUseCase>();
         services.AddScoped<IAddComponentImagesUseCase, AddComponentImagesUseCase>();
         services.AddScoped<IFilterComponentsUseCase, FilterComponentsUseCase>();
         services.AddScoped<IGetComponentByIdUseCase, GetComponentByIdUseCase>();
@@ -69,6 +72,7 @@ public static class DependencyInjectionExtension
         services.AddScoped<IDeleteComparisonUseCase, DeleteComparisonUseCase>();
         services.AddScoped<ICreateSellerUseCase, CreateSellerUseCase>();
         services.AddScoped<IGetAllSellersUseCase, GetAllSellersUseCase>();
+        services.AddScoped<IGetSoldByNamesUseCase, GetSoldByNamesUseCase>();
         services.AddScoped<IUpdateSellerUseCase, UpdateSellerUseCase>();
         services.AddScoped<IAddListingPriceUseCase, AddListingPriceUseCase>();
         services.AddScoped<IConfirmListingPriceUseCase, ConfirmListingPriceUseCase>();

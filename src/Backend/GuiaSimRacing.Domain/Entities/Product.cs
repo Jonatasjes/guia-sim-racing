@@ -10,6 +10,12 @@ public class Product : EntityBase
     public string Model { get; set; } = string.Empty;
     public string? Series { get; set; }
     public CatalogStatus Status { get; set; } = CatalogStatus.Active;
+
+    /// <summary>
+    /// false esconde o produto do site, sem apagar nada. Só muda pelo admin; a importação não altera.
+    /// Não confundir com <see cref="Status"/>, que diz se o produto saiu de linha.
+    /// </summary>
+    public bool IsActive { get; set; } = true;
     public ProductType ProductType { get; set; }
     public Platform Platforms { get; set; }
     public string? Url { get; set; }

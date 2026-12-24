@@ -1,6 +1,7 @@
 using Asp.Versioning;
 using GuiaSimRacing.Application.UseCases.Sellers.Create;
 using GuiaSimRacing.Application.UseCases.Sellers.GetAll;
+using GuiaSimRacing.Application.UseCases.Sellers.GetSoldBy;
 using GuiaSimRacing.Application.UseCases.Sellers.Update;
 using GuiaSimRacing.Communication.Requests;
 using GuiaSimRacing.Communication.Responses;
@@ -21,6 +22,25 @@ public class SellerController : ControllerBase
     public async Task<IActionResult> GetAll([FromServices] IGetAllSellersUseCase useCase)
     {
         var result = await useCase.Execute();
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Lista quem já vendeu no marketplace, do mais usado para o menos usado.
+    /// </summary>
+    /// <remarks>
+    /// Serve para sugerir nomes ao lançar um preço. Em loja própria, a lista vem vazia.
+    /// </remarks>
+    /// <param name="id">Id da loja.</param>
+    [HttpGet("{id:guid}/sold-by")]
+    [ProducesResponseType(typeof(List<string>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetSoldBy(
+        [FromServices] IGetSoldByNamesUseCase useCase,
+        [FromRoute] Guid id)
+    {
+        var result = await useCase.Execute(id);
 
         return Ok(result);
     }

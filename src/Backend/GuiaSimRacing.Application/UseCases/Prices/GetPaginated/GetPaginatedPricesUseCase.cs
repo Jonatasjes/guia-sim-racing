@@ -81,6 +81,7 @@ public class GetPaginatedPricesUseCase : IGetPaginatedPricesUseCase
         return new ProductFilterDto
         {
             Search = request.Search,
+            IsActive = request.IsActive,
             ProductTypes = request.ProductType is { } productType ? [(DomainEnums.ProductType)productType] : null,
             Ids = included.Count == 0
                 ? null

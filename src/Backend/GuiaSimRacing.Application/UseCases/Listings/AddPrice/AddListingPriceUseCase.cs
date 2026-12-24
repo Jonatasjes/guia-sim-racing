@@ -16,17 +16,20 @@ public class AddListingPriceUseCase : IAddListingPriceUseCase
 {
     private readonly IListingWriteOnlyRepository _writeRepository;
     private readonly IListingUpdateOnlyRepository _updateRepository;
+    private readonly IListingReadOnlyRepository _readRepository;
     private readonly ISellerUpdateOnlyRepository _sellerRepository;
     private readonly IUnitOfWork _unitOfWork;
 
     public AddListingPriceUseCase(
         IListingWriteOnlyRepository writeRepository,
         IListingUpdateOnlyRepository updateRepository,
+        IListingReadOnlyRepository readRepository,
         ISellerUpdateOnlyRepository sellerRepository,
         IUnitOfWork unitOfWork)
     {
         _writeRepository = writeRepository;
         _updateRepository = updateRepository;
+        _readRepository = readRepository;
         _sellerRepository = sellerRepository;
         _unitOfWork = unitOfWork;
     }
@@ -70,7 +73,8 @@ public class AddListingPriceUseCase : IAddListingPriceUseCase
         return price.ToResponse();
     }
 
-    /// <summary>Obrigatório em marketplace. Em loja própria quem vende é a loja, então não é guardado.</summary>
+    /// <summary>Obrigatório em marketplace. Em loja própria quem vende é a loja, então não é guardado. Um nome
+    /// já usado mantém a mesma grafia, para "loja xyz" e "Loja XYZ" não virarem dois vendedores.</summary>
     private async Task<string?> GetSoldBy(Guid sellerId, string? soldBy)
     {
         var seller = await _sellerRepository.GetById(sellerId);
@@ -81,6 +85,17 @@ public class AddListingPriceUseCase : IAddListingPriceUseCase
         if (string.IsNullOrWhiteSpace(soldBy))
             throw new ErrorOnValidationException([string.Format(ResourceMessagesException.PRICE_SOLD_BY_REQUIRED, seller.Name)]);
 
-        return soldBy.Trim();
+        var name = soldBy.Trim();
+
+        if (string.Equals(name, seller.Name, StringComparison.OrdinalIgnoreCase))
+            return seller.Name;
+
+        var known = (await _readRepository.GetSoldByCounts(sellerId))
+            .Where(pair => string.Equals(pair.Key, name, StringComparison.OrdinalIgnoreCase))
+            .OrderByDescending(pair => pair.Value)
+            .Select(pair => pair.Key)
+            .FirstOrDefault();
+
+        return known ?? name;
     }
 }

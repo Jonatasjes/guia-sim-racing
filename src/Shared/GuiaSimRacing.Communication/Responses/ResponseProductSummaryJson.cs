@@ -11,6 +11,9 @@ public class ResponseProductSummaryJson
     public string Model { get; set; } = string.Empty;
     public string? Series { get; set; }
     public CatalogStatus Status { get; set; }
+
+    /// <summary>false: desativado no admin, não aparece no site.</summary>
+    public bool IsActive { get; set; }
     public ProductType ProductType { get; set; }
     public List<Platform> Platforms { get; set; } = [];
     public TargetLevel? TargetLevel { get; set; }

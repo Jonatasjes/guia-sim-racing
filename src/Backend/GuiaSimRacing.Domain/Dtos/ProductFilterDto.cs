@@ -29,4 +29,5 @@ public record ProductFilterDto
     public bool? HasImages { get; init; }
     public bool? HasReview { get; init; }
     public bool? HasTargetLevel { get; init; }
+    public bool? IsActive { get; init; }
 }

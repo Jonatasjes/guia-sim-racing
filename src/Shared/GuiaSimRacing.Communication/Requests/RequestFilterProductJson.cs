@@ -52,4 +52,7 @@ public class RequestFilterProductJson
 
     /// <summary>true: só produtos com nível indicado. false: só os sem nível.</summary>
     public bool? HasTargetLevel { get; set; }
+
+    /// <summary>true: só produtos ativados. false: só os desativados no admin.</summary>
+    public bool? IsActive { get; set; }
 }
