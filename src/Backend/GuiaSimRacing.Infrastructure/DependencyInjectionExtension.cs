@@ -47,6 +47,7 @@ public static class DependencyInjectionExtension
 
         services.AddScoped<IComponentWriteOnlyRepository, ComponentRepository>();
         services.AddScoped<IComponentUpdateOnlyRepository, ComponentRepository>();
+        services.AddScoped<IComponentReadOnlyRepository, ComponentRepository>();
 
         services.AddScoped<IProductWriteOnlyRepository, ProductRepository>();
         services.AddScoped<IProductReadOnlyRepository, ProductRepository>();

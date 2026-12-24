@@ -23,4 +23,10 @@ public interface IProductReadOnlyRepository
     /// (qualquer produto que não seja Kit). Componentes que só vêm em kits ficam de fora.
     /// </summary>
     Task<Dictionary<Guid, Guid>> GetStandaloneProductIdsByComponentIds(List<Guid> componentIds);
+
+    /// <summary>
+    /// Produtos que contêm o componente, em ordem alfabética, com os componentes carregados
+    /// (para a imagem do produto), sem rastreamento.
+    /// </summary>
+    Task<List<Entities.Product>> GetByComponentId(Guid componentId);
 }

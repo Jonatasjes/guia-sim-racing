@@ -60,9 +60,22 @@ internal static class ProductExtensions
         List<Compatibility> compatibilities,
         IReadOnlyDictionary<Guid, Guid> standaloneProductIds)
     {
-        var component = productComponent.Component;
+        var response = productComponent.Component.ToComponentResponse<ResponseProductComponentJson>(compatibilities, standaloneProductIds);
+        response.Quantity = productComponent.Quantity;
 
-        var response = new ResponseProductComponentJson
+        return response;
+    }
+
+    /// <summary>
+    /// Dados da peça (ficha do tipo, imagens e compatibilidades em que ela aparece). Usado no
+    /// componente dentro do produto e no detalhe do componente.
+    /// </summary>
+    internal static T ToComponentResponse<T>(
+        this Component component,
+        List<Compatibility> compatibilities,
+        IReadOnlyDictionary<Guid, Guid> standaloneProductIds) where T : ResponseComponentJson, new()
+    {
+        var response = new T
         {
             Id = component.Id,
             ProductId = standaloneProductIds.GetProductId(component.Id),
@@ -77,7 +90,6 @@ internal static class ProductExtensions
             Notes = component.Notes,
             MainImageUrl = component.ImageUrls.FirstOrDefault(),
             ImageUrls = [.. component.ImageUrls],
-            Quantity = productComponent.Quantity,
             Compatibilities = compatibilities
                 .Where(compatibility => compatibility.SourceId == component.Id || compatibility.TargetId == component.Id)
                 .OrderBy(compatibility => compatibility.CompatibilityType)
@@ -175,6 +187,18 @@ internal static class ProductExtensions
         return response;
     }
 
+    /// <summary>Produto que contém o componente, para o detalhe do componente. Os componentes do produto precisam estar carregados.</summary>
+    internal static ResponseComponentProductJson ToComponentProductResponse(this Product product, Guid componentId) => new()
+    {
+        Id = product.Id,
+        Sku = product.Sku,
+        Name = product.Name,
+        ProductType = (CommunicationEnums.ProductType)product.ProductType,
+        Status = (CommunicationEnums.CatalogStatus)product.Status,
+        Quantity = product.Components.FirstOrDefault(productComponent => productComponent.ComponentId == componentId)?.Quantity ?? (short)1,
+        ImageUrl = product.ResolveImageUrls().FirstOrDefault()
+    };
+
     private static ResponseCompatibilityJson ToResponse(this Compatibility compatibility, IReadOnlyDictionary<Guid, Guid> standaloneProductIds) => new()
     {
         Id = compatibility.Id,
@@ -232,7 +256,7 @@ internal static class ProductExtensions
             .ThenBy(productComponent => productComponent.Component.Sku);
     }
 
-    private static Guid? GetProductId(this IReadOnlyDictionary<Guid, Guid> standaloneProductIds, Guid componentId)
+    internal static Guid? GetProductId(this IReadOnlyDictionary<Guid, Guid> standaloneProductIds, Guid componentId)
     {
         return standaloneProductIds.TryGetValue(componentId, out var productId) ? productId : null;
     }
