@@ -6,6 +6,7 @@ using GuiaSimRacing.Domain.Entities;
 using GuiaSimRacing.Domain.Repositories.Seller;
 using GuiaSimRacing.Exceptions;
 using GuiaSimRacing.Exceptions.ExceptionsBase;
+using DomainEnums = GuiaSimRacing.Domain.Enums;
 
 namespace GuiaSimRacing.Application.UseCases.Sellers;
 
@@ -30,6 +31,7 @@ internal static class SellerExtensions
     {
         seller.Name = request.Name.Trim();
         seller.WebsiteUrl = string.IsNullOrWhiteSpace(request.WebsiteUrl) ? null : request.WebsiteUrl.Trim();
+        seller.Type = (DomainEnums.SellerType)request.Type;
         seller.IsActive = request.IsActive;
     }
 
@@ -43,6 +45,7 @@ internal static class SellerExtensions
             Id = seller.Id,
             Name = seller.Name,
             WebsiteUrl = seller.WebsiteUrl,
+            Type = (SellerType)seller.Type,
             IsActive = seller.IsActive,
             ListingCount = all.Count(listing => listing.Current.Listing.IsActive),
             OutdatedCount = all.Count(listing => listing.Status == ListingStatus.Outdated),

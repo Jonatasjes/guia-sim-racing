@@ -1,3 +1,5 @@
+using GuiaSimRacing.Communication.Enums;
+
 namespace GuiaSimRacing.Communication.Responses;
 
 public class ResponseSellerJson
@@ -5,6 +7,7 @@ public class ResponseSellerJson
     public Guid Id { get; set; }
     public string Name { get; set; } = string.Empty;
     public string? WebsiteUrl { get; set; }
+    public SellerType Type { get; set; }
     public bool IsActive { get; set; }
 
     /// <summary>Anúncios ativos da loja.</summary>

@@ -2,8 +2,10 @@ using GuiaSimRacing.Application.UseCases.Prices;
 using GuiaSimRacing.Communication.Requests;
 using GuiaSimRacing.Communication.Responses;
 using GuiaSimRacing.Domain.Entities;
+using GuiaSimRacing.Domain.Enums;
 using GuiaSimRacing.Domain.Repositories;
 using GuiaSimRacing.Domain.Repositories.Listing;
+using GuiaSimRacing.Domain.Repositories.Seller;
 using GuiaSimRacing.Exceptions;
 using GuiaSimRacing.Exceptions.ExceptionsBase;
 
@@ -14,15 +16,18 @@ public class AddListingPriceUseCase : IAddListingPriceUseCase
 {
     private readonly IListingWriteOnlyRepository _writeRepository;
     private readonly IListingUpdateOnlyRepository _updateRepository;
+    private readonly ISellerUpdateOnlyRepository _sellerRepository;
     private readonly IUnitOfWork _unitOfWork;
 
     public AddListingPriceUseCase(
         IListingWriteOnlyRepository writeRepository,
         IListingUpdateOnlyRepository updateRepository,
+        ISellerUpdateOnlyRepository sellerRepository,
         IUnitOfWork unitOfWork)
     {
         _writeRepository = writeRepository;
         _updateRepository = updateRepository;
+        _sellerRepository = sellerRepository;
         _unitOfWork = unitOfWork;
     }
 
@@ -33,8 +38,10 @@ public class AddListingPriceUseCase : IAddListingPriceUseCase
         if (result.IsValid == false)
             throw new ErrorOnValidationException(result.Errors.Select(error => error.ErrorMessage).Distinct().ToList());
 
-        if (await _updateRepository.GetById(listingId) is null)
-            throw new NotFoundException(ResourceMessagesException.LISTING_NOT_FOUND);
+        var listing = await _updateRepository.GetById(listingId)
+            ?? throw new NotFoundException(ResourceMessagesException.LISTING_NOT_FOUND);
+
+        var soldBy = await GetSoldBy(listing.SellerId, request.SoldBy);
 
         var latest = await _updateRepository.GetLatestPrice(listingId);
 
@@ -48,13 +55,32 @@ public class AddListingPriceUseCase : IAddListingPriceUseCase
             ShippingPrice = request.ShippingPrice,
             InStock = request.InStock,
 
-            // O mesmo preço já conferido não volta a ser suspeito a cada coleta.
-            IsConfirmed = latest is { IsConfirmed: true } && latest.CashPrice == request.CashPrice
+            SoldBy = soldBy,
+
+            // O mesmo preço já conferido não volta a ser suspeito a cada coleta. Se mudar o vendedor, precisa
+            // conferir de novo.
+            IsConfirmed = latest is { IsConfirmed: true } &&
+                latest.CashPrice == request.CashPrice &&
+                string.Equals(latest.SoldBy, soldBy, StringComparison.OrdinalIgnoreCase)
         };
 
         await _writeRepository.AddPrice(price);
         await _unitOfWork.Commit();
 
         return price.ToResponse();
+    }
+
+    /// <summary>Obrigatório em marketplace. Em loja própria quem vende é a loja, então não é guardado.</summary>
+    private async Task<string?> GetSoldBy(Guid sellerId, string? soldBy)
+    {
+        var seller = await _sellerRepository.GetById(sellerId);
+
+        if (seller is not { Type: SellerType.Marketplace })
+            return null;
+
+        if (string.IsNullOrWhiteSpace(soldBy))
+            throw new ErrorOnValidationException([string.Format(ResourceMessagesException.PRICE_SOLD_BY_REQUIRED, seller.Name)]);
+
+        return soldBy.Trim();
     }
 }

@@ -12,4 +12,5 @@ internal abstract class DatabaseVersions
     internal const int TABLE_CATALOG_IMPORTS = 8;
     internal const int TABLE_COMPARISONS = 9;
     internal const int TABLES_PRICES = 10;
+    internal const int SELLER_TYPE_AND_SOLD_BY = 11;
 }

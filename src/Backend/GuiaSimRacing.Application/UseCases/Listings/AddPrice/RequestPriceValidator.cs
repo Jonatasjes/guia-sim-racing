@@ -6,6 +6,8 @@ namespace GuiaSimRacing.Application.UseCases.Listings.AddPrice;
 
 public class RequestPriceValidator : AbstractValidator<RequestPriceJson>
 {
+    public const int SOLD_BY_MAX_LENGTH = 100;
+
     /// <summary>Folga para o relógio de quem coleta estar um pouco adiantado.</summary>
     private static readonly TimeSpan CLOCK_TOLERANCE = TimeSpan.FromMinutes(5);
 
@@ -29,6 +31,10 @@ public class RequestPriceValidator : AbstractValidator<RequestPriceJson>
         RuleFor(request => request.ShippingPrice)
             .GreaterThanOrEqualTo(0).WithMessage(ResourceMessagesException.PRICE_SHIPPING_INVALID)
             .PrecisionScale(10, 2, ignoreTrailingZeros: true).WithMessage(ResourceMessagesException.PRICE_SHIPPING_INVALID);
+
+        RuleFor(request => request.SoldBy)
+            .MaximumLength(SOLD_BY_MAX_LENGTH)
+            .WithMessage(string.Format(ResourceMessagesException.PRICE_SOLD_BY_MAX_LENGTH, SOLD_BY_MAX_LENGTH));
 
         RuleFor(request => request.CollectedAt)
             .Must(collectedAt => collectedAt is null || collectedAt <= DateTimeOffset.UtcNow + CLOCK_TOLERANCE)

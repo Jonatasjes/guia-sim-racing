@@ -2,6 +2,7 @@ using GuiaSimRacing.Application.UseCases.Products;
 using GuiaSimRacing.Communication.Responses;
 using GuiaSimRacing.Domain.Dtos;
 using GuiaSimRacing.Domain.Entities;
+using CommunicationEnums = GuiaSimRacing.Communication.Enums;
 
 namespace GuiaSimRacing.Application.UseCases.Prices;
 
@@ -35,6 +36,7 @@ internal static class PriceExtensions
             ProductId = listing.ProductId,
             SellerId = seller.Id,
             SellerName = seller.Name,
+            SellerType = (CommunicationEnums.SellerType)seller.Type,
             Url = listing.Url,
             SellerProductCode = listing.SellerProductCode,
             IsActive = listing.IsActive,
@@ -54,6 +56,7 @@ internal static class PriceExtensions
         InstallmentCount = price.InstallmentCount,
         ShippingPrice = price.ShippingPrice,
         InStock = price.InStock,
+        SoldBy = price.SoldBy,
         IsConfirmed = price.IsConfirmed
     };
 
@@ -62,8 +65,9 @@ internal static class PriceExtensions
         ListingId = current.Listing.Id,
         SellerId = current.Seller.Id,
         SellerName = current.Seller.Name,
+        SoldBy = current.LatestPrice!.SoldBy,
         Url = current.Listing.Url,
-        CashPrice = current.LatestPrice!.CashPrice,
+        CashPrice = current.LatestPrice.CashPrice,
         ShippingPrice = current.LatestPrice.ShippingPrice,
         CollectedAt = current.LatestPrice.CollectedAt
     };

@@ -20,6 +20,12 @@ public class PriceSnapshot : EntityBase
     public decimal? ShippingPrice { get; set; }
     public bool InStock { get; set; } = true;
 
+    /// <summary>
+    /// Quem vendia no marketplace nessa data (pode ser o próprio site). Fica no preço, e não no anúncio,
+    /// porque o vendedor muda com o tempo no mesmo link. Null em loja própria.
+    /// </summary>
+    public string? SoldBy { get; set; }
+
     /// <summary>Preço suspeito que foi conferido no admin e está certo.</summary>
     public bool IsConfirmed { get; set; }
 }

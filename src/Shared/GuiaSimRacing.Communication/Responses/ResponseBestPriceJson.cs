@@ -5,6 +5,9 @@ public class ResponseBestPriceJson
     public Guid ListingId { get; set; }
     public Guid SellerId { get; set; }
     public string SellerName { get; set; } = string.Empty;
+
+    /// <summary>Quem vende no marketplace (pode ser o próprio site). Null em loja própria ou se não foi informado.</summary>
+    public string? SoldBy { get; set; }
     public string Url { get; set; } = string.Empty;
 
     /// <summary>Preço à vista, sem o frete.</summary>

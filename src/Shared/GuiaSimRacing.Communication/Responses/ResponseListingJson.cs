@@ -8,6 +8,7 @@ public class ResponseListingJson
     public Guid ProductId { get; set; }
     public Guid SellerId { get; set; }
     public string SellerName { get; set; } = string.Empty;
+    public SellerType SellerType { get; set; }
     public string Url { get; set; } = string.Empty;
     public string? SellerProductCode { get; set; }
     public bool IsActive { get; set; }

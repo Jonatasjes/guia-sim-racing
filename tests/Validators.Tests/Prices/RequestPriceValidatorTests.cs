@@ -58,6 +58,15 @@ public class RequestPriceValidatorTests
     }
 
     [Fact]
+    public void Error_WhenSoldByIsTooLong()
+    {
+        var request = RequestPriceJsonBuilder.Build();
+        request.SoldBy = new string('a', RequestPriceValidator.SOLD_BY_MAX_LENGTH + 1);
+
+        ShouldHaveSingleError(request, string.Format(ResourceMessagesException.PRICE_SOLD_BY_MAX_LENGTH, RequestPriceValidator.SOLD_BY_MAX_LENGTH));
+    }
+
+    [Fact]
     public void Error_WhenCollectedAtIsInTheFuture()
     {
         var request = RequestPriceJsonBuilder.Build();

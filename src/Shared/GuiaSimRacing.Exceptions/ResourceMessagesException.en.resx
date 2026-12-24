@@ -257,4 +257,13 @@
   <data name="COLLECTION_ERROR_REQUIRED" xml:space="preserve">
     <value>Enter the collection error.</value>
   </data>
+  <data name="SELLER_TYPE_INVALID" xml:space="preserve">
+    <value>The seller type is not valid.</value>
+  </data>
+  <data name="PRICE_SOLD_BY_REQUIRED" xml:space="preserve">
+    <value>Enter who sells on the marketplace. If it is the site itself, use {0}.</value>
+  </data>
+  <data name="PRICE_SOLD_BY_MAX_LENGTH" xml:space="preserve">
+    <value>The name of who sells can have at most {0} characters.</value>
+  </data>
 </root>

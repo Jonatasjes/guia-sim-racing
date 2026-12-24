@@ -257,4 +257,13 @@
   <data name="COLLECTION_ERROR_REQUIRED" xml:space="preserve">
     <value>Informe o erro da coleta.</value>
   </data>
+  <data name="SELLER_TYPE_INVALID" xml:space="preserve">
+    <value>O tipo da loja não é válido.</value>
+  </data>
+  <data name="PRICE_SOLD_BY_REQUIRED" xml:space="preserve">
+    <value>Informe quem vende no marketplace. Se for o próprio site, use {0}.</value>
+  </data>
+  <data name="PRICE_SOLD_BY_MAX_LENGTH" xml:space="preserve">
+    <value>O nome de quem vende pode ter no máximo {0} caracteres.</value>
+  </data>
 </root>

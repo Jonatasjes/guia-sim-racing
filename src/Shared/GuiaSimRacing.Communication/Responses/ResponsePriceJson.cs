@@ -19,6 +19,9 @@ public class ResponsePriceJson
     public decimal? ShippingPrice { get; set; }
     public bool InStock { get; set; }
 
+    /// <summary>Quem vende no marketplace (pode ser o próprio site). Null em loja própria ou se não foi informado.</summary>
+    public string? SoldBy { get; set; }
+
     /// <summary>true: o preço estava suspeito, foi conferido e está certo.</summary>
     public bool IsConfirmed { get; set; }
 }

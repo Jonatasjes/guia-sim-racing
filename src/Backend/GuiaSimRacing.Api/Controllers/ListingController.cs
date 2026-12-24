@@ -41,7 +41,8 @@ public class ListingController : ControllerBase
     /// </summary>
     /// <remarks>
     /// Vale para o lançamento à mão e para a coleta automática. O preço atual é o de collectedAt mais
-    /// recente, então dá para lançar preços antigos sem mudar o atual.
+    /// recente, então dá para lançar preços antigos sem mudar o atual. Em marketplace, soldBy é obrigatório;
+    /// em loja própria, é ignorado.
     /// </remarks>
     /// <param name="id">Id do anúncio.</param>
     [HttpPost("{id:guid}/prices")]
@@ -63,7 +64,7 @@ public class ListingController : ControllerBase
     /// </summary>
     /// <remarks>
     /// O preço passa a contar no melhor preço e na média. A confirmação continua valendo nas próximas
-    /// coletas enquanto o preço for o mesmo.
+    /// coletas enquanto o preço e o vendedor forem os mesmos.
     /// </remarks>
     /// <param name="id">Id do anúncio.</param>
     [HttpPost("{id:guid}/confirm-price")]

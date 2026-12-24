@@ -17,6 +17,11 @@ public class RequestPriceJson
     /// <summary>Sem valor, considera em estoque.</summary>
     public bool InStock { get; set; } = true;
 
+    /// <summary>
+    /// Quem vende, obrigatório em marketplace (se for o próprio site, o nome dele). Em loja própria é ignorado.
+    /// </summary>
+    public string? SoldBy { get; set; }
+
     /// <summary>Quando o preço foi visto. Sem valor, é agora.</summary>
     public DateTimeOffset? CollectedAt { get; set; }
 }

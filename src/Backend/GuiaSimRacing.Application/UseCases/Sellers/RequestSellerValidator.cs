@@ -16,6 +16,9 @@ public class RequestSellerValidator : AbstractValidator<RequestSellerJson>
             .MaximumLength(NAME_MAX_LENGTH)
             .WithMessage(string.Format(ResourceMessagesException.SELLER_NAME_MAX_LENGTH, NAME_MAX_LENGTH));
 
+        RuleFor(request => request.Type)
+            .IsInEnum().WithMessage(ResourceMessagesException.SELLER_TYPE_INVALID);
+
         When(request => string.IsNullOrWhiteSpace(request.WebsiteUrl) == false, () =>
         {
             RuleFor(request => request.WebsiteUrl)

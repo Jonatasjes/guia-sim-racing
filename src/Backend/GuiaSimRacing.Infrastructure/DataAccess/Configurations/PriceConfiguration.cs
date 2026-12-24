@@ -12,6 +12,7 @@ internal class SellerConfiguration : IEntityTypeConfiguration<Seller>
 
         builder.Property(seller => seller.Name).HasMaxLength(100);
         builder.Property(seller => seller.WebsiteUrl).HasMaxLength(500);
+        builder.Property(seller => seller.Type).HasConversion<string>().HasMaxLength(20);
     }
 }
 
@@ -53,5 +54,6 @@ internal class PriceSnapshotConfiguration : IEntityTypeConfiguration<PriceSnapsh
         builder.Property(price => price.CashPrice).HasPrecision(10, 2);
         builder.Property(price => price.InstallmentPrice).HasPrecision(10, 2);
         builder.Property(price => price.ShippingPrice).HasPrecision(10, 2);
+        builder.Property(price => price.SoldBy).HasMaxLength(100);
     }
 }

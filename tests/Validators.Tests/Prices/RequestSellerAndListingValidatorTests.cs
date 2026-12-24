@@ -1,5 +1,6 @@
 using GuiaSimRacing.Application.UseCases.Listings;
 using GuiaSimRacing.Application.UseCases.Sellers;
+using GuiaSimRacing.Communication.Enums;
 using GuiaSimRacing.Communication.Requests;
 using Shouldly;
 
@@ -19,6 +20,15 @@ public class RequestSellerAndListingValidatorTests
         var request = new RequestSellerJson { Name = name, WebsiteUrl = websiteUrl };
 
         new RequestSellerValidator().Validate(request).IsValid.ShouldBe(isValid);
+    }
+
+    [Theory]
+    [InlineData(SellerType.Store, true)]
+    [InlineData(SellerType.Marketplace, true)]
+    [InlineData((SellerType)99, false)]
+    public void SellerTypes(SellerType type, bool isValid)
+    {
+        new RequestSellerValidator().Validate(new RequestSellerJson { Name = "Loja", Type = type }).IsValid.ShouldBe(isValid);
     }
 
     [Theory]

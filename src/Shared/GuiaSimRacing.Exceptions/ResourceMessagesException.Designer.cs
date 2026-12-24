@@ -708,5 +708,32 @@ namespace GuiaSimRacing.Exceptions {
                 return ResourceManager.GetString("COLLECTION_ERROR_REQUIRED", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O tipo da loja não é válido..
+        /// </summary>
+        public static string SELLER_TYPE_INVALID {
+            get {
+                return ResourceManager.GetString("SELLER_TYPE_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informe quem vende no marketplace. Se for o próprio site, use {0}..
+        /// </summary>
+        public static string PRICE_SOLD_BY_REQUIRED {
+            get {
+                return ResourceManager.GetString("PRICE_SOLD_BY_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O nome de quem vende pode ter no máximo {0} caracteres..
+        /// </summary>
+        public static string PRICE_SOLD_BY_MAX_LENGTH {
+            get {
+                return ResourceManager.GetString("PRICE_SOLD_BY_MAX_LENGTH", resourceCulture);
+            }
+        }
     }
 }
