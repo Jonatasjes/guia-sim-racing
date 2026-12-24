@@ -1,6 +1,7 @@
 using FluentMigrator.Runner;
 using GuiaSimRacing.Domain.Repositories;
 using GuiaSimRacing.Domain.Repositories.Catalog;
+using GuiaSimRacing.Domain.Repositories.Comparison;
 using GuiaSimRacing.Domain.Repositories.Compatibility;
 using GuiaSimRacing.Domain.Repositories.Component;
 using GuiaSimRacing.Domain.Repositories.Product;
@@ -56,6 +57,10 @@ public static class DependencyInjectionExtension
         services.AddScoped<ICompatibilityWriteOnlyRepository, CompatibilityRepository>();
         services.AddScoped<ICompatibilityReadOnlyRepository, CompatibilityRepository>();
         services.AddScoped<ICompatibilityUpdateOnlyRepository, CompatibilityRepository>();
+
+        services.AddScoped<IComparisonWriteOnlyRepository, ComparisonRepository>();
+        services.AddScoped<IComparisonReadOnlyRepository, ComparisonRepository>();
+        services.AddScoped<IComparisonUpdateOnlyRepository, ComparisonRepository>();
 
         services.AddScoped<ICatalogImportWriteOnlyRepository, CatalogRepository>();
         services.AddScoped<ICatalogSummaryReadOnlyRepository, CatalogRepository>();

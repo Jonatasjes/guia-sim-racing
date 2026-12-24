@@ -151,6 +151,14 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
 
     public async Task<bool> ExistsById(Guid id) => await _dbContext.Products.AnyAsync(product => product.Id == id);
 
+    public async Task<Dictionary<Guid, ProductType>> GetTypesByIds(List<Guid> ids)
+    {
+        return await _dbContext.Products
+            .Where(product => ids.Contains(product.Id))
+            .Select(product => new { product.Id, product.ProductType })
+            .ToDictionaryAsync(product => product.Id, product => product.ProductType);
+    }
+
     public async Task<Product?> GetById(Guid id)
     {
         // Com TPT, carregar o Component já traz os dados da tabela do tipo (WheelBases, Pedals...).

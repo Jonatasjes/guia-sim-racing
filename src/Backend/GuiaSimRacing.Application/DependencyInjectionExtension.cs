@@ -1,6 +1,13 @@
 using GuiaSimRacing.Application.UseCases.Catalog.Export;
 using GuiaSimRacing.Application.UseCases.Catalog.Import;
 using GuiaSimRacing.Application.UseCases.Catalog.Summary;
+using GuiaSimRacing.Application.UseCases.Comparisons.Create;
+using GuiaSimRacing.Application.UseCases.Comparisons.Delete;
+using GuiaSimRacing.Application.UseCases.Comparisons.GetById;
+using GuiaSimRacing.Application.UseCases.Comparisons.GetByProduct;
+using GuiaSimRacing.Application.UseCases.Comparisons.GetBySlug;
+using GuiaSimRacing.Application.UseCases.Comparisons.GetPaginated;
+using GuiaSimRacing.Application.UseCases.Comparisons.Update;
 using GuiaSimRacing.Application.UseCases.Components.AddImages;
 using GuiaSimRacing.Application.UseCases.Components.Filter;
 using GuiaSimRacing.Application.UseCases.Components.GetById;
@@ -39,5 +46,12 @@ public static class DependencyInjectionExtension
         services.AddScoped<IAddComponentImagesUseCase, AddComponentImagesUseCase>();
         services.AddScoped<IFilterComponentsUseCase, FilterComponentsUseCase>();
         services.AddScoped<IGetComponentByIdUseCase, GetComponentByIdUseCase>();
+        services.AddScoped<IGetPaginatedComparisonsUseCase, GetPaginatedComparisonsUseCase>();
+        services.AddScoped<IGetComparisonByIdUseCase, GetComparisonByIdUseCase>();
+        services.AddScoped<IGetComparisonBySlugUseCase, GetComparisonBySlugUseCase>();
+        services.AddScoped<IGetComparisonsByProductUseCase, GetComparisonsByProductUseCase>();
+        services.AddScoped<ICreateComparisonUseCase, CreateComparisonUseCase>();
+        services.AddScoped<IUpdateComparisonUseCase, UpdateComparisonUseCase>();
+        services.AddScoped<IDeleteComparisonUseCase, DeleteComparisonUseCase>();
     }
 }

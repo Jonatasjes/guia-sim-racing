@@ -447,5 +447,131 @@ namespace GuiaSimRacing.Exceptions {
                 return ResourceManager.GetString("PRODUCT_NOTES_MAX_LENGTH", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Comparação não encontrada..
+        /// </summary>
+        public static string COMPARISON_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("COMPARISON_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informe o título da comparação..
+        /// </summary>
+        public static string COMPARISON_TITLE_REQUIRED {
+            get {
+                return ResourceManager.GetString("COMPARISON_TITLE_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O título da comparação pode ter no máximo {0} caracteres..
+        /// </summary>
+        public static string COMPARISON_TITLE_MAX_LENGTH {
+            get {
+                return ResourceManager.GetString("COMPARISON_TITLE_MAX_LENGTH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O slug deve ter só letras minúsculas sem acento, números e hífens (ex.: r5-vs-r9)..
+        /// </summary>
+        public static string COMPARISON_SLUG_INVALID {
+            get {
+                return ResourceManager.GetString("COMPARISON_SLUG_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O slug pode ter no máximo {0} caracteres..
+        /// </summary>
+        public static string COMPARISON_SLUG_MAX_LENGTH {
+            get {
+                return ResourceManager.GetString("COMPARISON_SLUG_MAX_LENGTH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Já existe uma comparação com o slug '{0}'..
+        /// </summary>
+        public static string COMPARISON_SLUG_ALREADY_EXISTS {
+            get {
+                return ResourceManager.GetString("COMPARISON_SLUG_ALREADY_EXISTS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O resumo da comparação pode ter no máximo {0} caracteres..
+        /// </summary>
+        public static string COMPARISON_SUMMARY_MAX_LENGTH {
+            get {
+                return ResourceManager.GetString("COMPARISON_SUMMARY_MAX_LENGTH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O texto da comparação pode ter no máximo {0} caracteres..
+        /// </summary>
+        public static string COMPARISON_CONTENT_MAX_LENGTH {
+            get {
+                return ResourceManager.GetString("COMPARISON_CONTENT_MAX_LENGTH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Escreva o texto da comparação antes de publicar..
+        /// </summary>
+        public static string COMPARISON_CONTENT_REQUIRED {
+            get {
+                return ResourceManager.GetString("COMPARISON_CONTENT_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O status da comparação não é válido..
+        /// </summary>
+        public static string COMPARISON_STATUS_INVALID {
+            get {
+                return ResourceManager.GetString("COMPARISON_STATUS_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A comparação precisa ter pelo menos {0} produtos..
+        /// </summary>
+        public static string COMPARISON_PRODUCTS_MIN {
+            get {
+                return ResourceManager.GetString("COMPARISON_PRODUCTS_MIN", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O mesmo produto não pode aparecer duas vezes na comparação..
+        /// </summary>
+        public static string COMPARISON_PRODUCTS_DUPLICATED {
+            get {
+                return ResourceManager.GetString("COMPARISON_PRODUCTS_DUPLICATED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Um ou mais produtos da comparação não foram encontrados..
+        /// </summary>
+        public static string COMPARISON_PRODUCTS_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("COMPARISON_PRODUCTS_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Só é possível comparar produtos do mesmo tipo..
+        /// </summary>
+        public static string COMPARISON_PRODUCTS_DIFFERENT_TYPES {
+            get {
+                return ResourceManager.GetString("COMPARISON_PRODUCTS_DIFFERENT_TYPES", resourceCulture);
+            }
+        }
     }
 }

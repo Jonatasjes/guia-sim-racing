@@ -1,4 +1,5 @@
 using GuiaSimRacing.Domain.Dtos;
+using GuiaSimRacing.Domain.Enums;
 
 namespace GuiaSimRacing.Domain.Repositories.Product;
 
@@ -17,6 +18,9 @@ public interface IProductReadOnlyRepository
     Task<Entities.Product?> GetById(Guid id);
 
     Task<bool> ExistsById(Guid id);
+
+    /// <summary>O tipo de cada produto informado. Ids que não existem ficam de fora.</summary>
+    Task<Dictionary<Guid, ProductType>> GetTypesByIds(List<Guid> ids);
 
     /// <summary>
     /// Para cada componente informado que também é vendido sozinho, o id do produto avulso

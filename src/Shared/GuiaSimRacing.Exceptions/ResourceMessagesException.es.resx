@@ -170,4 +170,46 @@
   <data name="PRODUCT_NOTES_MAX_LENGTH" xml:space="preserve">
     <value>La descripción general puede tener como máximo {0} caracteres.</value>
   </data>
+  <data name="COMPARISON_NOT_FOUND" xml:space="preserve">
+    <value>Comparación no encontrada.</value>
+  </data>
+  <data name="COMPARISON_TITLE_REQUIRED" xml:space="preserve">
+    <value>Indique el título de la comparación.</value>
+  </data>
+  <data name="COMPARISON_TITLE_MAX_LENGTH" xml:space="preserve">
+    <value>El título de la comparación puede tener como máximo {0} caracteres.</value>
+  </data>
+  <data name="COMPARISON_SLUG_INVALID" xml:space="preserve">
+    <value>El slug debe tener solo letras minúsculas sin acento, números y guiones (ej.: r5-vs-r9).</value>
+  </data>
+  <data name="COMPARISON_SLUG_MAX_LENGTH" xml:space="preserve">
+    <value>El slug puede tener como máximo {0} caracteres.</value>
+  </data>
+  <data name="COMPARISON_SLUG_ALREADY_EXISTS" xml:space="preserve">
+    <value>Ya existe una comparación con el slug '{0}'.</value>
+  </data>
+  <data name="COMPARISON_SUMMARY_MAX_LENGTH" xml:space="preserve">
+    <value>El resumen de la comparación puede tener como máximo {0} caracteres.</value>
+  </data>
+  <data name="COMPARISON_CONTENT_MAX_LENGTH" xml:space="preserve">
+    <value>El texto de la comparación puede tener como máximo {0} caracteres.</value>
+  </data>
+  <data name="COMPARISON_CONTENT_REQUIRED" xml:space="preserve">
+    <value>Escriba el texto de la comparación antes de publicar.</value>
+  </data>
+  <data name="COMPARISON_STATUS_INVALID" xml:space="preserve">
+    <value>El estado de la comparación no es válido.</value>
+  </data>
+  <data name="COMPARISON_PRODUCTS_MIN" xml:space="preserve">
+    <value>La comparación debe tener al menos {0} productos.</value>
+  </data>
+  <data name="COMPARISON_PRODUCTS_DUPLICATED" xml:space="preserve">
+    <value>El mismo producto no puede aparecer dos veces en la comparación.</value>
+  </data>
+  <data name="COMPARISON_PRODUCTS_NOT_FOUND" xml:space="preserve">
+    <value>No se encontraron uno o más productos de la comparación.</value>
+  </data>
+  <data name="COMPARISON_PRODUCTS_DIFFERENT_TYPES" xml:space="preserve">
+    <value>Solo se pueden comparar productos del mismo tipo.</value>
+  </data>
 </root>

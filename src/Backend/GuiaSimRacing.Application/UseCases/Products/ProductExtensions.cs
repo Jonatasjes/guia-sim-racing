@@ -7,7 +7,10 @@ namespace GuiaSimRacing.Application.UseCases.Products;
 
 internal static class ProductExtensions
 {
-    public static ResponseProductSummaryJson ToSummaryResponse(this Product product) => new()
+    public static ResponseProductSummaryJson ToSummaryResponse(this Product product) =>
+        product.ToSummaryResponse<ResponseProductSummaryJson>();
+
+    private static T ToSummaryResponse<T>(this Product product) where T : ResponseProductSummaryJson, new() => new()
     {
         Id = product.Id,
         Sku = product.Sku,
@@ -54,6 +57,25 @@ internal static class ProductExtensions
             .Select(productComponent => productComponent.ToResponse(compatibilities, standaloneProductIds))
             .ToList()
     };
+
+    /// <summary>
+    /// Produto dentro de uma comparação, com a ficha dos componentes e sem as compatibilidades.
+    /// Os componentes precisam estar carregados.
+    /// </summary>
+    internal static ResponseComparisonProductJson ToComparisonResponse(
+        this Product product, IReadOnlyDictionary<Guid, Guid> standaloneProductIds)
+    {
+        var response = product.ToSummaryResponse<ResponseComparisonProductJson>();
+
+        response.WeightKg = product.WeightKg;
+        response.Connections = product.Connection.ToFlagList<DomainEnums.ConnectionType, CommunicationEnums.ConnectionType>();
+        response.LevelNotes = product.LevelNotes;
+        response.Components = product.OrderedComponents()
+            .Select(productComponent => productComponent.ToResponse([], standaloneProductIds))
+            .ToList();
+
+        return response;
+    }
 
     private static ResponseProductComponentJson ToResponse(
         this ProductComponent productComponent,

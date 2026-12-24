@@ -1,4 +1,5 @@
 using Asp.Versioning;
+using GuiaSimRacing.Application.UseCases.Comparisons.GetByProduct;
 using GuiaSimRacing.Application.UseCases.Products.AddImages;
 using GuiaSimRacing.Application.UseCases.Products.Delete;
 using GuiaSimRacing.Application.UseCases.Products.Filter;
@@ -86,11 +87,32 @@ public class ProductController : ControllerBase
     }
 
     /// <summary>
+    /// Lista as comparações publicadas em que o produto aparece, para a página dele no site.
+    /// </summary>
+    /// <remarks>
+    /// Da alterada mais recentemente para a mais antiga. Rascunhos e comparações pendentes (menos de
+    /// 2 produtos ou tipos diferentes) não entram. O texto completo vem na busca da comparação pelo slug.
+    /// </remarks>
+    /// <param name="id">Id do produto.</param>
+    [HttpGet("{id:guid}/comparisons")]
+    [ProducesResponseType(typeof(List<ResponseComparisonSummaryJson>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetComparisons(
+        [FromServices] IGetComparisonsByProductUseCase useCase,
+        [FromRoute] Guid id)
+    {
+        var result = await useCase.Execute(id);
+
+        return Ok(result);
+    }
+
+    /// <summary>
     /// Exclui o produto.
     /// </summary>
     /// <remarks>
     /// Remove o produto e a ligação dele com os componentes. Os componentes e as compatibilidades
-    /// continuam existindo, porque podem fazer parte de outros produtos. Se o produto ainda estiver
+    /// continuam existindo, porque podem fazer parte de outros produtos. O produto também sai das
+    /// comparações, e a que ficar com menos de 2 produtos deixa de aparecer no site. Se o produto ainda estiver
     /// na planilha do catálogo, a próxima importação cria ele de novo.
     /// </remarks>
     /// <param name="id">Id do produto.</param>
