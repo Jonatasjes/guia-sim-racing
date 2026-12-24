@@ -1,4 +1,4 @@
-using GuiaSimRacing.Worker.Collectors.MercadoLivre;
+using GuiaSimRacing.Domain.Links;
 using Shouldly;
 
 namespace Worker.Tests;

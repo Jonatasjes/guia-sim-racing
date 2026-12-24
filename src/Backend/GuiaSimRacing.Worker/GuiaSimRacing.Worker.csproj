@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Shared\GuiaSimRacing.Communication\GuiaSimRacing.Communication.csproj" />
+    <ProjectReference Include="..\GuiaSimRacing.Domain\GuiaSimRacing.Domain.csproj" />
   </ItemGroup>
 
 </Project>

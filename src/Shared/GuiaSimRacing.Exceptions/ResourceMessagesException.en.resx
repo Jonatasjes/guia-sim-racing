@@ -272,4 +272,25 @@
   <data name="LISTING_AFFILIATE_URL_INVALID" xml:space="preserve">
     <value>Enter the affiliate link with http:// or https:// and at most {0} characters.</value>
   </data>
+  <data name="LISTING_IMPORT_ROWS_INVALID" xml:space="preserve">
+    <value>Send 1 to {0} rows.</value>
+  </data>
+  <data name="LISTING_IMPORT_LINE_ERROR" xml:space="preserve">
+    <value>Row {0}: {1}</value>
+  </data>
+  <data name="LISTING_IMPORT_STORE_NOT_FOUND" xml:space="preserve">
+    <value>The store {0} is not registered.</value>
+  </data>
+  <data name="LISTING_IMPORT_SELLER_INACTIVE" xml:space="preserve">
+    <value>The seller {0} is inactive.</value>
+  </data>
+  <data name="LISTING_IMPORT_REPEATED" xml:space="preserve">
+    <value>It is the same listing as row {0}.</value>
+  </data>
+  <data name="LISTING_IMPORT_SHARED_PAGE" xml:space="preserve">
+    <value>It is the same link as row {0}, with another seller. Use the link of each offer.</value>
+  </data>
+  <data name="LISTING_IMPORT_STORE_REQUIRED" xml:space="preserve">
+    <value>Enter the store (Store column).</value>
+  </data>
 </root>

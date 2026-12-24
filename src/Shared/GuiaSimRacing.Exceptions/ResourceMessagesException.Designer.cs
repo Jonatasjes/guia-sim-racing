@@ -753,5 +753,68 @@ namespace GuiaSimRacing.Exceptions {
                 return ResourceManager.GetString("LISTING_AFFILIATE_URL_INVALID", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Envie de 1 a {0} linhas..
+        /// </summary>
+        public static string LISTING_IMPORT_ROWS_INVALID {
+            get {
+                return ResourceManager.GetString("LISTING_IMPORT_ROWS_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Linha {0}: {1}.
+        /// </summary>
+        public static string LISTING_IMPORT_LINE_ERROR {
+            get {
+                return ResourceManager.GetString("LISTING_IMPORT_LINE_ERROR", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A loja {0} não está cadastrada. Cadastre em Lojas..
+        /// </summary>
+        public static string LISTING_IMPORT_STORE_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("LISTING_IMPORT_STORE_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A loja {0} está desativada..
+        /// </summary>
+        public static string LISTING_IMPORT_SELLER_INACTIVE {
+            get {
+                return ResourceManager.GetString("LISTING_IMPORT_SELLER_INACTIVE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to É o mesmo anúncio da linha {0}..
+        /// </summary>
+        public static string LISTING_IMPORT_REPEATED {
+            get {
+                return ResourceManager.GetString("LISTING_IMPORT_REPEATED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to É o mesmo link da linha {0}, com outro vendedor. Use o link da oferta de cada um..
+        /// </summary>
+        public static string LISTING_IMPORT_SHARED_PAGE {
+            get {
+                return ResourceManager.GetString("LISTING_IMPORT_SHARED_PAGE", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informe a loja (coluna Store)..
+        /// </summary>
+        public static string LISTING_IMPORT_STORE_REQUIRED {
+            get {
+                return ResourceManager.GetString("LISTING_IMPORT_STORE_REQUIRED", resourceCulture);
+            }
+        }
     }
 }

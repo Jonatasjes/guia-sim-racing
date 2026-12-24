@@ -272,4 +272,25 @@
   <data name="LISTING_AFFILIATE_URL_INVALID" xml:space="preserve">
     <value>Indique el enlace de afiliado con http:// o https:// y como máximo {0} caracteres.</value>
   </data>
+  <data name="LISTING_IMPORT_ROWS_INVALID" xml:space="preserve">
+    <value>Envíe de 1 a {0} filas.</value>
+  </data>
+  <data name="LISTING_IMPORT_LINE_ERROR" xml:space="preserve">
+    <value>Fila {0}: {1}</value>
+  </data>
+  <data name="LISTING_IMPORT_STORE_NOT_FOUND" xml:space="preserve">
+    <value>La tienda {0} no está registrada.</value>
+  </data>
+  <data name="LISTING_IMPORT_SELLER_INACTIVE" xml:space="preserve">
+    <value>La tienda {0} está desactivada.</value>
+  </data>
+  <data name="LISTING_IMPORT_REPEATED" xml:space="preserve">
+    <value>Es el mismo anuncio de la fila {0}.</value>
+  </data>
+  <data name="LISTING_IMPORT_SHARED_PAGE" xml:space="preserve">
+    <value>Es el mismo enlace de la fila {0}, con otro vendedor. Use el enlace de la oferta de cada uno.</value>
+  </data>
+  <data name="LISTING_IMPORT_STORE_REQUIRED" xml:space="preserve">
+    <value>Indique la tienda (columna Store).</value>
+  </data>
 </root>

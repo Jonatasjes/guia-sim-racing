@@ -1,4 +1,5 @@
 using System.Net;
+using GuiaSimRacing.Domain.Links;
 
 namespace GuiaSimRacing.Worker.Collectors.MercadoLivre;
 

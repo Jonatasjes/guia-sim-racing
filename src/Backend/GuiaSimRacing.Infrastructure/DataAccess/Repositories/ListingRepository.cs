@@ -65,15 +65,6 @@ internal sealed class ListingRepository : IListingWriteOnlyRepository, IListingR
             .ToDictionaryAsync(group => group.Name, group => group.Count);
     }
 
-    public async Task<bool> Exists(Guid productId, Guid sellerId, string url, Guid? ignoredId)
-    {
-        return await _dbContext.Listings.AnyAsync(listing =>
-            listing.ProductId == productId &&
-            listing.SellerId == sellerId &&
-            listing.Url == url &&
-            listing.Id != ignoredId);
-    }
-
     public async Task<Listing?> GetById(Guid id)
     {
         return await _dbContext.Listings.FirstOrDefaultAsync(listing => listing.Id == id);

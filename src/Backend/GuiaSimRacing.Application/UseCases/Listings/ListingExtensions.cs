@@ -1,5 +1,6 @@
 using GuiaSimRacing.Communication.Requests;
 using GuiaSimRacing.Domain.Entities;
+using GuiaSimRacing.Domain.Links;
 using GuiaSimRacing.Domain.Repositories.Listing;
 using GuiaSimRacing.Domain.Repositories.Seller;
 using GuiaSimRacing.Exceptions;
@@ -27,7 +28,18 @@ internal static class ListingExtensions
         if (await sellerRepository.ExistsById(request.SellerId) == false)
             throw new ErrorOnValidationException([ResourceMessagesException.SELLER_NOT_FOUND]);
 
-        if (await listingRepository.Exists(productId, request.SellerId, request.Url.Trim(), ignoredId))
+        var url = request.Url.Trim();
+        var link = new ListingLink(url);
+        var sameSeller = (await listingRepository.GetCurrent(productId))
+            .Select(current => current.Listing)
+            .Where(listing => listing.SellerId == request.SellerId)
+            .ToList();
+
+        // Editar outro campo sem trocar o link não pode esbarrar num repetido antigo.
+        if (sameSeller.Any(listing => listing.Id == ignoredId && listing.Url == url))
+            return;
+
+        if (sameSeller.Any(listing => listing.Id != ignoredId && new ListingLink(listing.Url).IsSameListing(link)))
             throw new ErrorOnValidationException([ResourceMessagesException.LISTING_ALREADY_EXISTS]);
     }
 

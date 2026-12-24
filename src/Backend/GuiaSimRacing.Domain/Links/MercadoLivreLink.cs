@@ -1,7 +1,8 @@
 using System.Text.RegularExpressions;
 
-namespace GuiaSimRacing.Worker.Collectors.MercadoLivre;
+namespace GuiaSimRacing.Domain.Links;
 
+/// <summary>Os códigos que identificam um anúncio num link do Mercado Livre.</summary>
 /// <param name="ProductId">Produto do catálogo (link /p/MLB...), com as ofertas de vários vendedores.</param>
 /// <param name="ItemId">Anúncio de um vendedor. Num link de catálogo, é a oferta escolhida.</param>
 public partial record MercadoLivreLink(string? ProductId, string? ItemId)

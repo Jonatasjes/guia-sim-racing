@@ -1,6 +1,7 @@
 using Asp.Versioning;
 using GuiaSimRacing.Application.UseCases.Comparisons.GetByProduct;
 using GuiaSimRacing.Application.UseCases.Listings.Create;
+using GuiaSimRacing.Application.UseCases.Listings.Import;
 using GuiaSimRacing.Application.UseCases.Prices.GetByProduct;
 using GuiaSimRacing.Application.UseCases.Prices.GetHistory;
 using GuiaSimRacing.Application.UseCases.Products.AddImages;
@@ -163,6 +164,29 @@ public class ProductController : ControllerBase
         var result = await useCase.Execute(id, request);
 
         return Created(string.Empty, result);
+    }
+
+    /// <summary>
+    /// Lança os preços do produto em várias lojas de uma vez, criando os anúncios que faltam.
+    /// </summary>
+    /// <remarks>
+    /// A loja vem pelo nome e precisa estar cadastrada; o anúncio que já existe é reconhecido pelo link. Com
+    /// dryRun true, só confere: devolve o que aconteceria em cada linha, sem gravar. Com false, grava tudo
+    /// ou, se alguma linha tiver erro, nada. Anúncios que não vieram não mudam.
+    /// </remarks>
+    /// <param name="id">Id do produto.</param>
+    [HttpPost("{id:guid}/listings/import")]
+    [ProducesResponseType(typeof(List<ResponseImportedListingJson>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> ImportListings(
+        [FromServices] IImportListingsUseCase useCase,
+        [FromRoute] Guid id,
+        [FromBody] RequestImportListingsJson request)
+    {
+        var result = await useCase.Execute(id, request);
+
+        return Ok(result);
     }
 
     /// <summary>

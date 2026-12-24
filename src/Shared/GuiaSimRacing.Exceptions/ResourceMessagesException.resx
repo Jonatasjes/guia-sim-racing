@@ -272,4 +272,25 @@
   <data name="LISTING_AFFILIATE_URL_INVALID" xml:space="preserve">
     <value>Informe o link de afiliado com http:// ou https:// e no máximo {0} caracteres.</value>
   </data>
+  <data name="LISTING_IMPORT_ROWS_INVALID" xml:space="preserve">
+    <value>Envie de 1 a {0} linhas.</value>
+  </data>
+  <data name="LISTING_IMPORT_LINE_ERROR" xml:space="preserve">
+    <value>Linha {0}: {1}</value>
+  </data>
+  <data name="LISTING_IMPORT_STORE_NOT_FOUND" xml:space="preserve">
+    <value>A loja {0} não está cadastrada. Cadastre em Lojas.</value>
+  </data>
+  <data name="LISTING_IMPORT_SELLER_INACTIVE" xml:space="preserve">
+    <value>A loja {0} está desativada.</value>
+  </data>
+  <data name="LISTING_IMPORT_REPEATED" xml:space="preserve">
+    <value>É o mesmo anúncio da linha {0}.</value>
+  </data>
+  <data name="LISTING_IMPORT_SHARED_PAGE" xml:space="preserve">
+    <value>É o mesmo link da linha {0}, com outro vendedor. Use o link da oferta de cada um.</value>
+  </data>
+  <data name="LISTING_IMPORT_STORE_REQUIRED" xml:space="preserve">
+    <value>Informe a loja (coluna Store).</value>
+  </data>
 </root>
