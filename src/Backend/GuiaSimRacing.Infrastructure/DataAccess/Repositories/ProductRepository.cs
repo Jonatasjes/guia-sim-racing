@@ -194,6 +194,17 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
             .ToListAsync();
     }
 
+    public async Task<List<Product>> GetAllWithComponents()
+    {
+        return await _dbContext.Products
+            .AsNoTracking()
+            .Include(product => product.Components)
+                .ThenInclude(productComponent => productComponent.Component)
+            .AsSplitQuery()
+            .OrderBy(product => product.Sku)
+            .ToListAsync();
+    }
+
     async Task<Product?> IProductUpdateOnlyRepository.GetById(Guid id)
     {
         return await _dbContext.Products.FirstOrDefaultAsync(product => product.Id == id);

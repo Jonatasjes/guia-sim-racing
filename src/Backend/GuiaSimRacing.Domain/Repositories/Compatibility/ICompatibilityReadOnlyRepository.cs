@@ -7,4 +7,7 @@ public interface ICompatibilityReadOnlyRepository
     /// com os componentes de origem, destino e obrigatório carregados, sem rastreamento.
     /// </summary>
     Task<List<Entities.Compatibility>> GetByComponentIds(List<Guid> componentIds);
+
+    /// <summary>Todas as compatibilidades, com origem, destino e obrigatório carregados, sem rastreamento.</summary>
+    Task<List<Entities.Compatibility>> GetAll();
 }

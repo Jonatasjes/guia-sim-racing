@@ -1,3 +1,4 @@
+using GuiaSimRacing.Application.UseCases.Catalog.Export;
 using GuiaSimRacing.Application.UseCases.Catalog.Import;
 using GuiaSimRacing.Application.UseCases.Catalog.Summary;
 using GuiaSimRacing.Application.UseCases.Components.AddImages;
@@ -23,6 +24,7 @@ public static class DependencyInjectionExtension
     private static void AddUseCases(this IServiceCollection services)
     {
         services.AddScoped<IImportCatalogUseCase, ImportCatalogUseCase>();
+        services.AddScoped<IExportCatalogUseCase, ExportCatalogUseCase>();
         services.AddScoped<IGetCatalogSummaryUseCase, GetCatalogSummaryUseCase>();
         services.AddScoped<IFilterProductsUseCase, FilterProductsUseCase>();
         services.AddScoped<IGetProductByIdUseCase, GetProductByIdUseCase>();

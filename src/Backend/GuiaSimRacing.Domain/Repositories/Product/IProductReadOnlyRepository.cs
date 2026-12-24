@@ -29,4 +29,7 @@ public interface IProductReadOnlyRepository
     /// (para a imagem do produto), sem rastreamento.
     /// </summary>
     Task<List<Entities.Product>> GetByComponentId(Guid componentId);
+
+    /// <summary>Todos os produtos com os componentes carregados, por SKU, sem rastreamento.</summary>
+    Task<List<Entities.Product>> GetAllWithComponents();
 }

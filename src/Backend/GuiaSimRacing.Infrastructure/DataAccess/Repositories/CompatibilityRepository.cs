@@ -31,4 +31,14 @@ internal sealed class CompatibilityRepository : ICompatibilityWriteOnlyRepositor
                 componentIds.Contains(compatibility.TargetId))
             .ToListAsync();
     }
+
+    async Task<List<Compatibility>> ICompatibilityReadOnlyRepository.GetAll()
+    {
+        return await _dbContext.Compatibilities
+            .AsNoTracking()
+            .Include(compatibility => compatibility.Source)
+            .Include(compatibility => compatibility.Target)
+            .Include(compatibility => compatibility.Required)
+            .ToListAsync();
+    }
 }

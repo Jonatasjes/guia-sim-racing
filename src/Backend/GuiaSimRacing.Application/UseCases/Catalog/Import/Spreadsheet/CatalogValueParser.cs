@@ -10,6 +10,10 @@ namespace GuiaSimRacing.Application.UseCases.Catalog.Import.Spreadsheet;
 /// </summary>
 internal static class CatalogValueParser
 {
+    // Primeiro texto cadastrado para cada valor: é o que a exportação escreve na planilha.
+    // Declarado antes de Aliases porque Map preenche este dicionário durante a inicialização.
+    private static readonly Dictionary<Type, Dictionary<long, string>> Display = new();
+
     private static readonly Dictionary<Type, Dictionary<string, long>> Aliases = new()
     {
         [typeof(CatalogStatus)] = Map(("Ativo", CatalogStatus.Active), ("Descontinuado", CatalogStatus.Discontinued)),
@@ -113,8 +117,34 @@ internal static class CatalogValueParser
         return true;
     }
 
+    /// <summary>
+    /// O valor como texto da planilha, em português (ex.: LoadCell vira "Célula de Carga").
+    /// Sem texto cadastrado, usa o nome do enum, que a importação também aceita.
+    /// </summary>
+    public static string ToText<TEnum>(TEnum value) where TEnum : struct, Enum
+    {
+        return Display.TryGetValue(typeof(TEnum), out var texts) && texts.TryGetValue(Convert.ToInt64(value), out var text)
+            ? text
+            : value.ToString();
+    }
+
+    /// <summary>Um enum [Flags] como lista separada por vírgula (ex.: "PC, PS5"). Nenhum valor vira texto vazio.</summary>
+    public static string FlagsToText<TEnum>(TEnum flags) where TEnum : struct, Enum
+    {
+        return string.Join(", ", Enum.GetValues<TEnum>()
+            .Where(flag => Convert.ToInt64(flag) != 0 && flags.HasFlag(flag))
+            .Select(ToText));
+    }
+
     private static Dictionary<string, long> Map<TEnum>(params (string Text, TEnum Value)[] items) where TEnum : struct, Enum
     {
+        var texts = new Dictionary<long, string>();
+
+        foreach (var (text, value) in items)
+            texts.TryAdd(Convert.ToInt64(value), text);
+
+        Display[typeof(TEnum)] = texts;
+
         return items.ToDictionary(item => Normalize(item.Text), item => Convert.ToInt64(item.Value));
     }
 

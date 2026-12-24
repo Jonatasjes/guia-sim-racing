@@ -15,4 +15,10 @@ public interface IComponentReadOnlyRepository
     /// sem rastreamento. Null se não existir.
     /// </summary>
     Task<Entities.Component?> GetById(Guid id);
+
+    /// <summary>
+    /// Todos os componentes (com os dados do tipo e a peça combinada de câmbios e freios de mão),
+    /// por SKU, sem rastreamento.
+    /// </summary>
+    Task<List<Entities.Component>> GetAllWithDetails();
 }

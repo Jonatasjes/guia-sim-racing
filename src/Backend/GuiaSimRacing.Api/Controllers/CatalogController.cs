@@ -1,4 +1,5 @@
 using Asp.Versioning;
+using GuiaSimRacing.Application.UseCases.Catalog.Export;
 using GuiaSimRacing.Application.UseCases.Catalog.Import;
 using GuiaSimRacing.Application.UseCases.Catalog.Summary;
 using GuiaSimRacing.Communication.Responses;
@@ -12,6 +13,7 @@ namespace GuiaSimRacing.Api.Controllers;
 public class CatalogController : ControllerBase
 {
     private const long MAX_FILE_SIZE = 20 * 1024 * 1024;
+    private const string XLSX_CONTENT_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
     /// <summary>
     /// Importa a planilha do catálogo (.xlsx) e cadastra ou atualiza componentes, produtos,
@@ -43,6 +45,24 @@ public class CatalogController : ControllerBase
         var result = await useCase.Execute(file is null ? null : buffer);
 
         return Ok(result);
+    }
+
+    /// <summary>
+    /// Exporta o catálogo inteiro (.xlsx) no mesmo formato da importação: as mesmas abas, os mesmos
+    /// cabeçalhos e os valores em português, incluindo as colunas opcionais ImageUrls,
+    /// ReviewContent e YoutubeUrl.
+    /// </summary>
+    /// <remarks>
+    /// Dá para editar a planilha exportada e importar de volta. Importar sem mudar nada deixa o
+    /// catálogo igual.
+    /// </remarks>
+    [HttpGet("export")]
+    [ProducesResponseType(typeof(FileContentResult), StatusCodes.Status200OK, XLSX_CONTENT_TYPE)]
+    public async Task<IActionResult> Export([FromServices] IExportCatalogUseCase useCase)
+    {
+        var file = await useCase.Execute();
+
+        return File(file, XLSX_CONTENT_TYPE, $"catalogo-guia-sim-racing-{DateTime.UtcNow:yyyy-MM-dd}.xlsx");
     }
 
     /// <summary>

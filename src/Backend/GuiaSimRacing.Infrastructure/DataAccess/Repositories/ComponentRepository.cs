@@ -82,6 +82,16 @@ internal sealed class ComponentRepository : IComponentWriteOnlyRepository, IComp
             .FirstOrDefaultAsync(component => component.Id == id);
     }
 
+    public async Task<List<Component>> GetAllWithDetails()
+    {
+        return await _dbContext.Components
+            .AsNoTracking()
+            .Include(component => ((Shifter)component).CombinedWith)
+            .Include(component => ((Handbrake)component).CombinedWith)
+            .OrderBy(component => component.Sku)
+            .ToListAsync();
+    }
+
     // Evita que % e _ digitados pelo usuário virem curingas no ILIKE.
     private static string EscapeLikePattern(string value) =>
         value.Replace(@"\", @"\\").Replace("%", @"\%").Replace("_", @"\_");
