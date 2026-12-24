@@ -20,4 +20,7 @@ public record ProductFilterDto
     public decimal? MaxPeakTorqueNm { get; init; }
     public decimal? MinLoadCellCapacityKg { get; init; }
     public decimal? MaxLoadCellCapacityKg { get; init; }
+    public bool? HasImages { get; init; }
+    public bool? HasReview { get; init; }
+    public bool? HasTargetLevel { get; init; }
 }

@@ -40,4 +40,16 @@ public class RequestFilterProductJson
 
     /// <summary>Capacidade máxima da célula de carga do freio, em kg. Só traz produtos com pedal de célula de carga.</summary>
     public decimal? MaxLoadCellCapacityKg { get; set; }
+
+    /// <summary>
+    /// true: só produtos com alguma imagem (própria ou de algum componente). false: só os que não
+    /// têm nenhuma, nem própria nem nos componentes.
+    /// </summary>
+    public bool? HasImages { get; set; }
+
+    /// <summary>true: só produtos com review (texto ou vídeo do YouTube). false: só os sem nenhum dos dois.</summary>
+    public bool? HasReview { get; set; }
+
+    /// <summary>true: só produtos com nível indicado. false: só os sem nível.</summary>
+    public bool? HasTargetLevel { get; set; }
 }

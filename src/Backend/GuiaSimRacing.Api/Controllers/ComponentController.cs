@@ -2,7 +2,6 @@ using Asp.Versioning;
 using GuiaSimRacing.Application.UseCases.Components.AddImages;
 using GuiaSimRacing.Application.UseCases.Components.Filter;
 using GuiaSimRacing.Application.UseCases.Components.GetById;
-using GuiaSimRacing.Communication.Enums;
 using GuiaSimRacing.Communication.Requests;
 using GuiaSimRacing.Communication.Responses;
 using Microsoft.AspNetCore.Mvc;
@@ -20,18 +19,16 @@ public class ComponentController : ControllerBase
     /// </summary>
     /// <param name="page">Página atual, começando em 1.</param>
     /// <param name="pageSize">Quantidade de componentes por página (máximo 100).</param>
-    /// <param name="search">Trecho do SKU, da marca, do modelo ou da série.</param>
-    /// <param name="componentType">Só componentes desse tipo.</param>
+    /// <param name="request">Filtros opcionais: busca, tipo, com ou sem imagem e peças que só existem em kits.</param>
     [HttpGet]
     [ProducesResponseType(typeof(ResponseListPaginatedJson<ResponseComponentSummaryJson>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetPaginated(
         [FromServices] IFilterComponentsUseCase useCase,
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 10,
-        [FromQuery] string? search = null,
-        [FromQuery] ComponentType? componentType = null)
+        [FromQuery] RequestFilterComponentsJson? request = null)
     {
-        var result = await useCase.Execute(page, pageSize, search, componentType);
+        var result = await useCase.Execute(page, pageSize, request ?? new RequestFilterComponentsJson());
 
         return Ok(result);
     }

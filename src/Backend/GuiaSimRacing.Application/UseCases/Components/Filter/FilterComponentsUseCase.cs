@@ -1,4 +1,5 @@
 using GuiaSimRacing.Application.UseCases.Products;
+using GuiaSimRacing.Communication.Requests;
 using GuiaSimRacing.Communication.Responses;
 using GuiaSimRacing.Domain.Dtos;
 using GuiaSimRacing.Domain.Repositories.Component;
@@ -25,8 +26,10 @@ public class FilterComponentsUseCase : IFilterComponentsUseCase
     }
 
     public async Task<ResponseListPaginatedJson<ResponseComponentSummaryJson>> Execute(
-        int page, int pageSize, string? search, CommunicationEnums.ComponentType? componentType)
+        int page, int pageSize, RequestFilterComponentsJson request)
     {
+        var search = request.Search;
+
         if (page <= 0)
             page = 1;
 
@@ -41,9 +44,15 @@ public class FilterComponentsUseCase : IFilterComponentsUseCase
             search = search[..MAX_SEARCH_LENGTH];
 
         // Tipo desconhecido na query (ex.: ?componentType=99) é ignorado em vez de virar erro.
-        var type = componentType is { } value && Enum.IsDefined(value) ? (DomainEnums.ComponentType?)value : null;
+        var type = request.ComponentType is { } value && Enum.IsDefined(value) ? (DomainEnums.ComponentType?)value : null;
 
-        var filter = new ComponentFilterDto { Search = search, ComponentType = type };
+        var filter = new ComponentFilterDto
+        {
+            Search = search,
+            ComponentType = type,
+            HasImages = request.HasImages,
+            OnlyInKits = request.OnlyInKits
+        };
         var (totalCount, items) = await _componentRepository.GetPaginated(page, pageSize, filter);
 
         var standaloneProductIds = await _productRepository.GetStandaloneProductIdsByComponentIds(

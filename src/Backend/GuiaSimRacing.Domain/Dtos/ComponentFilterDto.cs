@@ -8,4 +8,9 @@ public record ComponentFilterDto
     public string? Search { get; init; }
 
     public ComponentType? ComponentType { get; init; }
+
+    public bool? HasImages { get; init; }
+
+    /// <summary>true: só peças que aparecem apenas em kits. false: só as vendidas sozinhas.</summary>
+    public bool? OnlyInKits { get; init; }
 }

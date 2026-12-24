@@ -1,5 +1,6 @@
 using GuiaSimRacing.Domain.Dtos;
 using GuiaSimRacing.Domain.Entities;
+using GuiaSimRacing.Domain.Enums;
 using GuiaSimRacing.Domain.Repositories.Component;
 using Microsoft.EntityFrameworkCore;
 
@@ -37,6 +38,21 @@ internal sealed class ComponentRepository : IComponentWriteOnlyRepository, IComp
 
         if (filter?.ComponentType is { } componentType)
             query = query.Where(component => component.ComponentType == componentType);
+
+        if (filter?.HasImages is { } hasImages)
+            query = query.Where(component => (component.ImageUrls.Count > 0) == hasImages);
+
+        if (filter?.OnlyInKits is { } onlyInKits)
+        {
+            // Vendida sozinha = está em algum produto que não é kit (a mesma regra do productId).
+            var sold = _dbContext.ProductComponents.Where(productComponent => productComponent.Product.ProductType != ProductType.Kit);
+
+            query = onlyInKits
+                ? query.Where(component =>
+                    _dbContext.ProductComponents.Any(productComponent => productComponent.ComponentId == component.Id) &&
+                    sold.Any(productComponent => productComponent.ComponentId == component.Id) == false)
+                : query.Where(component => sold.Any(productComponent => productComponent.ComponentId == component.Id));
+        }
 
         var totalCount = await query.CountAsync();
 

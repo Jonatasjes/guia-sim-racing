@@ -33,6 +33,9 @@ internal static class RequestFilterProductExtensions
         MinPeakTorqueNm = request.MinPeakTorqueNm,
         MaxPeakTorqueNm = request.MaxPeakTorqueNm,
         MinLoadCellCapacityKg = request.MinLoadCellCapacityKg,
-        MaxLoadCellCapacityKg = request.MaxLoadCellCapacityKg
+        MaxLoadCellCapacityKg = request.MaxLoadCellCapacityKg,
+        HasImages = request.HasImages,
+        HasReview = request.HasReview,
+        HasTargetLevel = request.HasTargetLevel
     };
 }

@@ -116,6 +116,32 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
                 (max == null || ((Pedal)productComponent.Component).LoadCellCapacityKg <= max)));
         }
 
+        if (filter.HasImages is { } hasImages)
+        {
+            // Mesma regra da imagem exibida: as próprias ou, sem elas, as dos componentes.
+            query = hasImages
+                ? query.Where(product =>
+                    product.ImageUrls.Count > 0 ||
+                    product.Components.Any(productComponent => productComponent.Component.ImageUrls.Count > 0))
+                : query.Where(product =>
+                    product.ImageUrls.Count == 0 &&
+                    product.Components.All(productComponent => productComponent.Component.ImageUrls.Count == 0));
+        }
+
+        if (filter.HasReview is { } hasReview)
+        {
+            query = hasReview
+                ? query.Where(product =>
+                    (product.ReviewContent != null && product.ReviewContent != "") ||
+                    (product.YoutubeUrl != null && product.YoutubeUrl != ""))
+                : query.Where(product =>
+                    (product.ReviewContent == null || product.ReviewContent == "") &&
+                    (product.YoutubeUrl == null || product.YoutubeUrl == ""));
+        }
+
+        if (filter.HasTargetLevel is { } hasTargetLevel)
+            query = query.Where(product => (product.TargetLevel != null) == hasTargetLevel);
+
         return query;
     }
 
