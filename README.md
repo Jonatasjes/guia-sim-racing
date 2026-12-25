@@ -5,7 +5,89 @@ API em .NET 10 seguindo a arquitetura do pagoufacil-admin-api (Api, Application,
 ## Rodando localmente
 
 1. Suba um PostgreSQL e ajuste `ConnectionStrings:PG_CONN` em `src/Backend/GuiaSimRacing.Api/appsettings.Development.json`.
-2. `dotnet run --project src/Backend/GuiaSimRacing.Api` — as migrations (FluentMigrator) rodam na inicialização e o Swagger abre na raiz.
+2. Configure os [segredos](#segredos), uma vez por computador. Sem o `Jwt:SigningKey`, a API não sobe.
+3. `dotnet run --project src/Backend/GuiaSimRacing.Api` — as migrations (FluentMigrator) rodam na inicialização e o Swagger abre na raiz.
+
+## Segredos
+
+Ficam fora do projeto e do Git, num arquivo por projeto. São configurados uma vez por computador e lidos sozinhos em desenvolvimento.
+
+| Segredo | Onde | Para que serve |
+| --- | --- | --- |
+| `Jwt:SigningKey` | API | Assina o login do admin. Sem ele, a API não sobe; se trocar, é preciso entrar de novo |
+| `Collection:ApiKey` | API e worker, com o mesmo valor | Libera a coleta de preços. Sem ela, só a coleta fica sem acesso |
+| `MercadoLivre:ClientId` e `MercadoLivre:ClientSecret` | Worker | Acesso à API do Mercado Livre (veja [Coleta automática de preços](#coleta-automática-de-preços)) |
+
+### Gerar
+
+Num computador novo, ou se perder os valores, não precisa recuperar os antigos: é só gerar outros. No PowerShell, em `src/Backend`:
+
+```powershell
+$jwt = "$([guid]::NewGuid().ToString('N'))$([guid]::NewGuid().ToString('N'))"
+dotnet user-secrets set "Jwt:SigningKey" $jwt --project GuiaSimRacing.Api
+
+$chave = "$([guid]::NewGuid().ToString('N'))$([guid]::NewGuid().ToString('N'))"
+dotnet user-secrets set "Collection:ApiKey" $chave --project GuiaSimRacing.Api
+dotnet user-secrets set "Collection:ApiKey" $chave --project GuiaSimRacing.Worker
+```
+
+Depois, reinicie a API e o worker.
+
+### Conferir ou editar
+
+Os comandos abaixo mostram os valores na tela:
+
+```powershell
+dotnet user-secrets list --project GuiaSimRacing.Api
+dotnet user-secrets list --project GuiaSimRacing.Worker
+```
+
+No Visual Studio, botão direito no projeto > **Gerenciar Segredos do Usuário** abre o arquivo. No Windows, eles ficam em:
+
+- API: `%APPDATA%\Microsoft\UserSecrets\guia-sim-racing-api\secrets.json`
+- Worker: `%APPDATA%\Microsoft\UserSecrets\guia-sim-racing-worker\secrets.json`
+
+### Produção
+
+Use variáveis de ambiente, com valores diferentes dos locais: `Jwt__SigningKey` na API e `Collection__ApiKey` na API e no worker.
+
+## Autenticação
+
+O admin entra com e-mail e senha em `POST /api/v1/auth/login` e recebe um JWT de 8 horas.
+
+Todo endpoint nasce fechado e exige o token do admin. As exceções são marcadas uma a uma nos controllers:
+
+| Quem | Como se identifica | O que acessa |
+| --- | --- | --- |
+| Visitante do site (`[AllowAnonymous]`) | Não se identifica | `products`, `products/filter`, `products/{id}`, `products/{id}/comparisons`, `products/{id}/prices`, `products/{id}/prices/history` e `comparisons/slug/{slug}` |
+| Coleta de preços | Header `X-Api-Key` | Listar anúncios, lançar preço e registrar erro da coleta |
+| Admin | `Authorization: Bearer <token>` | Tudo |
+
+Nos endpoints do site, quem não tem login não recebe produtos desativados, anúncios inativos, preços suspeitos nem erros da coleta. Com o token do admin, os mesmos endpoints devolvem tudo.
+
+### Criar o usuário
+
+Não há cadastro pela API. Depois que as migrations rodarem, insira direto no banco, com uma senha temporária aleatória:
+
+```sql
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+INSERT INTO "Users" ("Id", "Email", "PasswordHash")
+VALUES (gen_random_uuid(), 'seu@email.com', crypt('senha-temporaria', gen_salt('bf', 12)));
+```
+
+O primeiro login só permite trocar a senha. Não guarde esse `INSERT` no repositório.
+
+### Esqueci a senha
+
+```sql
+UPDATE "Users"
+SET "PasswordHash" = crypt('outra-senha-temporaria', gen_salt('bf', 12)),
+    "MustChangePassword" = true,
+    "FailedLoginAttempts" = 0,
+    "LockedUntil" = NULL
+WHERE lower("Email") = lower('seu@email.com');
+```
 
 ## Coleta automática de preços
 
@@ -19,7 +101,8 @@ O projeto `GuiaSimRacing.Worker` lê o preço dos anúncios cadastrados e grava 
    dotnet user-secrets set "MercadoLivre:ClientSecret" "<client secret>"
    ```
 
-3. Na mesma pasta:
+3. Gere a `Collection:ApiKey`, a mesma na API e no worker (seção [Segredos](#segredos)).
+4. Na pasta do worker:
 
 | Comando | O que faz |
 | --- | --- |
