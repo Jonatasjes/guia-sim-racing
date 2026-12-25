@@ -41,6 +41,12 @@ public class RequestFilterProductJson
     /// <summary>Capacidade máxima da célula de carga do freio, em kg. Só traz produtos com pedal de célula de carga.</summary>
     public decimal? MaxLoadCellCapacityKg { get; set; }
 
+    /// <summary>Preço mínimo, comparado com o melhor preço à vista. Só traz produtos com preço atual.</summary>
+    public decimal? MinPrice { get; set; }
+
+    /// <summary>Preço máximo, comparado com o melhor preço à vista. Só traz produtos com preço atual.</summary>
+    public decimal? MaxPrice { get; set; }
+
     /// <summary>
     /// true: só produtos com alguma imagem (própria ou de algum componente). false: só os que não
     /// têm nenhuma, nem própria nem nos componentes.
@@ -55,4 +61,7 @@ public class RequestFilterProductJson
 
     /// <summary>true: só produtos ativados. false: só os desativados no admin.</summary>
     public bool? IsActive { get; set; }
+
+    /// <summary>Ordem da listagem. Sem esse campo, pelo nome.</summary>
+    public ProductSort Sort { get; set; }
 }

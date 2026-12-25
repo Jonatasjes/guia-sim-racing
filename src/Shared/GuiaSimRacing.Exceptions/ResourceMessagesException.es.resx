@@ -146,6 +146,9 @@
   <data name="FILTER_LOAD_CELL_RANGE_INVALID" xml:space="preserve">
     <value>La celda de carga mínima no puede ser mayor que la máxima.</value>
   </data>
+  <data name="FILTER_PRICE_RANGE_INVALID" xml:space="preserve">
+    <value>El precio mínimo no puede ser mayor que el precio máximo.</value>
+  </data>
   <data name="IMAGES_REQUIRED" xml:space="preserve">
     <value>Informe al menos un enlace de imagen.</value>
   </data>

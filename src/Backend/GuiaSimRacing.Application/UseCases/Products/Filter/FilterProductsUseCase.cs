@@ -1,4 +1,5 @@
 using GuiaSimRacing.Application.UseCases.Prices;
+using GuiaSimRacing.Communication.Enums;
 using GuiaSimRacing.Communication.Requests;
 using GuiaSimRacing.Communication.Responses;
 using GuiaSimRacing.Domain.Dtos;
@@ -35,6 +36,7 @@ public class FilterProductsUseCase : IFilterProductsUseCase
             pageSize = MAX_PAGE_SIZE;
 
         ProductFilterDto? filter = null;
+        Dictionary<Guid, ProductPricing>? pricings = null;
 
         if (request is not null)
         {
@@ -45,14 +47,23 @@ public class FilterProductsUseCase : IFilterProductsUseCase
                 throw new NotFoundException(ResourceMessagesException.PRODUCT_NOT_FOUND);
 
             filter = request.ToFilterDto();
+
+            if (NeedsPrices(request))
+            {
+                // O melhor preço é calculado, não fica no banco: calcula o de todos para achar os da faixa e a ordem.
+                pricings = ProductPricing.ByProduct(await _listingRepository.GetCurrent(), DateTime.UtcNow);
+                filter = WithPrices(filter, request, pricings);
+            }
         }
 
         if (onlyVisible)
             filter = (filter ?? new ProductFilterDto()) with { IsActive = true };
 
         var (totalCount, items) = await _repository.GetPaginated(page, pageSize, filter);
-        var listings = await _listingRepository.GetCurrent(items.Select(product => product.Id).ToList());
-        var pricings = ProductPricing.ByProduct(listings, DateTime.UtcNow);
+
+        pricings ??= ProductPricing.ByProduct(
+            await _listingRepository.GetCurrent(items.Select(product => product.Id).ToList()),
+            DateTime.UtcNow);
 
         return new ResponseListPaginatedJson<ResponseProductCardJson>
         {
@@ -61,5 +72,21 @@ public class FilterProductsUseCase : IFilterProductsUseCase
             TotalCount = totalCount,
             Items = items.Select(product => product.ToCardResponse(pricings.GetValueOrDefault(product.Id))).ToList()
         };
+    }
+
+    private static bool HasPriceRange(RequestFilterProductJson request) => request.MinPrice is not null || request.MaxPrice is not null;
+
+    private static bool NeedsPrices(RequestFilterProductJson request) =>
+        HasPriceRange(request) || request.Sort == ProductSort.WithPriceFirst;
+
+    private static ProductFilterDto WithPrices(ProductFilterDto filter, RequestFilterProductJson request, Dictionary<Guid, ProductPricing> pricings)
+    {
+        var ids = pricings
+            .Where(product => product.Value.IsBestPriceBetween(request.MinPrice, request.MaxPrice))
+            .Select(product => product.Key)
+            .ToList();
+
+        // Com faixa, só entram produtos com preço, e a ordem já fica pelo nome.
+        return HasPriceRange(request) ? filter with { Ids = ids } : filter with { FirstIds = ids };
     }
 }

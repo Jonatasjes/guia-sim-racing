@@ -35,12 +35,15 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
 
         var totalCount = await query.CountAsync();
 
+        var firstIds = filter?.FirstIds ?? [];
+
         // Os componentes vêm junto porque, sem imagem própria, o produto usa as imagens deles.
         var items = await query
             .Include(product => product.Components)
                 .ThenInclude(productComponent => productComponent.Component)
             .AsSplitQuery()
-            .OrderBy(product => product.Name)
+            .OrderByDescending(product => firstIds.Contains(product.Id))
+            .ThenBy(product => product.Name)
             .ThenBy(product => product.Id)
             .Skip((page - 1) * pageSize)
             .Take(pageSize)

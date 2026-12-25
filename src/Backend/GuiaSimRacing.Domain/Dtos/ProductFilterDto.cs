@@ -10,6 +10,9 @@ public record ProductFilterDto
     /// <summary>Todos menos estes produtos.</summary>
     public List<Guid>? ExcludedIds { get; init; }
 
+    /// <summary>Estes produtos vêm antes dos outros. Não restringe o resultado, só muda a ordem.</summary>
+    public List<Guid>? FirstIds { get; init; }
+
     public string? Search { get; init; }
     public List<ProductType>? ProductTypes { get; init; }
 

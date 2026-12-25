@@ -69,6 +69,10 @@ public class ProductPricing
         LastCollectedAt = active.Max(listing => listing.Current.LatestPrice?.CollectedAt);
     }
 
+    /// <summary>Se o melhor preço está na faixa. Sem preço atual, nunca está.</summary>
+    public bool IsBestPriceBetween(decimal? min, decimal? max) =>
+        Best is not null && (min is null || CashPrice(Best) >= min) && (max is null || CashPrice(Best) <= max);
+
     /// <summary>Calcula os preços de vários produtos de uma vez, pelo id de cada um.</summary>
     public static Dictionary<Guid, ProductPricing> ByProduct(IEnumerable<CurrentListingDto> listings, DateTime now)
     {

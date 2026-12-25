@@ -41,6 +41,8 @@ public class RequestFilterProductValidatorTests
         request.MaxPeakTorqueNm = 8;
         request.MinLoadCellCapacityKg = 100;
         request.MaxLoadCellCapacityKg = 100;
+        request.MinPrice = 1000;
+        request.MaxPrice = 1000;
 
         var result = validator.Validate(request);
 
@@ -111,6 +113,34 @@ public class RequestFilterProductValidatorTests
         request.MaxLoadCellCapacityKg = 100;
 
         AssertSingleError(request, ResourceMessagesException.FILTER_LOAD_CELL_RANGE_INVALID);
+    }
+
+    [Fact]
+    public void Error_WhenMinPriceIsNegative()
+    {
+        var request = RequestFilterProductJsonBuilder.Build();
+        request.MinPrice = -1;
+
+        AssertSingleError(request, ResourceMessagesException.FILTER_VALUE_NEGATIVE);
+    }
+
+    [Fact]
+    public void Error_WhenMinPriceIsGreaterThanMax()
+    {
+        var request = RequestFilterProductJsonBuilder.Build();
+        request.MinPrice = 2000;
+        request.MaxPrice = 1000;
+
+        AssertSingleError(request, ResourceMessagesException.FILTER_PRICE_RANGE_INVALID);
+    }
+
+    [Fact]
+    public void Error_WhenSortIsInvalid()
+    {
+        var request = RequestFilterProductJsonBuilder.Build();
+        request.Sort = (ProductSort)999;
+
+        AssertSingleError(request, ResourceMessagesException.FILTER_VALUE_INVALID);
     }
 
     private static void AssertSingleError(RequestFilterProductJson request, string expectedMessage)

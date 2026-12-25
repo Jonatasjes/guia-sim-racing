@@ -19,6 +19,9 @@ public class RequestFilterProductJsonBuilder
             .RuleFor(request => request.MinPeakTorqueNm, f => f.Random.Decimal(1, 10))
             .RuleFor(request => request.MaxPeakTorqueNm, f => f.Random.Decimal(10, 30))
             .RuleFor(request => request.MinLoadCellCapacityKg, f => f.Random.Decimal(10, 50))
-            .RuleFor(request => request.MaxLoadCellCapacityKg, f => f.Random.Decimal(50, 200));
+            .RuleFor(request => request.MaxLoadCellCapacityKg, f => f.Random.Decimal(50, 200))
+            .RuleFor(request => request.MinPrice, f => f.Random.Decimal(100, 1000))
+            .RuleFor(request => request.MaxPrice, f => f.Random.Decimal(1000, 9000))
+            .RuleFor(request => request.Sort, f => f.PickRandom<ProductSort>());
     }
 }

@@ -146,6 +146,9 @@
   <data name="FILTER_LOAD_CELL_RANGE_INVALID" xml:space="preserve">
     <value>Minimum load cell capacity cannot be greater than the maximum.</value>
   </data>
+  <data name="FILTER_PRICE_RANGE_INVALID" xml:space="preserve">
+    <value>Minimum price cannot be greater than maximum price.</value>
+  </data>
   <data name="IMAGES_REQUIRED" xml:space="preserve">
     <value>Provide at least one image URL.</value>
   </data>

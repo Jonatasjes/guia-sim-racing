@@ -377,6 +377,15 @@ namespace GuiaSimRacing.Exceptions {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to O preço mínimo não pode ser maior que o preço máximo..
+        /// </summary>
+        public static string FILTER_PRICE_RANGE_INVALID {
+            get {
+                return ResourceManager.GetString("FILTER_PRICE_RANGE_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Informe pelo menos um link de imagem..
         /// </summary>
         public static string IMAGES_REQUIRED {

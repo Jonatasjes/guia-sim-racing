@@ -112,6 +112,24 @@ public class ProductPricingTests
         pricing.LastCollectedAt.ShouldBeNull();
     }
 
+    [Theory]
+    [InlineData(null, null, true)]
+    [InlineData(1000, 1000, true)]
+    [InlineData(1001, null, false)]
+    [InlineData(null, 999, false)]
+    [InlineData(900, 1100, true)]
+    public void IsBestPriceBetween_IncludesTheLimits(int? min, int? max, bool expected)
+    {
+        // O preço de 1200 não conta: vale o melhor.
+        Calculate(Build(1000), Build(1200)).IsBestPriceBetween(min, max).ShouldBe(expected);
+    }
+
+    [Fact]
+    public void IsBestPriceBetween_WithoutCurrentPrice_IsFalse()
+    {
+        Calculate(Build(1000, daysAgo: 8)).IsBestPriceBetween(null, null).ShouldBeFalse();
+    }
+
     private static ProductPricing Calculate(params CurrentListingDto[] listings) => new(listings, Now);
 
     private static CurrentListingDto Build(decimal cashPrice, Seller? seller = null, int daysAgo = 1)
