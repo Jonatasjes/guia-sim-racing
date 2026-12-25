@@ -1,3 +1,6 @@
+using GuiaSimRacing.Application.UseCases.Auth;
+using GuiaSimRacing.Application.UseCases.Auth.ChangePassword;
+using GuiaSimRacing.Application.UseCases.Auth.Login;
 using GuiaSimRacing.Application.UseCases.Catalog.Export;
 using GuiaSimRacing.Application.UseCases.Catalog.Import;
 using GuiaSimRacing.Application.UseCases.Catalog.Summary;
@@ -50,6 +53,9 @@ public static class DependencyInjectionExtension
 
     private static void AddUseCases(this IServiceCollection services)
     {
+        services.AddScoped<CredentialVerifier>();
+        services.AddScoped<ILoginUseCase, LoginUseCase>();
+        services.AddScoped<IChangePasswordUseCase, ChangePasswordUseCase>();
         services.AddScoped<IImportCatalogUseCase, ImportCatalogUseCase>();
         services.AddScoped<IExportCatalogUseCase, ExportCatalogUseCase>();
         services.AddScoped<IGetCatalogSummaryUseCase, GetCatalogSummaryUseCase>();

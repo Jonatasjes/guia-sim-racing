@@ -158,7 +158,10 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
     private static string EscapeLikePattern(string value) =>
         value.Replace(@"\", @"\\").Replace("%", @"\%").Replace("_", @"\_");
 
-    public async Task<bool> ExistsById(Guid id) => await _dbContext.Products.AnyAsync(product => product.Id == id);
+    public async Task<bool> ExistsById(Guid id, bool onlyActive = false)
+    {
+        return await _dbContext.Products.AnyAsync(product => product.Id == id && (onlyActive == false || product.IsActive));
+    }
 
     public async Task<int> Count() => await _dbContext.Products.CountAsync();
 
@@ -184,13 +187,14 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
             .FirstOrDefaultAsync(product => product.Id == id);
     }
 
-    public async Task<Dictionary<Guid, Guid>> GetStandaloneProductIdsByComponentIds(List<Guid> componentIds)
+    public async Task<Dictionary<Guid, Guid>> GetStandaloneProductIdsByComponentIds(List<Guid> componentIds, bool onlyActive = false)
     {
         var links = await _dbContext.ProductComponents
             .AsNoTracking()
             .Where(productComponent =>
                 componentIds.Contains(productComponent.ComponentId) &&
-                productComponent.Product.ProductType != ProductType.Kit)
+                productComponent.Product.ProductType != ProductType.Kit &&
+                (onlyActive == false || productComponent.Product.IsActive))
             .OrderBy(productComponent => productComponent.Product.Name)
             .Select(productComponent => new { productComponent.ComponentId, productComponent.ProductId })
             .ToListAsync();

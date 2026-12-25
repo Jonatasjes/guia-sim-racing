@@ -22,7 +22,7 @@ public class GetComparisonsByProductUseCase : IGetComparisonsByProductUseCase
 
     public async Task<List<ResponseComparisonSummaryJson>> Execute(Guid productId)
     {
-        if (await _productRepository.ExistsById(productId) == false)
+        if (await _productRepository.ExistsById(productId, onlyActive: true) == false)
             throw new NotFoundException(ResourceMessagesException.PRODUCT_NOT_FOUND);
 
         var comparisons = await _comparisonRepository.GetVisibleByProductId(productId);

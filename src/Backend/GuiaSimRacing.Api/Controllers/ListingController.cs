@@ -1,4 +1,5 @@
 using Asp.Versioning;
+using GuiaSimRacing.Api.Security;
 using GuiaSimRacing.Application.UseCases.Listings.AddPrice;
 using GuiaSimRacing.Application.UseCases.Listings.ConfirmPrice;
 using GuiaSimRacing.Application.UseCases.Listings.DeletePrice;
@@ -7,6 +8,7 @@ using GuiaSimRacing.Application.UseCases.Listings.RegisterError;
 using GuiaSimRacing.Application.UseCases.Listings.Update;
 using GuiaSimRacing.Communication.Requests;
 using GuiaSimRacing.Communication.Responses;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GuiaSimRacing.Api.Controllers;
@@ -20,6 +22,7 @@ public class ListingController : ControllerBase
     /// Lista os anúncios ativos de todas as lojas ativas (uso da coleta automática).
     /// </summary>
     [HttpGet]
+    [Authorize(AuthPolicies.PRICE_COLLECTION)]
     [ProducesResponseType(typeof(List<ResponseListingJson>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetActive([FromServices] IGetActiveListingsUseCase useCase)
     {
@@ -60,6 +63,7 @@ public class ListingController : ControllerBase
     /// </remarks>
     /// <param name="id">Id do anúncio.</param>
     [HttpPost("{id:guid}/prices")]
+    [Authorize(AuthPolicies.PRICE_COLLECTION)]
     [ProducesResponseType(typeof(ResponsePriceJson), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
@@ -123,6 +127,7 @@ public class ListingController : ControllerBase
     /// </remarks>
     /// <param name="id">Id do anúncio.</param>
     [HttpPost("{id:guid}/collection-errors")]
+    [Authorize(AuthPolicies.PRICE_COLLECTION)]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]

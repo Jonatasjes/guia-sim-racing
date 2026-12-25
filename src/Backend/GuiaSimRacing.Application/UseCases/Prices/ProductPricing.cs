@@ -4,7 +4,14 @@ using GuiaSimRacing.Domain.Dtos;
 namespace GuiaSimRacing.Application.UseCases.Prices;
 
 /// <summary>Anúncio com a situação já calculada.</summary>
-public record PricedListing(CurrentListingDto Current, ListingStatus Status);
+public record PricedListing(CurrentListingDto Current, ListingStatus Status)
+{
+    /// <summary>
+    /// Se o site pode mostrar o anúncio. Preço suspeito espera a conferência no admin, porque pode estar
+    /// errado; desatualizado e sem estoque aparecem, com a situação indicada.
+    /// </summary>
+    public bool IsVisible => Status is not (ListingStatus.Inactive or ListingStatus.NoPrice or ListingStatus.Suspicious);
+}
 
 /// <summary>
 /// Regras de preço de um produto: a situação de cada anúncio, o melhor preço e a média. Nada disso é

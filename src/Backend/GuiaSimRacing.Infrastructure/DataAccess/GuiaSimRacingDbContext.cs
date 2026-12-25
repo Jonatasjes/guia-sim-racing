@@ -25,6 +25,7 @@ internal class GuiaSimRacingDbContext : DbContext
     public DbSet<Seller> Sellers { get; set; }
     public DbSet<Listing> Listings { get; set; }
     public DbSet<PriceSnapshot> PriceSnapshots { get; set; }
+    public DbSet<User> Users { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

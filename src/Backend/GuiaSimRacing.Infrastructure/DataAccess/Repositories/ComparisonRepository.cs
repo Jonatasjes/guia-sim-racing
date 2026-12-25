@@ -52,7 +52,7 @@ internal sealed class ComparisonRepository : IComparisonWriteOnlyRepository, ICo
 
     public async Task<Comparison?> GetVisibleBySlug(string slug)
     {
-        return await WithProducts(Visible())
+        var comparison = await WithProducts(Visible())
             .Include(comparison => comparison.Products)
                 .ThenInclude(comparisonProduct => comparisonProduct.Product)
                     .ThenInclude(product => product.Components)
@@ -64,15 +64,23 @@ internal sealed class ComparisonRepository : IComparisonWriteOnlyRepository, ICo
                         .ThenInclude(productComponent => productComponent.Component)
                             .ThenInclude(component => ((Handbrake)component).CombinedWith)
             .SingleOrDefaultAsync(comparison => comparison.Slug == slug);
+
+        comparison?.RemoveInactiveProducts();
+
+        return comparison;
     }
 
     public async Task<List<Comparison>> GetVisibleByProductId(Guid productId)
     {
-        return await WithProducts(Visible())
+        var comparisons = await WithProducts(Visible())
             .Where(comparison => comparison.Products.Any(comparisonProduct => comparisonProduct.ProductId == productId))
             .OrderByDescending(comparison => comparison.UpdatedAt)
             .ThenBy(comparison => comparison.Id)
             .ToListAsync();
+
+        comparisons.ForEach(comparison => comparison.RemoveInactiveProducts());
+
+        return comparisons;
     }
 
     public async Task<bool> ExistsBySlug(string slug, Guid? ignoredId)
@@ -95,8 +103,12 @@ internal sealed class ComparisonRepository : IComparisonWriteOnlyRepository, ICo
     {
         return _dbContext.Comparisons.Where(comparison =>
             comparison.Status == ComparisonStatus.Published &&
-            comparison.Products.Count >= Comparison.MIN_PRODUCTS &&
-            comparison.Products.Select(comparisonProduct => comparisonProduct.Product.ProductType).Distinct().Count() == 1);
+            comparison.Products.Count(comparisonProduct => comparisonProduct.Product.IsActive) >= Comparison.MIN_PRODUCTS &&
+            comparison.Products
+                .Where(comparisonProduct => comparisonProduct.Product.IsActive)
+                .Select(comparisonProduct => comparisonProduct.Product.ProductType)
+                .Distinct()
+                .Count() == 1);
     }
 
     // Os componentes vêm junto porque, sem imagem própria, o produto usa as imagens deles.

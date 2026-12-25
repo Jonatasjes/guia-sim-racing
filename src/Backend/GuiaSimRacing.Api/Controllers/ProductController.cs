@@ -1,4 +1,5 @@
 using Asp.Versioning;
+using GuiaSimRacing.Api.Security;
 using GuiaSimRacing.Application.UseCases.Comparisons.GetByProduct;
 using GuiaSimRacing.Application.UseCases.Listings.Create;
 using GuiaSimRacing.Application.UseCases.Listings.Import;
@@ -14,6 +15,7 @@ using GuiaSimRacing.Application.UseCases.Products.UpdateReview;
 using GuiaSimRacing.Application.UseCases.Products.UpdateYoutubeUrl;
 using GuiaSimRacing.Communication.Requests;
 using GuiaSimRacing.Communication.Responses;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GuiaSimRacing.Api.Controllers;
@@ -29,18 +31,19 @@ public class ProductController : ControllerBase
     /// <remarks>
     /// Valores fora do intervalo não geram erro: página menor que 1 vira 1, quantidade menor
     /// que 1 vira 10 e quantidade acima de 100 vira 100. A resposta informa a página e a
-    /// quantidade usadas, além do total de produtos.
+    /// quantidade usadas, além do total de produtos. Sem login, só traz os produtos ativados.
     /// </remarks>
     /// <param name="page">Página atual, começando em 1.</param>
     /// <param name="pageSize">Quantidade de produtos por página (máximo 100).</param>
     [HttpGet]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(ResponseListPaginatedJson<ResponseProductSummaryJson>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetPaginated(
         [FromServices] IFilterProductsUseCase useCase,
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 10)
     {
-        var result = await useCase.Execute(page, pageSize, null);
+        var result = await useCase.Execute(page, pageSize, null, onlyVisible: User.IsAdmin() == false);
 
         return Ok(result);
     }
@@ -52,10 +55,12 @@ public class ProductController : ControllerBase
     /// Filtros não enviados (ou listas vazias) não restringem o resultado. Filtros diferentes
     /// se somam (E); dentro de uma lista, vale qualquer valor (OU). A paginação segue as mesmas
     /// regras da listagem. Se compatibleWithProductId não existir, a resposta é 404.
+    /// Sem login, só traz os produtos ativados, seja qual for o isActive enviado.
     /// </remarks>
     /// <param name="page">Página atual, começando em 1.</param>
     /// <param name="pageSize">Quantidade de produtos por página (máximo 100).</param>
     [HttpPost("filter")]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(ResponseListPaginatedJson<ResponseProductSummaryJson>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
@@ -65,7 +70,7 @@ public class ProductController : ControllerBase
         [FromQuery] int page = 1,
         [FromQuery] int pageSize = 10)
     {
-        var result = await useCase.Execute(page, pageSize, filter);
+        var result = await useCase.Execute(page, pageSize, filter, onlyVisible: User.IsAdmin() == false);
 
         return Ok(result);
     }
@@ -76,17 +81,18 @@ public class ProductController : ControllerBase
     /// <remarks>
     /// Traz os dados do produto, os componentes que vêm nele (cada um com os detalhes do seu
     /// tipo: base, volante, pedal, câmbio, freio de mão ou acessório) e as compatibilidades
-    /// de cada componente.
+    /// de cada componente. Sem login, um produto desativado responde 404.
     /// </remarks>
     /// <param name="id">Id do produto.</param>
     [HttpGet("{id:guid}")]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(ResponseProductJson), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetById(
         [FromServices] IGetProductByIdUseCase useCase,
         [FromRoute] Guid id)
     {
-        var result = await useCase.Execute(id);
+        var result = await useCase.Execute(id, onlyVisible: User.IsAdmin() == false);
 
         return Ok(result);
     }
@@ -96,10 +102,11 @@ public class ProductController : ControllerBase
     /// </summary>
     /// <remarks>
     /// Da alterada mais recentemente para a mais antiga. Rascunhos e comparações pendentes (menos de
-    /// 2 produtos ou tipos diferentes) não entram. O texto completo vem na busca da comparação pelo slug.
+    /// 2 produtos ativos ou tipos diferentes) não entram, e um produto desativado responde 404. O texto completo vem na busca da comparação pelo slug.
     /// </remarks>
     /// <param name="id">Id do produto.</param>
     [HttpGet("{id:guid}/comparisons")]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(List<ResponseComparisonSummaryJson>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetComparisons(
@@ -112,17 +119,22 @@ public class ProductController : ControllerBase
     }
 
     /// <summary>
-    /// Preços do produto: melhor preço, média e todos os anúncios, inclusive os inativos.
+    /// Preços do produto: melhor preço, média e anúncios.
     /// </summary>
+    /// <remarks>
+    /// No admin vêm todos os anúncios. Sem login, só os que o site pode mostrar: ficam de fora os inativos, os
+    /// sem preço e os com preço suspeito, e o erro da coleta não aparece. Um produto desativado responde 404.
+    /// </remarks>
     /// <param name="id">Id do produto.</param>
     [HttpGet("{id:guid}/prices")]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(ResponseProductPricesJson), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetPrices(
         [FromServices] IGetPricesByProductUseCase useCase,
         [FromRoute] Guid id)
     {
-        var result = await useCase.Execute(id);
+        var result = await useCase.Execute(id, onlyVisible: User.IsAdmin() == false);
 
         return Ok(result);
     }
@@ -130,9 +142,14 @@ public class ProductController : ControllerBase
     /// <summary>
     /// Histórico de preços do produto para o gráfico, separado por anúncio.
     /// </summary>
+    /// <remarks>
+    /// Sem login, ficam de fora os anúncios inativos e o preço atual que estiver suspeito, e um produto
+    /// desativado responde 404.
+    /// </remarks>
     /// <param name="id">Id do produto.</param>
     /// <param name="days">Quantos dias para trás (máximo 730).</param>
     [HttpGet("{id:guid}/prices/history")]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(List<ResponsePriceHistoryJson>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetPriceHistory(
@@ -140,7 +157,7 @@ public class ProductController : ControllerBase
         [FromRoute] Guid id,
         [FromQuery] int days = 90)
     {
-        var result = await useCase.Execute(id, days);
+        var result = await useCase.Execute(id, days, onlyVisible: User.IsAdmin() == false);
 
         return Ok(result);
     }

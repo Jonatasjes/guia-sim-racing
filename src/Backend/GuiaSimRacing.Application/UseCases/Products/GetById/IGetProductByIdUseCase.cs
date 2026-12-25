@@ -4,5 +4,6 @@ namespace GuiaSimRacing.Application.UseCases.Products.GetById;
 
 public interface IGetProductByIdUseCase
 {
-    Task<ResponseProductJson> Execute(Guid id);
+    /// <param name="onlyVisible">true: só o que o site pode mostrar a um visitante.</param>
+    Task<ResponseProductJson> Execute(Guid id, bool onlyVisible);
 }

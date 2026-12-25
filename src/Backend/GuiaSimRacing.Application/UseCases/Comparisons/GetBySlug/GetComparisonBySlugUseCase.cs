@@ -44,7 +44,7 @@ public class GetComparisonBySlugUseCase : IGetComparisonBySlugUseCase
             .Distinct()
             .ToList();
 
-        var standaloneProductIds = await _productRepository.GetStandaloneProductIdsByComponentIds(componentIds);
+        var standaloneProductIds = await _productRepository.GetStandaloneProductIdsByComponentIds(componentIds, onlyActive: true);
 
         return comparison.ToPageResponse(standaloneProductIds);
     }

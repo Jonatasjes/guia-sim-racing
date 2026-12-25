@@ -7,8 +7,11 @@ using GuiaSimRacing.Domain.Repositories.Component;
 using GuiaSimRacing.Domain.Repositories.Listing;
 using GuiaSimRacing.Domain.Repositories.Product;
 using GuiaSimRacing.Domain.Repositories.Seller;
+using GuiaSimRacing.Domain.Repositories.User;
+using GuiaSimRacing.Domain.Security;
 using GuiaSimRacing.Infrastructure.DataAccess.Repositories;
 using GuiaSimRacing.Infrastructure.DataAccess;
+using GuiaSimRacing.Infrastructure.Security;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -21,6 +24,8 @@ public static class DependencyInjectionExtension
     public static void AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
         services.AddRepositories();
+
+        services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
 
         services.AddDbContext<GuiaSimRacingDbContext>(config =>
         {
@@ -71,6 +76,9 @@ public static class DependencyInjectionExtension
         services.AddScoped<IListingWriteOnlyRepository, ListingRepository>();
         services.AddScoped<IListingReadOnlyRepository, ListingRepository>();
         services.AddScoped<IListingUpdateOnlyRepository, ListingRepository>();
+
+        services.AddScoped<IUserReadOnlyRepository, UserRepository>();
+        services.AddScoped<IUserUpdateOnlyRepository, UserRepository>();
 
         services.AddScoped<ICatalogImportWriteOnlyRepository, CatalogRepository>();
         services.AddScoped<ICatalogSummaryReadOnlyRepository, CatalogRepository>();

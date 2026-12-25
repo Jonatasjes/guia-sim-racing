@@ -20,10 +20,13 @@ public class GetProductByIdUseCase : IGetProductByIdUseCase
         _compatibilityRepository = compatibilityRepository;
     }
 
-    public async Task<ResponseProductJson> Execute(Guid id)
+    public async Task<ResponseProductJson> Execute(Guid id, bool onlyVisible)
     {
         var product = await _productRepository.GetById(id)
             ?? throw new NotFoundException(ResourceMessagesException.PRODUCT_NOT_FOUND);
+
+        if (onlyVisible && product.IsActive == false)
+            throw new NotFoundException(ResourceMessagesException.PRODUCT_NOT_FOUND);
 
         var componentIds = product.Components
             .Select(productComponent => productComponent.ComponentId)
@@ -47,7 +50,7 @@ public class GetProductByIdUseCase : IGetProductByIdUseCase
             .Distinct()
             .ToList();
 
-        var standaloneProductIds = await _productRepository.GetStandaloneProductIdsByComponentIds(referencedComponentIds);
+        var standaloneProductIds = await _productRepository.GetStandaloneProductIdsByComponentIds(referencedComponentIds, onlyVisible);
 
         return product.ToResponse(compatibilities, standaloneProductIds);
     }

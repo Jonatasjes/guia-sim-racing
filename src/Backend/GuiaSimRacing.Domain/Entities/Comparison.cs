@@ -21,10 +21,23 @@ public class Comparison : EntityBase
     public ICollection<ComparisonProduct> Products { get; set; } = [];
 
     /// <summary>
-    /// Se ainda há produtos suficientes e todos do mesmo tipo. Pode deixar de valer depois de salva,
-    /// quando um produto é excluído ou muda de tipo na importação. Os produtos precisam estar carregados.
+    /// Se ainda há produtos ativos suficientes e todos do mesmo tipo. Pode deixar de valer depois de salva,
+    /// quando um produto é excluído, desativado ou muda de tipo na importação. Os produtos precisam estar
+    /// carregados.
     /// </summary>
-    public bool HasValidProducts() =>
-        Products.Count >= MIN_PRODUCTS &&
-        Products.Select(comparisonProduct => comparisonProduct.Product.ProductType).Distinct().Count() == 1;
+    public bool HasValidProducts()
+    {
+        var types = Products
+            .Where(comparisonProduct => comparisonProduct.Product.IsActive)
+            .Select(comparisonProduct => comparisonProduct.Product.ProductType)
+            .ToList();
+
+        return types.Count >= MIN_PRODUCTS && types.Distinct().Count() == 1;
+    }
+
+    /// <summary>Deixa só o que o site pode mostrar. Para comparações lidas sem rastreamento.</summary>
+    public void RemoveInactiveProducts()
+    {
+        Products = Products.Where(comparisonProduct => comparisonProduct.Product.IsActive).ToList();
+    }
 }

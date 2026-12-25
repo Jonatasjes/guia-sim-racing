@@ -1,3 +1,4 @@
+using GuiaSimRacing.Communication.Enums;
 using GuiaSimRacing.Communication.Responses;
 using GuiaSimRacing.Domain.Repositories.Listing;
 using GuiaSimRacing.Domain.Repositories.Product;
@@ -21,9 +22,9 @@ public class GetPriceHistoryUseCase : IGetPriceHistoryUseCase
         _productRepository = productRepository;
     }
 
-    public async Task<List<ResponsePriceHistoryJson>> Execute(Guid productId, int days)
+    public async Task<List<ResponsePriceHistoryJson>> Execute(Guid productId, int days, bool onlyVisible)
     {
-        if (await _productRepository.ExistsById(productId) == false)
+        if (await _productRepository.ExistsById(productId, onlyVisible) == false)
             throw new NotFoundException(ResourceMessagesException.PRODUCT_NOT_FOUND);
 
         if (days <= 0)
@@ -33,8 +34,26 @@ public class GetPriceHistoryUseCase : IGetPriceHistoryUseCase
             days = MAX_DAYS;
 
         var listings = await _listingRepository.GetCurrent(productId);
-        var prices = (await _listingRepository.GetPriceHistory(productId, DateTime.UtcNow.AddDays(-days)))
-            .ToLookup(price => price.ListingId);
+        var history = await _listingRepository.GetPriceHistory(productId, DateTime.UtcNow.AddDays(-days));
+
+        if (onlyVisible)
+        {
+            var pricing = new ProductPricing(listings, DateTime.UtcNow);
+
+            // Do anúncio com preço suspeito sai só esse preço; o histórico anterior continua valendo.
+            var suspiciousPriceIds = pricing.Listings
+                .Where(listing => listing.Status == ListingStatus.Suspicious)
+                .Select(listing => listing.Current.LatestPrice!.Id)
+                .ToHashSet();
+
+            listings = pricing.Listings
+                .Where(listing => listing.Status != ListingStatus.Inactive)
+                .Select(listing => listing.Current)
+                .ToList();
+            history = history.Where(price => suspiciousPriceIds.Contains(price.Id) == false).ToList();
+        }
+
+        var prices = history.ToLookup(price => price.ListingId);
 
         // Anúncio sem preço no período não vira linha no gráfico.
         return listings

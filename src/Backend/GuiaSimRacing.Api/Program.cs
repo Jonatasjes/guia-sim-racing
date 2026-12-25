@@ -1,6 +1,7 @@
 using Asp.Versioning;
 using GuiaSimRacing.Api.Converters;
 using GuiaSimRacing.Api.Filters;
+using GuiaSimRacing.Api.Security;
 using GuiaSimRacing.Application;
 using GuiaSimRacing.Infrastructure;
 using GuiaSimRacing.Infrastructure.Migrations;
@@ -80,6 +81,19 @@ builder.Services.AddSwaggerGen(options =>
 
     options.OperationFilter<AcceptLanguageHeaderOperationFilter>();
 
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        Description = "Cole só o accessToken devolvido pelo login.",
+    });
+
+    options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+    {
+        [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+    });
+
     options.IncludeXmlComments(() =>
     {
         return new XPathDocument(Path.Combine(AppContext.BaseDirectory, $"{Assembly.GetExecutingAssembly().GetName().Name}.xml"));
@@ -88,6 +102,7 @@ builder.Services.AddSwaggerGen(options =>
 
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddJwtAuthentication(builder.Configuration);
 
 var app = builder.Build();
 
@@ -106,6 +121,8 @@ app.UseRequestLocalization();
 app.UseHttpsRedirection();
 
 app.UseCors();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 

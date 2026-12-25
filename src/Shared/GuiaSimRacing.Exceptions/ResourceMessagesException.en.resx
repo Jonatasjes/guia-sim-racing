@@ -293,4 +293,28 @@
   <data name="LISTING_IMPORT_STORE_REQUIRED" xml:space="preserve">
     <value>Enter the store (Store column).</value>
   </data>
+  <data name="LOGIN_EMAIL_REQUIRED" xml:space="preserve">
+    <value>Enter the email.</value>
+  </data>
+  <data name="LOGIN_PASSWORD_REQUIRED" xml:space="preserve">
+    <value>Enter the password.</value>
+  </data>
+  <data name="LOGIN_INVALID" xml:space="preserve">
+    <value>Invalid email or password. After several failed attempts, access is blocked for a few minutes.</value>
+  </data>
+  <data name="CURRENT_PASSWORD_REQUIRED" xml:space="preserve">
+    <value>Enter the current password.</value>
+  </data>
+  <data name="CURRENT_PASSWORD_INVALID" xml:space="preserve">
+    <value>Incorrect current password. After several failed attempts, changing it is blocked for a few minutes.</value>
+  </data>
+  <data name="NEW_PASSWORD_MIN_LENGTH" xml:space="preserve">
+    <value>The new password must have at least {0} characters.</value>
+  </data>
+  <data name="NEW_PASSWORD_MAX_BYTES" xml:space="preserve">
+    <value>The new password is too long: use up to {0} characters (accented letters and emojis count for more).</value>
+  </data>
+  <data name="NEW_PASSWORD_SAME_AS_CURRENT" xml:space="preserve">
+    <value>The new password must be different from the current one.</value>
+  </data>
 </root>

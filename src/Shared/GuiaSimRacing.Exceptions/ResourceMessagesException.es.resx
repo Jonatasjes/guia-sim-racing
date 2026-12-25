@@ -293,4 +293,28 @@
   <data name="LISTING_IMPORT_STORE_REQUIRED" xml:space="preserve">
     <value>Indique la tienda (columna Store).</value>
   </data>
+  <data name="LOGIN_EMAIL_REQUIRED" xml:space="preserve">
+    <value>Ingrese el correo electrónico.</value>
+  </data>
+  <data name="LOGIN_PASSWORD_REQUIRED" xml:space="preserve">
+    <value>Ingrese la contraseña.</value>
+  </data>
+  <data name="LOGIN_INVALID" xml:space="preserve">
+    <value>Correo electrónico o contraseña inválidos. Tras varios intentos fallidos, el acceso queda bloqueado por unos minutos.</value>
+  </data>
+  <data name="CURRENT_PASSWORD_REQUIRED" xml:space="preserve">
+    <value>Ingrese la contraseña actual.</value>
+  </data>
+  <data name="CURRENT_PASSWORD_INVALID" xml:space="preserve">
+    <value>Contraseña actual incorrecta. Tras varios intentos fallidos, el cambio queda bloqueado por unos minutos.</value>
+  </data>
+  <data name="NEW_PASSWORD_MIN_LENGTH" xml:space="preserve">
+    <value>La nueva contraseña debe tener al menos {0} caracteres.</value>
+  </data>
+  <data name="NEW_PASSWORD_MAX_BYTES" xml:space="preserve">
+    <value>La nueva contraseña es demasiado larga: use hasta {0} caracteres (las letras con acento y los emojis cuentan más).</value>
+  </data>
+  <data name="NEW_PASSWORD_SAME_AS_CURRENT" xml:space="preserve">
+    <value>La nueva contraseña debe ser diferente de la actual.</value>
+  </data>
 </root>

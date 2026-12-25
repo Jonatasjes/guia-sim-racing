@@ -7,6 +7,7 @@ using GuiaSimRacing.Application.UseCases.Comparisons.GetPaginated;
 using GuiaSimRacing.Application.UseCases.Comparisons.Update;
 using GuiaSimRacing.Communication.Requests;
 using GuiaSimRacing.Communication.Responses;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace GuiaSimRacing.Api.Controllers;
@@ -58,10 +59,12 @@ public class ComparisonController : ControllerBase
     /// Busca uma comparação pelo slug para a página dela no site, com a ficha de cada produto.
     /// </summary>
     /// <remarks>
-    /// Rascunhos e comparações pendentes (menos de 2 produtos ou tipos diferentes) respondem 404.
+    /// Rascunhos e comparações pendentes (menos de 2 produtos ativos ou tipos diferentes) respondem 404. Produtos
+    /// desativados ficam de fora.
     /// </remarks>
     /// <param name="slug">Endereço da comparação (ex.: r5-vs-r9).</param>
     [HttpGet("slug/{slug}")]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(ResponseComparisonPageJson), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> GetBySlug(

@@ -17,7 +17,8 @@ public interface IProductReadOnlyRepository
     /// </summary>
     Task<Entities.Product?> GetById(Guid id);
 
-    Task<bool> ExistsById(Guid id);
+    /// <param name="onlyActive">true: um produto desativado conta como se não existisse.</param>
+    Task<bool> ExistsById(Guid id, bool onlyActive = false);
 
     Task<int> Count();
 
@@ -28,7 +29,8 @@ public interface IProductReadOnlyRepository
     /// Para cada componente informado que também é vendido sozinho, o id do produto avulso
     /// (qualquer produto que não seja Kit). Componentes que só vêm em kits ficam de fora.
     /// </summary>
-    Task<Dictionary<Guid, Guid>> GetStandaloneProductIdsByComponentIds(List<Guid> componentIds);
+    /// <param name="onlyActive">true: ignora os produtos desativados, para o site não linkar uma página que não abre.</param>
+    Task<Dictionary<Guid, Guid>> GetStandaloneProductIdsByComponentIds(List<Guid> componentIds, bool onlyActive = false);
 
     /// <summary>
     /// Produtos que contêm o componente, em ordem alfabética, com os componentes carregados

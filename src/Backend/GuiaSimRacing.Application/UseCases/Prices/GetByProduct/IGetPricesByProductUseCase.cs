@@ -4,5 +4,6 @@ namespace GuiaSimRacing.Application.UseCases.Prices.GetByProduct;
 
 public interface IGetPricesByProductUseCase
 {
-    Task<ResponseProductPricesJson> Execute(Guid productId);
+    /// <param name="onlyVisible">true: só o que o site pode mostrar a um visitante.</param>
+    Task<ResponseProductPricesJson> Execute(Guid productId, bool onlyVisible);
 }

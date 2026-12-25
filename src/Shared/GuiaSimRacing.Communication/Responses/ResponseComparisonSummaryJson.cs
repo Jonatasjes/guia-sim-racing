@@ -11,8 +11,8 @@ public class ResponseComparisonSummaryJson
     public ComparisonStatus Status { get; set; }
 
     /// <summary>
-    /// true: a comparação ficou com menos de 2 produtos ou com tipos diferentes (produto excluído ou
-    /// com o tipo alterado) e, mesmo publicada, não aparece no site até ser corrigida.
+    /// true: a comparação ficou com menos de 2 produtos ativos ou com tipos diferentes (produto excluído,
+    /// desativado ou com o tipo alterado) e, mesmo publicada, não aparece no site até ser corrigida.
     /// </summary>
     public bool IsPending { get; set; }
 

@@ -816,5 +816,77 @@ namespace GuiaSimRacing.Exceptions {
                 return ResourceManager.GetString("LISTING_IMPORT_STORE_REQUIRED", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informe o e-mail..
+        /// </summary>
+        public static string LOGIN_EMAIL_REQUIRED {
+            get {
+                return ResourceManager.GetString("LOGIN_EMAIL_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informe a senha..
+        /// </summary>
+        public static string LOGIN_PASSWORD_REQUIRED {
+            get {
+                return ResourceManager.GetString("LOGIN_PASSWORD_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to E-mail ou senha inválidos. Depois de várias tentativas erradas, o acesso fica bloqueado por alguns minutos..
+        /// </summary>
+        public static string LOGIN_INVALID {
+            get {
+                return ResourceManager.GetString("LOGIN_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informe a senha atual..
+        /// </summary>
+        public static string CURRENT_PASSWORD_REQUIRED {
+            get {
+                return ResourceManager.GetString("CURRENT_PASSWORD_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Senha atual incorreta. Depois de várias tentativas erradas, a troca fica bloqueada por alguns minutos..
+        /// </summary>
+        public static string CURRENT_PASSWORD_INVALID {
+            get {
+                return ResourceManager.GetString("CURRENT_PASSWORD_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A nova senha deve ter pelo menos {0} caracteres..
+        /// </summary>
+        public static string NEW_PASSWORD_MIN_LENGTH {
+            get {
+                return ResourceManager.GetString("NEW_PASSWORD_MIN_LENGTH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A nova senha é longa demais: use até {0} caracteres (letras com acento e emojis contam mais)..
+        /// </summary>
+        public static string NEW_PASSWORD_MAX_BYTES {
+            get {
+                return ResourceManager.GetString("NEW_PASSWORD_MAX_BYTES", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A nova senha deve ser diferente da atual..
+        /// </summary>
+        public static string NEW_PASSWORD_SAME_AS_CURRENT {
+            get {
+                return ResourceManager.GetString("NEW_PASSWORD_SAME_AS_CURRENT", resourceCulture);
+            }
+        }
     }
 }
