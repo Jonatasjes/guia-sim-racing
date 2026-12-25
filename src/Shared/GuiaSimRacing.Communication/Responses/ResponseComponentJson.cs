@@ -16,6 +16,9 @@ public class ResponseComponentJson
     /// </summary>
     public Guid? ProductId { get; set; }
 
+    /// <summary>Endereço no site do produto avulso. Null quando productId é null.</summary>
+    public string? ProductSlug { get; set; }
+
     public string Sku { get; set; } = string.Empty;
     public ComponentType ComponentType { get; set; }
     public string Brand { get; set; } = string.Empty;

@@ -20,12 +20,15 @@ public class GetProductByIdUseCase : IGetProductByIdUseCase
         _compatibilityRepository = compatibilityRepository;
     }
 
-    public async Task<ResponseProductJson> Execute(Guid id, bool onlyVisible)
-    {
-        var product = await _productRepository.GetById(id)
-            ?? throw new NotFoundException(ResourceMessagesException.PRODUCT_NOT_FOUND);
+    public async Task<ResponseProductJson> Execute(Guid id, bool onlyVisible) =>
+        await ToResponse(await _productRepository.GetById(id), onlyVisible);
 
-        if (onlyVisible && product.IsActive == false)
+    public async Task<ResponseProductJson> Execute(string slug, bool onlyVisible) =>
+        await ToResponse(await _productRepository.GetBySlug(slug), onlyVisible);
+
+    private async Task<ResponseProductJson> ToResponse(Product? product, bool onlyVisible)
+    {
+        if (product is null || (onlyVisible && product.IsActive == false))
             throw new NotFoundException(ResourceMessagesException.PRODUCT_NOT_FOUND);
 
         var componentIds = product.Components
@@ -50,8 +53,8 @@ public class GetProductByIdUseCase : IGetProductByIdUseCase
             .Distinct()
             .ToList();
 
-        var standaloneProductIds = await _productRepository.GetStandaloneProductIdsByComponentIds(referencedComponentIds, onlyVisible);
+        var standaloneProducts = await _productRepository.GetStandaloneProductsByComponentIds(referencedComponentIds, onlyVisible);
 
-        return product.ToResponse(compatibilities, standaloneProductIds);
+        return product.ToResponse(compatibilities, standaloneProducts);
     }
 }

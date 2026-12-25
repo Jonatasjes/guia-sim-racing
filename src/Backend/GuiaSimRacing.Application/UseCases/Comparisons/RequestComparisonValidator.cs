@@ -2,6 +2,7 @@ using FluentValidation;
 using GuiaSimRacing.Communication.Enums;
 using GuiaSimRacing.Communication.Requests;
 using GuiaSimRacing.Domain.Entities;
+using GuiaSimRacing.Domain.Links;
 using GuiaSimRacing.Exceptions;
 
 namespace GuiaSimRacing.Application.UseCases.Comparisons;
@@ -24,9 +25,9 @@ public class RequestComparisonValidator : AbstractValidator<RequestComparisonJso
         When(request => string.IsNullOrWhiteSpace(request.Slug) == false, () =>
         {
             RuleFor(request => request.Slug)
-                .Must(slug => ComparisonSlug.IsValid(slug!.Trim())).WithMessage(ResourceMessagesException.COMPARISON_SLUG_INVALID)
-                .MaximumLength(ComparisonSlug.MAX_LENGTH)
-                .WithMessage(string.Format(ResourceMessagesException.COMPARISON_SLUG_MAX_LENGTH, ComparisonSlug.MAX_LENGTH));
+                .Must(slug => Slug.IsValid(slug!.Trim())).WithMessage(ResourceMessagesException.COMPARISON_SLUG_INVALID)
+                .MaximumLength(Slug.MAX_LENGTH)
+                .WithMessage(string.Format(ResourceMessagesException.COMPARISON_SLUG_MAX_LENGTH, Slug.MAX_LENGTH));
         });
 
         RuleFor(request => request.Summary)

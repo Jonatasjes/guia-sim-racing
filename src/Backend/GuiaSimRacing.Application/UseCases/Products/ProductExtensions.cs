@@ -1,4 +1,6 @@
+using GuiaSimRacing.Application.UseCases.Prices;
 using GuiaSimRacing.Communication.Responses;
+using GuiaSimRacing.Domain.Dtos;
 using GuiaSimRacing.Domain.Entities;
 using CommunicationEnums = GuiaSimRacing.Communication.Enums;
 using DomainEnums = GuiaSimRacing.Domain.Enums;
@@ -10,11 +12,37 @@ internal static class ProductExtensions
     public static ResponseProductSummaryJson ToSummaryResponse(this Product product) =>
         product.ToSummaryResponse<ResponseProductSummaryJson>();
 
+    /// <param name="pricing">Null quando o produto não tem nenhum anúncio.</param>
+    internal static ResponseProductCardJson ToCardResponse(this Product product, ProductPricing? pricing)
+    {
+        var components = product.Components.Select(productComponent => productComponent.Component).ToList();
+        var response = product.ToSummaryResponse<ResponseProductCardJson>();
+
+        response.BestPrice = pricing?.Best?.Current.ToBestPriceResponse();
+        response.PeakTorqueNm = components.OfType<WheelBase>().Max(wheelBase => (decimal?)wheelBase.PeakTorqueNm);
+        response.LoadCellCapacityKg = components.OfType<Pedal>().Max(pedal => (decimal?)pedal.LoadCellCapacityKg);
+
+        return response;
+    }
+
+    /// <summary>Só para produtos com review.</summary>
+    internal static ResponseProductReviewJson ToReviewResponse(this Product product)
+    {
+        var response = product.ToSummaryResponse<ResponseProductReviewJson>();
+
+        response.PublishedAt = product.ReviewPublishedAt!.Value;
+        response.HasText = string.IsNullOrEmpty(product.ReviewContent) == false;
+        response.YoutubeUrl = product.YoutubeUrl;
+
+        return response;
+    }
+
     private static T ToSummaryResponse<T>(this Product product) where T : ResponseProductSummaryJson, new() => new()
     {
         Id = product.Id,
         Sku = product.Sku,
         Name = product.Name,
+        Slug = product.Slug,
         Brand = product.Brand,
         Model = product.Model,
         Series = product.Series,
@@ -26,18 +54,19 @@ internal static class ProductExtensions
         ImageUrl = product.ResolveImageUrls().FirstOrDefault()
     };
 
-    /// <param name="standaloneProductIds">
-    /// Id do produto avulso de cada componente que também é vendido sozinho, para o front
+    /// <param name="standaloneProducts">
+    /// Produto avulso de cada componente que também é vendido sozinho, para o front
     /// linkar a página dele.
     /// </param>
     public static ResponseProductJson ToResponse(
         this Product product,
         List<Compatibility> compatibilities,
-        IReadOnlyDictionary<Guid, Guid> standaloneProductIds) => new()
+        IReadOnlyDictionary<Guid, ProductLinkDto> standaloneProducts) => new()
     {
         Id = product.Id,
         Sku = product.Sku,
         Name = product.Name,
+        Slug = product.Slug,
         Brand = product.Brand,
         Model = product.Model,
         Series = product.Series,
@@ -56,7 +85,7 @@ internal static class ProductExtensions
         ReviewContent = product.ReviewContent,
         YoutubeUrl = product.YoutubeUrl,
         Components = product.OrderedComponents()
-            .Select(productComponent => productComponent.ToResponse(compatibilities, standaloneProductIds))
+            .Select(productComponent => productComponent.ToResponse(compatibilities, standaloneProducts))
             .ToList()
     };
 
@@ -65,7 +94,7 @@ internal static class ProductExtensions
     /// Os componentes precisam estar carregados.
     /// </summary>
     internal static ResponseComparisonProductJson ToComparisonResponse(
-        this Product product, IReadOnlyDictionary<Guid, Guid> standaloneProductIds)
+        this Product product, IReadOnlyDictionary<Guid, ProductLinkDto> standaloneProducts)
     {
         var response = product.ToSummaryResponse<ResponseComparisonProductJson>();
 
@@ -73,7 +102,7 @@ internal static class ProductExtensions
         response.Connections = product.Connection.ToFlagList<DomainEnums.ConnectionType, CommunicationEnums.ConnectionType>();
         response.LevelNotes = product.LevelNotes;
         response.Components = product.OrderedComponents()
-            .Select(productComponent => productComponent.ToResponse([], standaloneProductIds))
+            .Select(productComponent => productComponent.ToResponse([], standaloneProducts))
             .ToList();
 
         return response;
@@ -82,9 +111,9 @@ internal static class ProductExtensions
     private static ResponseProductComponentJson ToResponse(
         this ProductComponent productComponent,
         List<Compatibility> compatibilities,
-        IReadOnlyDictionary<Guid, Guid> standaloneProductIds)
+        IReadOnlyDictionary<Guid, ProductLinkDto> standaloneProducts)
     {
-        var response = productComponent.Component.ToComponentResponse<ResponseProductComponentJson>(compatibilities, standaloneProductIds);
+        var response = productComponent.Component.ToComponentResponse<ResponseProductComponentJson>(compatibilities, standaloneProducts);
         response.Quantity = productComponent.Quantity;
 
         return response;
@@ -97,12 +126,13 @@ internal static class ProductExtensions
     internal static T ToComponentResponse<T>(
         this Component component,
         List<Compatibility> compatibilities,
-        IReadOnlyDictionary<Guid, Guid> standaloneProductIds) where T : ResponseComponentJson, new()
+        IReadOnlyDictionary<Guid, ProductLinkDto> standaloneProducts) where T : ResponseComponentJson, new()
     {
         var response = new T
         {
             Id = component.Id,
-            ProductId = standaloneProductIds.GetProductId(component.Id),
+            ProductId = standaloneProducts.GetValueOrDefault(component.Id)?.Id,
+            ProductSlug = standaloneProducts.GetValueOrDefault(component.Id)?.Slug,
             Sku = component.Sku,
             ComponentType = (CommunicationEnums.ComponentType)component.ComponentType,
             Brand = component.Brand,
@@ -119,7 +149,7 @@ internal static class ProductExtensions
                 .OrderBy(compatibility => compatibility.CompatibilityType)
                 .ThenBy(compatibility => compatibility.Target.Brand)
                 .ThenBy(compatibility => compatibility.Target.Model)
-                .Select(compatibility => compatibility.ToResponse(standaloneProductIds))
+                .Select(compatibility => compatibility.ToResponse(standaloneProducts))
                 .ToList()
         };
 
@@ -185,7 +215,7 @@ internal static class ProductExtensions
                     HPatternGears = shifter.HPatternGears,
                     SensorType = (CommunicationEnums.ShifterSensor?)shifter.SensorType,
                     Mechanism = (CommunicationEnums.ShifterMechanism?)shifter.Mechanism,
-                    CombinedWith = shifter.CombinedWith?.ToReference(standaloneProductIds)
+                    CombinedWith = shifter.CombinedWith?.ToReference(standaloneProducts)
                 };
                 break;
 
@@ -196,7 +226,7 @@ internal static class ProductExtensions
                     Orientation = (CommunicationEnums.HandbrakeOrientation?)handbrake.Orientation,
                     MaxForceKg = handbrake.MaxForceKg,
                     AdjustableTension = handbrake.AdjustableTension,
-                    CombinedWith = handbrake.CombinedWith?.ToReference(standaloneProductIds)
+                    CombinedWith = handbrake.CombinedWith?.ToReference(standaloneProducts)
                 };
                 break;
 
@@ -223,20 +253,20 @@ internal static class ProductExtensions
         ImageUrl = product.ResolveImageUrls().FirstOrDefault()
     };
 
-    private static ResponseCompatibilityJson ToResponse(this Compatibility compatibility, IReadOnlyDictionary<Guid, Guid> standaloneProductIds) => new()
+    private static ResponseCompatibilityJson ToResponse(this Compatibility compatibility, IReadOnlyDictionary<Guid, ProductLinkDto> standaloneProducts) => new()
     {
         Id = compatibility.Id,
         CompatibilityType = (CommunicationEnums.CompatibilityType)compatibility.CompatibilityType,
         ConnectionMode = (CommunicationEnums.ConnectionMode)compatibility.ConnectionMode,
-        Source = compatibility.Source.ToReference(standaloneProductIds),
-        Target = compatibility.Target.ToReference(standaloneProductIds),
-        Required = compatibility.Required?.ToReference(standaloneProductIds),
+        Source = compatibility.Source.ToReference(standaloneProducts),
+        Target = compatibility.Target.ToReference(standaloneProducts),
+        Required = compatibility.Required?.ToReference(standaloneProducts),
         Platforms = compatibility.Platforms.ToFlagList<DomainEnums.Platform, CommunicationEnums.Platform>(),
         Notes = compatibility.Notes,
         SourceReference = compatibility.SourceReference
     };
 
-    private static ResponseComponentReferenceJson ToReference(this Component component, IReadOnlyDictionary<Guid, Guid> standaloneProductIds) => new()
+    private static ResponseComponentReferenceJson ToReference(this Component component, IReadOnlyDictionary<Guid, ProductLinkDto> standaloneProducts) => new()
     {
         Id = component.Id,
         Sku = component.Sku,
@@ -245,7 +275,8 @@ internal static class ProductExtensions
         Model = component.Model,
         Series = component.Series,
         MainImageUrl = component.ImageUrls.FirstOrDefault(),
-        ProductId = standaloneProductIds.GetProductId(component.Id)
+        ProductId = standaloneProducts.GetValueOrDefault(component.Id)?.Id,
+        ProductSlug = standaloneProducts.GetValueOrDefault(component.Id)?.Slug
     };
 
     /// <summary>
@@ -278,11 +309,6 @@ internal static class ProductExtensions
         return product.Components
             .OrderBy(productComponent => productComponent.Component.ComponentType)
             .ThenBy(productComponent => productComponent.Component.Sku);
-    }
-
-    internal static Guid? GetProductId(this IReadOnlyDictionary<Guid, Guid> standaloneProductIds, Guid componentId)
-    {
-        return standaloneProductIds.TryGetValue(componentId, out var productId) ? productId : null;
     }
 
     /// <summary>

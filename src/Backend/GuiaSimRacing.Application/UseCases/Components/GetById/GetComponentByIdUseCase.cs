@@ -49,9 +49,9 @@ public class GetComponentByIdUseCase : IGetComponentByIdUseCase
             .Distinct()
             .ToList();
 
-        var standaloneProductIds = await _productRepository.GetStandaloneProductIdsByComponentIds(referencedComponentIds);
+        var standaloneProducts = await _productRepository.GetStandaloneProductsByComponentIds(referencedComponentIds);
 
-        var response = component.ToComponentResponse<ResponseComponentDetailJson>(compatibilities, standaloneProductIds);
+        var response = component.ToComponentResponse<ResponseComponentDetailJson>(compatibilities, standaloneProducts);
         response.Products = products.Select(product => product.ToComponentProductResponse(id)).ToList();
 
         return response;

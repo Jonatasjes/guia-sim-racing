@@ -1,4 +1,5 @@
 using GuiaSimRacing.Domain.Entities;
+using GuiaSimRacing.Domain.Links;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -13,6 +14,8 @@ internal class ProductConfiguration : IEntityTypeConfiguration<Product>
         builder.Property(product => product.Sku).HasMaxLength(60);
         builder.HasIndex(product => product.Sku).IsUnique();
         builder.Property(product => product.Name).HasMaxLength(200);
+        builder.Property(product => product.Slug).HasMaxLength(ProductSlug.MAX_LENGTH);
+        builder.HasIndex(product => product.Slug).IsUnique();
         builder.Property(product => product.Brand).HasMaxLength(60);
         builder.Property(product => product.Model).HasMaxLength(120);
         builder.Property(product => product.Series).HasMaxLength(60);

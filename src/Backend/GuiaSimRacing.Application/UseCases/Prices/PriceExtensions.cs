@@ -61,7 +61,7 @@ internal static class PriceExtensions
         IsConfirmed = price.IsConfirmed
     };
 
-    private static ResponseBestPriceJson ToBestPriceResponse(this CurrentListingDto current) => new()
+    public static ResponseBestPriceJson ToBestPriceResponse(this CurrentListingDto current) => new()
     {
         ListingId = current.Listing.Id,
         SellerId = current.Seller.Id,
@@ -70,6 +70,8 @@ internal static class PriceExtensions
         Url = current.Listing.Url,
         AffiliateUrl = current.Listing.AffiliateUrl,
         CashPrice = current.LatestPrice.CashPrice,
+        InstallmentPrice = current.LatestPrice.InstallmentPrice,
+        InstallmentCount = current.LatestPrice.InstallmentCount,
         ShippingPrice = current.LatestPrice.ShippingPrice,
         CollectedAt = current.LatestPrice.CollectedAt
     };

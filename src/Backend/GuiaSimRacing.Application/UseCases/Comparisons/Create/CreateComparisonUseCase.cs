@@ -1,6 +1,7 @@
 using GuiaSimRacing.Communication.Requests;
 using GuiaSimRacing.Communication.Responses;
 using GuiaSimRacing.Domain.Entities;
+using GuiaSimRacing.Domain.Links;
 using GuiaSimRacing.Domain.Repositories;
 using GuiaSimRacing.Domain.Repositories.Comparison;
 using GuiaSimRacing.Domain.Repositories.Product;
@@ -33,7 +34,7 @@ public class CreateComparisonUseCase : ICreateComparisonUseCase
     {
         await request.ValidateAndThrowOnFailures(_productRepository);
 
-        var slug = string.IsNullOrWhiteSpace(request.Slug) ? ComparisonSlug.FromTitle(request.Title) : request.Slug.Trim();
+        var slug = string.IsNullOrWhiteSpace(request.Slug) ? Slug.From(request.Title) : request.Slug.Trim();
 
         // Título só com símbolos não gera slug.
         if (slug.Length == 0)

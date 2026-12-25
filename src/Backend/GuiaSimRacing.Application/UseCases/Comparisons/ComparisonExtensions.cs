@@ -1,6 +1,7 @@
 using GuiaSimRacing.Application.UseCases.Products;
 using GuiaSimRacing.Communication.Requests;
 using GuiaSimRacing.Communication.Responses;
+using GuiaSimRacing.Domain.Dtos;
 using GuiaSimRacing.Domain.Entities;
 using GuiaSimRacing.Domain.Repositories.Product;
 using GuiaSimRacing.Exceptions;
@@ -54,7 +55,7 @@ internal static class ComparisonExtensions
 
     /// <summary>Só para comparações visíveis no site, em que todos os produtos são do mesmo tipo.</summary>
     public static ResponseComparisonPageJson ToPageResponse(
-        this Comparison comparison, IReadOnlyDictionary<Guid, Guid> standaloneProductIds) => new()
+        this Comparison comparison, IReadOnlyDictionary<Guid, ProductLinkDto> standaloneProducts) => new()
     {
         Id = comparison.Id,
         Slug = comparison.Slug,
@@ -64,7 +65,7 @@ internal static class ComparisonExtensions
         ProductType = (CommunicationEnums.ProductType)comparison.Products.First().Product.ProductType,
         UpdatedAt = comparison.UpdatedAt,
         Products = comparison.OrderedProducts()
-            .Select(product => product.ToComparisonResponse(standaloneProductIds))
+            .Select(product => product.ToComparisonResponse(standaloneProducts))
             .ToList()
     };
 

@@ -59,11 +59,11 @@ Todo endpoint nasce fechado e exige o token do admin. As exceções são marcada
 
 | Quem | Como se identifica | O que acessa |
 | --- | --- | --- |
-| Visitante do site (`[AllowAnonymous]`) | Não se identifica | `products`, `products/filter`, `products/{id}`, `products/{id}/comparisons`, `products/{id}/prices`, `products/{id}/prices/history` e `comparisons/slug/{slug}` |
+| Visitante do site (`[AllowAnonymous]`) | Não se identifica | `home`, `products`, `products/filter`, `products/{id}`, `products/slug/{slug}`, `products/{id}/comparisons`, `products/{id}/prices`, `products/{id}/prices/history`, `comparisons` e `comparisons/slug/{slug}` |
 | Coleta de preços | Header `X-Api-Key` | Listar anúncios, lançar preço e registrar erro da coleta |
 | Admin | `Authorization: Bearer <token>` | Tudo |
 
-Nos endpoints do site, quem não tem login não recebe produtos desativados, anúncios inativos, preços suspeitos nem erros da coleta. Com o token do admin, os mesmos endpoints devolvem tudo.
+Nos endpoints do site, quem não tem login não recebe produtos desativados, anúncios inativos, preços suspeitos, erros da coleta, nem comparações em rascunho ou pendentes. Com o token do admin, os mesmos endpoints devolvem tudo.
 
 ### Criar o usuário
 
@@ -87,6 +87,35 @@ SET "PasswordHash" = crypt('outra-senha-temporaria', gen_salt('bf', 12)),
     "FailedLoginAttempts" = 0,
     "LockedUntil" = NULL
 WHERE lower("Email") = lower('seu@email.com');
+```
+
+## Links do site (slug)
+
+O slug é o nome que aparece no endereço da página, no lugar do id. Exemplo: "Volante Logitech G923 TRUEFORCE para Xbox e PC" vira `volante-logitech-g923-trueforce-para-xbox-e-pc`. Ficam só letras minúsculas sem acento, números e hífens (`Domain/Links/Slug.cs`).
+
+| | Produto | Comparação |
+| --- | --- | --- |
+| De onde vem | Do nome, quando a importação cria o produto | Do título, ou do que for digitado no admin |
+| Se já existir um igual | Acrescenta o SKU no fim e, se ainda repetir, um número | A API recusa e pede outro |
+| Se o nome ou o título mudar | Continua o mesmo | Continua o mesmo, a não ser que seja trocado no admin |
+| Como buscar | `GET /api/v1/products/slug/{slug}` | `GET /api/v1/comparisons/slug/{slug}` |
+
+O slug do produto não muda sozinho para não quebrar links já divulgados nem o que o Google já conhece. Ele não faz parte da planilha. Se o produto for excluído e importado de novo, o slug é criado outra vez, a partir do nome daquele momento.
+
+### Trocar o slug de um produto
+
+Não há tela para isso; é direto no banco. Use só letras minúsculas sem acento, números e hífens. O banco recusa um slug repetido, mas não confere o formato.
+
+```sql
+UPDATE "Products" SET "Slug" = 'base-moza-r5' WHERE "Sku" = 'SKU-DO-PRODUTO';
+```
+
+O endereço antigo deixa de funcionar na hora, sem redirecionar. Prefira trocar antes de o site ir ao ar.
+
+Para revisar todos:
+
+```sql
+SELECT "Sku", "Name", "Slug" FROM "Products" ORDER BY "Name";
 ```
 
 ## Coleta automática de preços

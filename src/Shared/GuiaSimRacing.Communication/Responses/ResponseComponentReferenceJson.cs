@@ -17,4 +17,7 @@ public class ResponseComponentReferenceJson
 
     /// <summary>Id do produto avulso desse componente, quando ele também é vendido sozinho. Null se só vem em kits.</summary>
     public Guid? ProductId { get; set; }
+
+    /// <summary>Endereço no site do produto avulso. Null quando productId é null.</summary>
+    public string? ProductSlug { get; set; }
 }

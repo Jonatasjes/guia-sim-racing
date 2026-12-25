@@ -31,13 +31,14 @@ public class ProductController : ControllerBase
     /// <remarks>
     /// Valores fora do intervalo não geram erro: página menor que 1 vira 1, quantidade menor
     /// que 1 vira 10 e quantidade acima de 100 vira 100. A resposta informa a página e a
-    /// quantidade usadas, além do total de produtos. Sem login, só traz os produtos ativados.
+    /// quantidade usadas, além do total de produtos. Cada produto traz o melhor preço, se houver. Sem login,
+    /// só vêm os produtos ativados.
     /// </remarks>
     /// <param name="page">Página atual, começando em 1.</param>
     /// <param name="pageSize">Quantidade de produtos por página (máximo 100).</param>
     [HttpGet]
     [AllowAnonymous]
-    [ProducesResponseType(typeof(ResponseListPaginatedJson<ResponseProductSummaryJson>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseListPaginatedJson<ResponseProductCardJson>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetPaginated(
         [FromServices] IFilterProductsUseCase useCase,
         [FromQuery] int page = 1,
@@ -61,7 +62,7 @@ public class ProductController : ControllerBase
     /// <param name="pageSize">Quantidade de produtos por página (máximo 100).</param>
     [HttpPost("filter")]
     [AllowAnonymous]
-    [ProducesResponseType(typeof(ResponseListPaginatedJson<ResponseProductSummaryJson>), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseListPaginatedJson<ResponseProductCardJson>), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
     public async Task<IActionResult> Filter(
@@ -93,6 +94,27 @@ public class ProductController : ControllerBase
         [FromRoute] Guid id)
     {
         var result = await useCase.Execute(id, onlyVisible: User.IsAdmin() == false);
+
+        return Ok(result);
+    }
+
+    /// <summary>
+    /// Busca um produto pelo slug, para a página dele no site. A resposta é a mesma da busca pelo id.
+    /// </summary>
+    /// <remarks>
+    /// O slug é criado a partir do nome quando o produto entra no catálogo e não muda depois. Sem login, um
+    /// produto desativado responde 404.
+    /// </remarks>
+    /// <param name="slug">Endereço do produto (ex.: base-moza-r5).</param>
+    [HttpGet("slug/{slug}")]
+    [AllowAnonymous]
+    [ProducesResponseType(typeof(ResponseProductJson), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(ResponseErrorJson), StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> GetBySlug(
+        [FromServices] IGetProductByIdUseCase useCase,
+        [FromRoute] string slug)
+    {
+        var result = await useCase.Execute(slug, onlyVisible: User.IsAdmin() == false);
 
         return Ok(result);
     }

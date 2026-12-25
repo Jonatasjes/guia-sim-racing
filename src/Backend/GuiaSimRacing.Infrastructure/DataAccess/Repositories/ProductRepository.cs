@@ -173,21 +173,26 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
             .ToDictionaryAsync(product => product.Id, product => product.ProductType);
     }
 
-    public async Task<Product?> GetById(Guid id)
+    public async Task<Product?> GetById(Guid id) =>
+        await WithComponentDetails().FirstOrDefaultAsync(product => product.Id == id);
+
+    public async Task<Product?> GetBySlug(string slug) =>
+        await WithComponentDetails().FirstOrDefaultAsync(product => product.Slug == slug);
+
+    private IQueryable<Product> WithComponentDetails()
     {
         // Com TPT, carregar o Component já traz os dados da tabela do tipo (WheelBases, Pedals...).
-        return await _dbContext.Products
+        return _dbContext.Products
             .AsNoTracking()
             .Include(product => product.Components)
                 .ThenInclude(productComponent => productComponent.Component)
                     .ThenInclude(component => ((Shifter)component).CombinedWith)
             .Include(product => product.Components)
                 .ThenInclude(productComponent => productComponent.Component)
-                    .ThenInclude(component => ((Handbrake)component).CombinedWith)
-            .FirstOrDefaultAsync(product => product.Id == id);
+                    .ThenInclude(component => ((Handbrake)component).CombinedWith);
     }
 
-    public async Task<Dictionary<Guid, Guid>> GetStandaloneProductIdsByComponentIds(List<Guid> componentIds, bool onlyActive = false)
+    public async Task<Dictionary<Guid, ProductLinkDto>> GetStandaloneProductsByComponentIds(List<Guid> componentIds, bool onlyActive = false)
     {
         var links = await _dbContext.ProductComponents
             .AsNoTracking()
@@ -196,13 +201,17 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
                 productComponent.Product.ProductType != ProductType.Kit &&
                 (onlyActive == false || productComponent.Product.IsActive))
             .OrderBy(productComponent => productComponent.Product.Name)
-            .Select(productComponent => new { productComponent.ComponentId, productComponent.ProductId })
+            .Select(productComponent => new
+            {
+                productComponent.ComponentId,
+                Product = new ProductLinkDto(productComponent.ProductId, productComponent.Product.Slug)
+            })
             .ToListAsync();
 
         // Se o mesmo componente for vendido avulso em mais de um produto, fica o primeiro pelo nome.
         return links
             .GroupBy(link => link.ComponentId)
-            .ToDictionary(group => group.Key, group => group.First().ProductId);
+            .ToDictionary(group => group.Key, group => group.First().Product);
     }
 
     public async Task<List<Product>> GetByComponentId(Guid componentId)
@@ -215,6 +224,47 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
             .AsSplitQuery()
             .OrderBy(product => product.Name)
             .ToListAsync();
+    }
+
+    public async Task<List<Guid>> GetActiveIds(List<Guid> ids)
+    {
+        return await _dbContext.Products
+            .Where(product => product.IsActive && ids.Contains(product.Id))
+            .Select(product => product.Id)
+            .ToListAsync();
+    }
+
+    public async Task<List<Product>> GetLatestReviewed(int count)
+    {
+        return await _dbContext.Products
+            .AsNoTracking()
+            .Where(product => product.IsActive && product.ReviewPublishedAt != null)
+            .Include(product => product.Components)
+                .ThenInclude(productComponent => productComponent.Component)
+            .AsSplitQuery()
+            .OrderByDescending(product => product.ReviewPublishedAt)
+            .ThenBy(product => product.Name)
+            .ThenBy(product => product.Id)
+            .Take(count)
+            .ToListAsync();
+    }
+
+    public async Task<Dictionary<ProductType, int>> CountActiveByType()
+    {
+        return await _dbContext.Products
+            .Where(product => product.IsActive)
+            .GroupBy(product => product.ProductType)
+            .Select(group => new { group.Key, Count = group.Count() })
+            .ToDictionaryAsync(group => group.Key, group => group.Count);
+    }
+
+    public async Task<Dictionary<TargetLevel, int>> CountActiveByTargetLevel()
+    {
+        return await _dbContext.Products
+            .Where(product => product.IsActive && product.TargetLevel != null)
+            .GroupBy(product => product.TargetLevel!.Value)
+            .Select(group => new { group.Key, Count = group.Count() })
+            .ToDictionaryAsync(group => group.Key, group => group.Count);
     }
 
     public async Task<List<Product>> GetAllWithComponents()

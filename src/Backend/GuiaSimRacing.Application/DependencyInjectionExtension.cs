@@ -14,6 +14,7 @@ using GuiaSimRacing.Application.UseCases.Comparisons.Update;
 using GuiaSimRacing.Application.UseCases.Components.AddImages;
 using GuiaSimRacing.Application.UseCases.Components.Filter;
 using GuiaSimRacing.Application.UseCases.Components.GetById;
+using GuiaSimRacing.Application.UseCases.Home;
 using GuiaSimRacing.Application.UseCases.Listings.AddPrice;
 using GuiaSimRacing.Application.UseCases.Listings.ConfirmPrice;
 using GuiaSimRacing.Application.UseCases.Listings.Create;
@@ -59,6 +60,7 @@ public static class DependencyInjectionExtension
         services.AddScoped<IImportCatalogUseCase, ImportCatalogUseCase>();
         services.AddScoped<IExportCatalogUseCase, ExportCatalogUseCase>();
         services.AddScoped<IGetCatalogSummaryUseCase, GetCatalogSummaryUseCase>();
+        services.AddScoped<IGetHomeUseCase, GetHomeUseCase>();
         services.AddScoped<IFilterProductsUseCase, FilterProductsUseCase>();
         services.AddScoped<IGetProductByIdUseCase, GetProductByIdUseCase>();
         services.AddScoped<IDeleteProductUseCase, DeleteProductUseCase>();

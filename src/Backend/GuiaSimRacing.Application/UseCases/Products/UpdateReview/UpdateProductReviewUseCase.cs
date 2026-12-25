@@ -33,7 +33,7 @@ public class UpdateProductReviewUseCase : IUpdateProductReviewUseCase
         if (product.ReviewContent == content)
             return;
 
-        product.ReviewContent = content;
+        product.SetReviewContent(content, DateTime.UtcNow);
         await _unitOfWork.Commit();
     }
 }

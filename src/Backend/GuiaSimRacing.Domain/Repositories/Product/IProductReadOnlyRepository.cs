@@ -17,6 +17,9 @@ public interface IProductReadOnlyRepository
     /// </summary>
     Task<Entities.Product?> GetById(Guid id);
 
+    /// <summary>O mesmo que <see cref="GetById"/>, pelo endereço do produto no site.</summary>
+    Task<Entities.Product?> GetBySlug(string slug);
+
     /// <param name="onlyActive">true: um produto desativado conta como se não existisse.</param>
     Task<bool> ExistsById(Guid id, bool onlyActive = false);
 
@@ -26,17 +29,32 @@ public interface IProductReadOnlyRepository
     Task<Dictionary<Guid, ProductType>> GetTypesByIds(List<Guid> ids);
 
     /// <summary>
-    /// Para cada componente informado que também é vendido sozinho, o id do produto avulso
+    /// Para cada componente informado que também é vendido sozinho, o id e o slug do produto avulso
     /// (qualquer produto que não seja Kit). Componentes que só vêm em kits ficam de fora.
     /// </summary>
     /// <param name="onlyActive">true: ignora os produtos desativados, para o site não linkar uma página que não abre.</param>
-    Task<Dictionary<Guid, Guid>> GetStandaloneProductIdsByComponentIds(List<Guid> componentIds, bool onlyActive = false);
+    Task<Dictionary<Guid, ProductLinkDto>> GetStandaloneProductsByComponentIds(List<Guid> componentIds, bool onlyActive = false);
 
     /// <summary>
     /// Produtos que contêm o componente, em ordem alfabética, com os componentes carregados
     /// (para a imagem do produto), sem rastreamento.
     /// </summary>
     Task<List<Entities.Product>> GetByComponentId(Guid componentId);
+
+    /// <summary>Dos produtos informados, os que estão ativados.</summary>
+    Task<List<Guid>> GetActiveIds(List<Guid> ids);
+
+    /// <summary>
+    /// Produtos ativados com review, do review mais novo para o mais antigo, com os componentes carregados,
+    /// sem rastreamento.
+    /// </summary>
+    Task<List<Entities.Product>> GetLatestReviewed(int count);
+
+    /// <summary>Quantos produtos ativados há de cada tipo. Tipos sem nenhum ficam de fora.</summary>
+    Task<Dictionary<ProductType, int>> CountActiveByType();
+
+    /// <summary>Quantos produtos ativados há em cada nível. Níveis sem nenhum ficam de fora.</summary>
+    Task<Dictionary<TargetLevel, int>> CountActiveByTargetLevel();
 
     /// <summary>Todos os produtos com os componentes carregados, por SKU, sem rastreamento.</summary>
     Task<List<Entities.Product>> GetAllWithComponents();

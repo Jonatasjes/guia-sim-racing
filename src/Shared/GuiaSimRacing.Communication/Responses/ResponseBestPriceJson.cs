@@ -16,6 +16,10 @@ public class ResponseBestPriceJson
     /// <summary>Preço à vista, sem o frete.</summary>
     public decimal CashPrice { get; set; }
 
+    /// <summary>Valor total parcelado. Null se não foi informado.</summary>
+    public decimal? InstallmentPrice { get; set; }
+    public short? InstallmentCount { get; set; }
+
     /// <summary>0 é frete grátis; null é frete desconhecido.</summary>
     public decimal? ShippingPrice { get; set; }
 

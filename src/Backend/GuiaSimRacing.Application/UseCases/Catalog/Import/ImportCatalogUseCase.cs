@@ -1,6 +1,7 @@
 using GuiaSimRacing.Application.UseCases.Catalog.Import.Spreadsheet;
 using GuiaSimRacing.Communication.Responses;
 using GuiaSimRacing.Domain.Entities;
+using GuiaSimRacing.Domain.Links;
 using GuiaSimRacing.Domain.Repositories.Catalog;
 using GuiaSimRacing.Domain.Repositories.Compatibility;
 using GuiaSimRacing.Domain.Repositories.Component;
@@ -146,6 +147,7 @@ public class ImportCatalogUseCase : IImportCatalogUseCase
             .ToDictionary(product => product.Sku, StringComparer.OrdinalIgnoreCase);
 
         var imported = new Dictionary<string, (Product Product, int Row)>(StringComparer.OrdinalIgnoreCase);
+        var slugs = existing.Values.Select(product => product.Slug).ToHashSet();
 
         foreach (var draft in catalog.Products)
         {
@@ -165,6 +167,7 @@ public class ImportCatalogUseCase : IImportCatalogUseCase
             else
             {
                 product = draft.Entity;
+                product.Slug = ProductSlug.Create(product.Name, product.Sku, slugs);
                 await _productWriteRepository.Add(product);
                 response.Products.Created++;
             }

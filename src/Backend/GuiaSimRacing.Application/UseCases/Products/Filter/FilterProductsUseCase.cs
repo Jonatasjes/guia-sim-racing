@@ -1,6 +1,8 @@
+using GuiaSimRacing.Application.UseCases.Prices;
 using GuiaSimRacing.Communication.Requests;
 using GuiaSimRacing.Communication.Responses;
 using GuiaSimRacing.Domain.Dtos;
+using GuiaSimRacing.Domain.Repositories.Listing;
 using GuiaSimRacing.Domain.Repositories.Product;
 using GuiaSimRacing.Exceptions;
 using GuiaSimRacing.Exceptions.ExceptionsBase;
@@ -13,13 +15,15 @@ public class FilterProductsUseCase : IFilterProductsUseCase
     private const int MAX_PAGE_SIZE = 100;
 
     private readonly IProductReadOnlyRepository _repository;
+    private readonly IListingReadOnlyRepository _listingRepository;
 
-    public FilterProductsUseCase(IProductReadOnlyRepository repository)
+    public FilterProductsUseCase(IProductReadOnlyRepository repository, IListingReadOnlyRepository listingRepository)
     {
         _repository = repository;
+        _listingRepository = listingRepository;
     }
 
-    public async Task<ResponseListPaginatedJson<ResponseProductSummaryJson>> Execute(int page, int pageSize, RequestFilterProductJson? request, bool onlyVisible)
+    public async Task<ResponseListPaginatedJson<ResponseProductCardJson>> Execute(int page, int pageSize, RequestFilterProductJson? request, bool onlyVisible)
     {
         if (page <= 0)
             page = 1;
@@ -47,13 +51,15 @@ public class FilterProductsUseCase : IFilterProductsUseCase
             filter = (filter ?? new ProductFilterDto()) with { IsActive = true };
 
         var (totalCount, items) = await _repository.GetPaginated(page, pageSize, filter);
+        var listings = await _listingRepository.GetCurrent(items.Select(product => product.Id).ToList());
+        var pricings = ProductPricing.ByProduct(listings, DateTime.UtcNow);
 
-        return new ResponseListPaginatedJson<ResponseProductSummaryJson>
+        return new ResponseListPaginatedJson<ResponseProductCardJson>
         {
             Page = page,
             PageSize = pageSize,
             TotalCount = totalCount,
-            Items = items.Select(product => product.ToSummaryResponse()).ToList()
+            Items = items.Select(product => product.ToCardResponse(pricings.GetValueOrDefault(product.Id))).ToList()
         };
     }
 }

@@ -27,15 +27,19 @@ internal sealed class ListingRepository : IListingWriteOnlyRepository, IListingR
         return rows > 0;
     }
 
-    public async Task<List<CurrentListingDto>> GetCurrent(Guid? productId = null)
+    public Task<List<CurrentListingDto>> GetCurrent() => ToCurrent(_dbContext.Listings);
+
+    public Task<List<CurrentListingDto>> GetCurrent(Guid productId) =>
+        ToCurrent(_dbContext.Listings.Where(listing => listing.ProductId == productId));
+
+    public Task<List<CurrentListingDto>> GetCurrent(List<Guid> productIds) =>
+        ToCurrent(_dbContext.Listings.Where(listing => productIds.Contains(listing.ProductId)));
+
+    private static async Task<List<CurrentListingDto>> ToCurrent(IQueryable<Listing> query)
     {
-        var query = _dbContext.Listings.AsNoTracking();
-
-        if (productId is not null)
-            query = query.Where(listing => listing.ProductId == productId);
-
         // O Id (v7, em ordem de criação) desempata preços com a mesma data.
         return await query
+            .AsNoTracking()
             .Select(listing => new CurrentListingDto(
                 listing,
                 listing.Seller,

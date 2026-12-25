@@ -55,7 +55,7 @@ public class FilterComponentsUseCase : IFilterComponentsUseCase
         };
         var (totalCount, items) = await _componentRepository.GetPaginated(page, pageSize, filter);
 
-        var standaloneProductIds = await _productRepository.GetStandaloneProductIdsByComponentIds(
+        var standaloneProducts = await _productRepository.GetStandaloneProductsByComponentIds(
             items.Select(item => item.Component.Id).ToList());
 
         return new ResponseListPaginatedJson<ResponseComponentSummaryJson>
@@ -66,7 +66,7 @@ public class FilterComponentsUseCase : IFilterComponentsUseCase
             Items = items.Select(item => new ResponseComponentSummaryJson
             {
                 Id = item.Component.Id,
-                ProductId = standaloneProductIds.GetProductId(item.Component.Id),
+                ProductId = standaloneProducts.GetValueOrDefault(item.Component.Id)?.Id,
                 Sku = item.Component.Sku,
                 ComponentType = (CommunicationEnums.ComponentType)item.Component.ComponentType,
                 Brand = item.Component.Brand,

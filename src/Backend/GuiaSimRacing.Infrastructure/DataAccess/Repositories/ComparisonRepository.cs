@@ -25,9 +25,9 @@ internal sealed class ComparisonRepository : IComparisonWriteOnlyRepository, ICo
         return rows > 0;
     }
 
-    public async Task<(int TotalCount, List<Comparison> Items)> GetPaginated(int page, int pageSize, Guid? productId)
+    public async Task<(int TotalCount, List<Comparison> Items)> GetPaginated(int page, int pageSize, Guid? productId, bool onlyVisible)
     {
-        IQueryable<Comparison> query = _dbContext.Comparisons;
+        var query = onlyVisible ? Visible() : _dbContext.Comparisons;
 
         if (productId is not null)
             query = query.Where(comparison => comparison.Products.Any(comparisonProduct => comparisonProduct.ProductId == productId));
@@ -40,6 +40,9 @@ internal sealed class ComparisonRepository : IComparisonWriteOnlyRepository, ICo
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .ToListAsync();
+
+        if (onlyVisible)
+            items.ForEach(comparison => comparison.RemoveInactiveProducts());
 
         return (totalCount, items);
     }

@@ -1,4 +1,5 @@
 using Asp.Versioning;
+using GuiaSimRacing.Api.Security;
 using GuiaSimRacing.Application.UseCases.Comparisons.Create;
 using GuiaSimRacing.Application.UseCases.Comparisons.Delete;
 using GuiaSimRacing.Application.UseCases.Comparisons.GetById;
@@ -18,15 +19,16 @@ namespace GuiaSimRacing.Api.Controllers;
 public class ComparisonController : ControllerBase
 {
     /// <summary>
-    /// Lista todas as comparações para o admin, da alterada mais recentemente para a mais antiga.
+    /// Lista as comparações, da alterada mais recentemente para a mais antiga.
     /// </summary>
     /// <remarks>
-    /// Inclui rascunhos e pendentes (isPending). A paginação segue as mesmas regras da listagem de produtos.
+    /// No admin, inclui rascunhos e pendentes (isPending). Sem login, só vêm as que o site mostra. A paginação segue as mesmas regras da listagem de produtos.
     /// </remarks>
     /// <param name="page">Página atual, começando em 1.</param>
     /// <param name="pageSize">Quantidade de comparações por página (máximo 100).</param>
     /// <param name="productId">Só as comparações que têm esse produto.</param>
     [HttpGet]
+    [AllowAnonymous]
     [ProducesResponseType(typeof(ResponseListPaginatedJson<ResponseComparisonSummaryJson>), StatusCodes.Status200OK)]
     public async Task<IActionResult> GetPaginated(
         [FromServices] IGetPaginatedComparisonsUseCase useCase,
@@ -34,7 +36,7 @@ public class ComparisonController : ControllerBase
         [FromQuery] int pageSize = 10,
         [FromQuery] Guid? productId = null)
     {
-        var result = await useCase.Execute(page, pageSize, productId);
+        var result = await useCase.Execute(page, pageSize, productId, onlyVisible: User.IsAdmin() == false);
 
         return Ok(result);
     }

@@ -7,6 +7,9 @@ public class ResponseProductSummaryJson
     public Guid Id { get; set; }
     public string Sku { get; set; } = string.Empty;
     public string Name { get; set; } = string.Empty;
+
+    /// <summary>Endereço do produto no site (ex.: base-moza-r5).</summary>
+    public string Slug { get; set; } = string.Empty;
     public string Brand { get; set; } = string.Empty;
     public string Model { get; set; } = string.Empty;
     public string? Series { get; set; }

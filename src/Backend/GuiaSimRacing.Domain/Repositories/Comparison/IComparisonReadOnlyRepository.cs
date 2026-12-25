@@ -7,7 +7,8 @@ public interface IComparisonReadOnlyRepository
     /// mais antiga, com os produtos e os componentes deles, sem rastreamento. Com productId, só as
     /// que têm esse produto.
     /// </summary>
-    Task<(int TotalCount, List<Entities.Comparison> Items)> GetPaginated(int page, int pageSize, Guid? productId);
+    /// <param name="onlyVisible">true: só as visíveis no site, sem os produtos desativados.</param>
+    Task<(int TotalCount, List<Entities.Comparison> Items)> GetPaginated(int page, int pageSize, Guid? productId, bool onlyVisible);
 
     /// <summary>A comparação com os produtos e os componentes deles, sem rastreamento. Null se não existir.</summary>
     Task<Entities.Comparison?> GetById(Guid id);

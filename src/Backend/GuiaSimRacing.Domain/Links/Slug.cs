@@ -2,25 +2,25 @@ using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace GuiaSimRacing.Application.UseCases.Comparisons;
+namespace GuiaSimRacing.Domain.Links;
 
-/// <summary>Regras do endereço da comparação no site.</summary>
-public static partial class ComparisonSlug
+/// <summary>Regras do endereço das páginas do site (comparação e produto).</summary>
+public static partial class Slug
 {
     public const int MAX_LENGTH = 150;
 
     public static bool IsValid(string slug) => SlugPattern().IsMatch(slug);
 
     /// <summary>
-    /// Transforma o título em slug: "Moza R5 × R9: qual é melhor?" vira "moza-r5-r9-qual-e-melhor".
-    /// Devolve vazio se o título não tiver nenhuma letra ou número aproveitável.
+    /// Transforma o texto em slug: "Moza R5 × R9: qual é melhor?" vira "moza-r5-r9-qual-e-melhor".
+    /// Devolve vazio se o texto não tiver nenhuma letra ou número aproveitável.
     /// </summary>
-    public static string FromTitle(string title)
+    public static string From(string text)
     {
         // Separa a letra do acento (é = e + ´) para descartar só o acento.
         var withoutAccents = new StringBuilder();
 
-        foreach (var character in title.Normalize(NormalizationForm.FormD))
+        foreach (var character in text.Normalize(NormalizationForm.FormD))
         {
             if (CharUnicodeInfo.GetUnicodeCategory(character) != UnicodeCategory.NonSpacingMark)
                 withoutAccents.Append(character);

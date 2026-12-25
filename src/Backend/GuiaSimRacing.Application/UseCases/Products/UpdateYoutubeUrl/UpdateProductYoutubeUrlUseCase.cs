@@ -33,7 +33,7 @@ public class UpdateProductYoutubeUrlUseCase : IUpdateProductYoutubeUrlUseCase
         if (product.YoutubeUrl == youtubeUrl)
             return;
 
-        product.YoutubeUrl = youtubeUrl;
+        product.SetYoutubeUrl(youtubeUrl, DateTime.UtcNow);
         await _unitOfWork.Commit();
     }
 }
