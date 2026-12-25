@@ -229,6 +229,21 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
             .ToListAsync();
     }
 
+    public async Task<List<Product>> GetByComponentIds(List<Guid> componentIds, bool onlyActive = false)
+    {
+        return await _dbContext.Products
+            .AsNoTracking()
+            .Where(product =>
+                (onlyActive == false || product.IsActive) &&
+                product.Components.Any(productComponent => componentIds.Contains(productComponent.ComponentId)))
+            .Include(product => product.Components)
+                .ThenInclude(productComponent => productComponent.Component)
+            .AsSplitQuery()
+            .OrderBy(product => product.Name)
+            .ThenBy(product => product.Id)
+            .ToListAsync();
+    }
+
     public async Task<List<Guid>> GetActiveIds(List<Guid> ids)
     {
         return await _dbContext.Products

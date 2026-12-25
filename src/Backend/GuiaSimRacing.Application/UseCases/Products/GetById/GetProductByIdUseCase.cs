@@ -55,6 +55,20 @@ public class GetProductByIdUseCase : IGetProductByIdUseCase
 
         var standaloneProducts = await _productRepository.GetStandaloneProductsByComponentIds(referencedComponentIds, onlyVisible);
 
-        return product.ToResponse(compatibilities, standaloneProducts);
+        // Muitas peças só são vendidas em kits: aqui vêm os produtos em que o visitante encontra cada uma.
+        var compatibleComponentIds = compatibilities
+            .SelectMany(compatibility => new[] { compatibility.SourceId, compatibility.TargetId })
+            .Except(componentIds)
+            .ToList();
+
+        var compatibleProducts = await _productRepository.GetByComponentIds(compatibleComponentIds, onlyVisible);
+
+        var response = product.ToResponse(compatibilities, standaloneProducts);
+        response.CompatibleProducts = compatibleProducts
+            .Where(compatible => compatible.Id != product.Id)
+            .Select(compatible => compatible.ToCompatibleResponse(compatibleComponentIds))
+            .ToList();
+
+        return response;
     }
 }

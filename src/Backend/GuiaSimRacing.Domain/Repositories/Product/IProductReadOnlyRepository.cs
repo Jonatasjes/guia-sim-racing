@@ -28,6 +28,9 @@ public interface IProductReadOnlyRepository
     /// <summary>O tipo de cada produto informado. Ids que não existem ficam de fora.</summary>
     Task<Dictionary<Guid, ProductType>> GetTypesByIds(List<Guid> ids);
 
+    /// <summary>Produtos, avulsos ou kits, que contêm algum dos componentes, com os componentes deles.</summary>
+    Task<List<Entities.Product>> GetByComponentIds(List<Guid> componentIds, bool onlyActive = false);
+
     /// <summary>
     /// Para cada componente informado que também é vendido sozinho, o id e o slug do produto avulso
     /// (qualquer produto que não seja Kit). Componentes que só vêm em kits ficam de fora.

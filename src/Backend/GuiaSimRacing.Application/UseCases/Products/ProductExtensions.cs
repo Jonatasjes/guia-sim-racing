@@ -253,6 +253,19 @@ internal static class ProductExtensions
         ImageUrl = product.ResolveImageUrls().FirstOrDefault()
     };
 
+    /// <summary>Os componentes precisam estar carregados.</summary>
+    internal static ResponseCompatibleProductJson ToCompatibleResponse(this Product product, List<Guid> compatibleComponentIds)
+    {
+        var response = product.ToSummaryResponse<ResponseCompatibleProductJson>();
+
+        response.ComponentIds = product.Components
+            .Select(productComponent => productComponent.ComponentId)
+            .Where(compatibleComponentIds.Contains)
+            .ToList();
+
+        return response;
+    }
+
     private static ResponseCompatibilityJson ToResponse(this Compatibility compatibility, IReadOnlyDictionary<Guid, ProductLinkDto> standaloneProducts) => new()
     {
         Id = compatibility.Id,

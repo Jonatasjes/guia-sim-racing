@@ -40,4 +40,10 @@ public class ResponseProductJson
 
     /// <summary>Componentes que vêm no produto. Um produto avulso tem um só; um kit tem vários.</summary>
     public List<ResponseProductComponentJson> Components { get; set; } = [];
+
+    /// <summary>
+    /// Produtos que vêm com alguma peça citada nas compatibilidades. O motivo está na compatibilidade da
+    /// peça, em components.
+    /// </summary>
+    public List<ResponseCompatibleProductJson> CompatibleProducts { get; set; } = [];
 }
