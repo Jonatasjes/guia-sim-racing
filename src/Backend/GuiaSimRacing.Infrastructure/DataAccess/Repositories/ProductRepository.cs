@@ -252,19 +252,26 @@ internal sealed class ProductRepository : IProductWriteOnlyRepository, IProductR
             .ToListAsync();
     }
 
-    public async Task<List<Product>> GetLatestReviewed(int count)
+    public async Task<(int TotalCount, List<Product> Items)> GetReviewed(int page, int pageSize)
     {
-        return await _dbContext.Products
+        var query = _dbContext.Products
             .AsNoTracking()
-            .Where(product => product.IsActive && product.ReviewPublishedAt != null)
+            .Where(product => product.IsActive && product.ReviewPublishedAt != null);
+
+        var totalCount = await query.CountAsync();
+
+        var items = await query
             .Include(product => product.Components)
                 .ThenInclude(productComponent => productComponent.Component)
             .AsSplitQuery()
             .OrderByDescending(product => product.ReviewPublishedAt)
             .ThenBy(product => product.Name)
             .ThenBy(product => product.Id)
-            .Take(count)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
             .ToListAsync();
+
+        return (totalCount, items);
     }
 
     public async Task<Dictionary<ProductType, int>> CountActiveByType()

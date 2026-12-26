@@ -59,11 +59,11 @@ Todo endpoint nasce fechado e exige o token do admin. As exceções são marcada
 
 | Quem | Como se identifica | O que acessa |
 | --- | --- | --- |
-| Visitante do site (`[AllowAnonymous]`) | Não se identifica | `home`, `products`, `products/filter`, `products/{id}`, `products/slug/{slug}`, `products/{id}/comparisons`, `products/{id}/prices`, `products/{id}/prices/history`, `comparisons` e `comparisons/slug/{slug}` |
+| Visitante do site (`[AllowAnonymous]`) | Não se identifica | `home`, `products`, `products/filter`, `products/{id}`, `products/slug/{slug}`, `products/{id}/comparisons`, `products/{id}/prices`, `products/{id}/prices/history`, `comparisons`, `comparisons/slug/{slug}` e `reviews` |
 | Coleta de preços | Header `X-Api-Key` | Listar anúncios, lançar preço e registrar erro da coleta |
 | Admin | `Authorization: Bearer <token>` | Tudo |
 
-Nos endpoints do site, quem não tem login não recebe produtos desativados, anúncios inativos, preços suspeitos, erros da coleta, nem comparações em rascunho ou pendentes. Com o token do admin, os mesmos endpoints devolvem tudo.
+Nos endpoints do site, quem não tem login não recebe produtos desativados, anúncios inativos, preços suspeitos, erros da coleta, nem comparações em rascunho ou pendentes. Com o token do admin, os mesmos endpoints devolvem tudo, menos `home` e `reviews`, que são sempre iguais aos do visitante.
 
 ### Criar o usuário
 

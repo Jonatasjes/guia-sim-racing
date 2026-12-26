@@ -51,7 +51,7 @@ public interface IProductReadOnlyRepository
     /// Produtos ativados com review, do review mais novo para o mais antigo, com os componentes carregados,
     /// sem rastreamento.
     /// </summary>
-    Task<List<Entities.Product>> GetLatestReviewed(int count);
+    Task<(int TotalCount, List<Entities.Product> Items)> GetReviewed(int page, int pageSize);
 
     /// <summary>Quantos produtos ativados há de cada tipo. Tipos sem nenhum ficam de fora.</summary>
     Task<Dictionary<ProductType, int>> CountActiveByType();

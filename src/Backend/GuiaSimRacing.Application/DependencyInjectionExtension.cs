@@ -35,6 +35,7 @@ using GuiaSimRacing.Application.UseCases.Products.UpdateActive;
 using GuiaSimRacing.Application.UseCases.Products.UpdateNotes;
 using GuiaSimRacing.Application.UseCases.Products.UpdateReview;
 using GuiaSimRacing.Application.UseCases.Products.UpdateYoutubeUrl;
+using GuiaSimRacing.Application.UseCases.Reviews.GetPaginated;
 using GuiaSimRacing.Application.UseCases.Sellers.Create;
 using GuiaSimRacing.Application.UseCases.Sellers.GetAll;
 using GuiaSimRacing.Application.UseCases.Sellers.GetSoldBy;
@@ -79,6 +80,7 @@ public static class DependencyInjectionExtension
         services.AddScoped<ICreateComparisonUseCase, CreateComparisonUseCase>();
         services.AddScoped<IUpdateComparisonUseCase, UpdateComparisonUseCase>();
         services.AddScoped<IDeleteComparisonUseCase, DeleteComparisonUseCase>();
+        services.AddScoped<IGetPaginatedReviewsUseCase, GetPaginatedReviewsUseCase>();
         services.AddScoped<ICreateSellerUseCase, CreateSellerUseCase>();
         services.AddScoped<IGetAllSellersUseCase, GetAllSellersUseCase>();
         services.AddScoped<IGetSoldByNamesUseCase, GetSoldByNamesUseCase>();

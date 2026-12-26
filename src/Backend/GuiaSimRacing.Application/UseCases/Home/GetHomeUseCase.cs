@@ -38,7 +38,7 @@ public class GetHomeUseCase : IGetHomeUseCase
         var levels = await _productRepository.CountActiveByTargetLevel();
         var offers = await GetOffers();
         var (_, comparisons) = await _comparisonRepository.GetPaginated(1, COMPARISONS, productId: null, onlyVisible: true);
-        var reviewed = await _productRepository.GetLatestReviewed(REVIEWS);
+        var (_, reviewed) = await _productRepository.GetReviewed(1, REVIEWS);
 
         return new ResponseHomeJson
         {
