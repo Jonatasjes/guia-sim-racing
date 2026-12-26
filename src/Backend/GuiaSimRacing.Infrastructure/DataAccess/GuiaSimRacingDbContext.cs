@@ -16,6 +16,9 @@ internal class GuiaSimRacingDbContext : DbContext
     public DbSet<Shifter> Shifters { get; set; }
     public DbSet<Handbrake> Handbrakes { get; set; }
     public DbSet<Accessory> Accessories { get; set; }
+    public DbSet<Cockpit> Cockpits { get; set; }
+    public DbSet<Seat> Seats { get; set; }
+    public DbSet<MonitorStand> MonitorStands { get; set; }
     public DbSet<Product> Products { get; set; }
     public DbSet<ProductComponent> ProductComponents { get; set; }
     public DbSet<Compatibility> Compatibilities { get; set; }

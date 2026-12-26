@@ -57,10 +57,19 @@ internal static class CatalogValueParser
             ("Vertical/Horizontal", HandbrakeOrientation.VerticalAndHorizontal)),
         [typeof(AccessoryType)] = Map(
             ("Adaptador", AccessoryType.Adapter), ("Button box", AccessoryType.ButtonBox), ("Botão de emergência", AccessoryType.EmergencyStop),
-            ("Placa de pedais", AccessoryType.PedalPlate), ("Painel", AccessoryType.Dashboard)),
+            ("Placa de pedais", AccessoryType.PedalPlate), ("Painel", AccessoryType.Dashboard),
+            ("Suporte de câmbio", AccessoryType.ShifterMount), ("Suporte de teclado", AccessoryType.KeyboardMount),
+            ("Suporte de freio de mão", AccessoryType.HandbrakeMount), ("Suporte de banco", AccessoryType.SeatMount),
+            ("Bandeja de PC/console", AccessoryType.PcConsoleTray), ("Expansão de telas", AccessoryType.ScreenExpansion),
+            ("Suporte de fone e volante", AccessoryType.HeadsetWheelHolder), ("Porta-copo e celular", AccessoryType.CupPhoneHolder),
+            ("Porta-fios", AccessoryType.CableOrganizer), ("Tablado", AccessoryType.Deck), ("Assoalho", AccessoryType.Floor),
+            ("Upgrade de pedal", AccessoryType.PedalUpgrade), ("Suporte de base", AccessoryType.WheelBaseMount),
+            ("Suporte de celular", AccessoryType.PhoneMount), ("Trava de cadeira", AccessoryType.ChairLock),
+            ("Base de pedais", AccessoryType.PedalBase)),
         [typeof(ProductType)] = Map(
             ("Base de volante", ProductType.WheelBase), ("Volante", ProductType.SteeringWheel), ("Pedal", ProductType.Pedal),
-            ("Câmbio", ProductType.Shifter), ("Freio de mão", ProductType.Handbrake), ("Acessório", ProductType.Accessory), ("Kit", ProductType.Kit)),
+            ("Câmbio", ProductType.Shifter), ("Freio de mão", ProductType.Handbrake), ("Acessório", ProductType.Accessory), ("Kit", ProductType.Kit),
+            ("Cockpit", ProductType.Cockpit), ("Banco", ProductType.Seat), ("Suporte de monitor", ProductType.MonitorStand)),
         [typeof(TargetLevel)] = Map(
             ("Iniciante", TargetLevel.Beginner), ("Intermediário de entrada", TargetLevel.EntryIntermediate),
             ("Intermediário", TargetLevel.Intermediate), ("Avançado", TargetLevel.Advanced), ("Profissional", TargetLevel.Professional)),
@@ -71,7 +80,18 @@ internal static class CatalogValueParser
             ("Volante-Base", CompatibilityType.WheelToBase), ("Hub-Base", CompatibilityType.HubToBase), ("Aro-Hub", CompatibilityType.RimToHub),
             ("Pedal-Base", CompatibilityType.PedalToBase), ("Pedal-Pedal", CompatibilityType.PedalToPedal),
             ("Câmbio-Base", CompatibilityType.ShifterToBase), ("FreioDeMão-Base", CompatibilityType.HandbrakeToBase),
-            ("Adaptador-Base", CompatibilityType.AdapterToBase), ("Acessório-Base", CompatibilityType.AccessoryToBase)),
+            ("Adaptador-Base", CompatibilityType.AdapterToBase), ("Acessório-Base", CompatibilityType.AccessoryToBase),
+            ("Base-Cockpit", CompatibilityType.BaseToCockpit), ("Pedal-Cockpit", CompatibilityType.PedalToCockpit),
+            ("Câmbio-Cockpit", CompatibilityType.ShifterToCockpit), ("FreioDeMão-Cockpit", CompatibilityType.HandbrakeToCockpit),
+            ("Banco-Cockpit", CompatibilityType.SeatToCockpit), ("Monitor-Cockpit", CompatibilityType.MonitorStandToCockpit),
+            ("Acessório-Cockpit", CompatibilityType.AccessoryToCockpit), ("Acessório-Monitor", CompatibilityType.AccessoryToMonitorStand),
+            ("Acessório-Banco", CompatibilityType.AccessoryToSeat), ("Acessório-Pedal", CompatibilityType.AccessoryToPedal)),
+        [typeof(CockpitType)] = Map(
+            ("Suporte de volante", CockpitType.WheelStand), ("Tubular", CockpitType.Tubular),
+            ("Perfil de alumínio", CockpitType.AluminumProfile), ("Chapa de aço", CockpitType.SteelSheet)),
+        [typeof(FrameMaterial)] = Map(("Aço", FrameMaterial.Steel), ("Alumínio", FrameMaterial.Aluminum), ("Ferro", FrameMaterial.Iron)),
+        [typeof(SeatType)] = Map(("Reclinável", SeatType.Reclining), ("Fixo", SeatType.Fixed)),
+        [typeof(MonitorMountStyle)] = Map(("No cockpit", MonitorMountStyle.OnCockpit), ("De chão", MonitorMountStyle.FloorStanding)),
         [typeof(ConnectionMode)] = Map(
             ("Direto", ConnectionMode.Direct), ("ViaBase", ConnectionMode.ViaBase), ("Adaptador", ConnectionMode.Adapter), ("USB", ConnectionMode.Usb)),
     };

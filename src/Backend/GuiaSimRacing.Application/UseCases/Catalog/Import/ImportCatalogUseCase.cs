@@ -273,10 +273,12 @@ public class ImportCatalogUseCase : IImportCatalogUseCase
     private async Task ImportCompatibilities(
         CatalogSpreadsheet catalog, Dictionary<string, Component> components, List<string> errors, ResponseImportSummaryJson summary)
     {
+        // A mesma peça pode encaixar no mesmo destino de mais de um jeito: direto e por um adaptador
+        // (RequiredSKU), ou por adaptadores diferentes. Por isso o item exigido também faz parte da chave.
         var existing = (await _compatibilityReadRepository.GetAll())
-            .ToDictionary(compatibility => (compatibility.SourceId, compatibility.TargetId, compatibility.CompatibilityType));
+            .ToDictionary(compatibility => (compatibility.SourceId, compatibility.TargetId, compatibility.CompatibilityType, compatibility.RequiredId));
 
-        var imported = new HashSet<(Guid, Guid, Domain.Enums.CompatibilityType)>();
+        var imported = new HashSet<(Guid, Guid, Domain.Enums.CompatibilityType, Guid?)>();
 
         foreach (var draft in catalog.Compatibilities)
         {
@@ -287,7 +289,7 @@ public class ImportCatalogUseCase : IImportCatalogUseCase
             if (source is null || target is null || (draft.RequiredSku is not null && required is null))
                 continue;
 
-            var key = (source.Id, target.Id, draft.Entity.CompatibilityType);
+            var key = (source.Id, target.Id, draft.Entity.CompatibilityType, required?.Id);
 
             if (imported.Add(key) == false)
             {
@@ -297,7 +299,6 @@ public class ImportCatalogUseCase : IImportCatalogUseCase
 
             if (existing.TryGetValue(key, out var compatibility))
             {
-                compatibility.RequiredId = required?.Id;
                 compatibility.ConnectionMode = draft.Entity.ConnectionMode;
                 compatibility.Platforms = draft.Entity.Platforms;
                 compatibility.Notes = draft.Entity.Notes;

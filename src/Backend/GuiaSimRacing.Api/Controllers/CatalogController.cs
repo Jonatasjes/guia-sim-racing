@@ -21,7 +21,8 @@ public class CatalogController : ControllerBase
     /// </summary>
     /// <remarks>
     /// A planilha precisa ter as abas WheelBases, SteeringWheels, Pedals, Shifters, Handbrakes,
-    /// Accessories, Products, ProductComponents e Compatibility, com os cabeçalhos na linha 1.
+    /// Accessories, Cockpits, Seats, MonitorStands, Products, ProductComponents e Compatibility,
+    /// com os cabeçalhos na linha 1. As abas Cockpits, Seats e MonitorStands não têm a coluna Connection.
     /// A importação é tudo ou nada: se alguma linha tiver erro, nada é salvo e a resposta lista
     /// todos os erros com aba, linha e campo. O review (texto e vídeo) não faz parte da planilha:
     /// as colunas ReviewContent e YoutubeUrl, se existirem, são ignoradas.

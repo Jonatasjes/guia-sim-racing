@@ -8,5 +8,8 @@ public enum ProductType
     Shifter = 3,
     Handbrake = 4,
     Accessory = 5,
-    Kit = 6
+    Kit = 6,
+    Cockpit = 7,
+    Seat = 8,
+    MonitorStand = 9
 }

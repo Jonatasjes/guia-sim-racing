@@ -79,6 +79,42 @@ internal static class ComponentExtensions
             case (Accessory dst, Accessory src):
                 dst.AccessoryType = src.AccessoryType;
                 break;
+
+            case (Cockpit dst, Cockpit src):
+                dst.CockpitType = src.CockpitType;
+                dst.Foldable = src.Foldable;
+                dst.FrameMaterial = src.FrameMaterial;
+                dst.ProfileSize = src.ProfileSize;
+                dst.MaxTorqueNm = src.MaxTorqueNm;
+                dst.WheelBaseMounts = src.WheelBaseMounts;
+                dst.SeatIncluded = src.SeatIncluded;
+                dst.SeatType = src.SeatType;
+                dst.IncludesShifterMount = src.IncludesShifterMount;
+                dst.IncludesMonitorMount = src.IncludesMonitorMount;
+                dst.MaxUserWeightKg = src.MaxUserWeightKg;
+                dst.LengthCm = src.LengthCm;
+                dst.WidthCm = src.WidthCm;
+                dst.HeightCm = src.HeightCm;
+                break;
+
+            case (Seat dst, Seat src):
+                dst.SeatType = src.SeatType;
+                dst.CoverMaterial = src.CoverMaterial;
+                dst.ShellMaterial = src.ShellMaterial;
+                dst.MountTypes = src.MountTypes;
+                dst.SlidersIncluded = src.SlidersIncluded;
+                dst.SeatWidthCm = src.SeatWidthCm;
+                dst.MaxUserWeightKg = src.MaxUserWeightKg;
+                break;
+
+            case (MonitorStand dst, MonitorStand src):
+                dst.MountStyle = src.MountStyle;
+                dst.MonitorCount = src.MonitorCount;
+                dst.MaxScreenSizeInch = src.MaxScreenSizeInch;
+                dst.MaxLoadPerMonitorKg = src.MaxLoadPerMonitorKg;
+                dst.VesaPatterns = src.VesaPatterns;
+                dst.AdjustableHeight = src.AdjustableHeight;
+                break;
         }
     }
 

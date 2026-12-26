@@ -107,6 +107,51 @@ internal class AccessoryConfiguration : IEntityTypeConfiguration<Accessory>
     {
         builder.ToTable("Accessories");
 
-        builder.Property(accessory => accessory.AccessoryType).HasConversion<string>().HasMaxLength(20);
+        builder.Property(accessory => accessory.AccessoryType).HasConversion<string>().HasMaxLength(30);
+    }
+}
+
+internal class CockpitConfiguration : IEntityTypeConfiguration<Cockpit>
+{
+    public void Configure(EntityTypeBuilder<Cockpit> builder)
+    {
+        builder.ToTable("Cockpits");
+
+        builder.Property(cockpit => cockpit.CockpitType).HasConversion<string>().HasMaxLength(20);
+        builder.Property(cockpit => cockpit.FrameMaterial).HasConversion<string>().HasMaxLength(15);
+        builder.Property(cockpit => cockpit.ProfileSize).HasMaxLength(20);
+        builder.Property(cockpit => cockpit.MaxTorqueNm).HasPrecision(5, 2);
+        builder.Property(cockpit => cockpit.SeatType).HasConversion<string>().HasMaxLength(15);
+        builder.Property(cockpit => cockpit.MaxUserWeightKg).HasPrecision(5, 1);
+        builder.Property(cockpit => cockpit.LengthCm).HasPrecision(6, 1);
+        builder.Property(cockpit => cockpit.WidthCm).HasPrecision(6, 1);
+        builder.Property(cockpit => cockpit.HeightCm).HasPrecision(6, 1);
+    }
+}
+
+internal class SeatConfiguration : IEntityTypeConfiguration<Seat>
+{
+    public void Configure(EntityTypeBuilder<Seat> builder)
+    {
+        builder.ToTable("Seats");
+
+        builder.Property(seat => seat.SeatType).HasConversion<string>().HasMaxLength(15);
+        builder.Property(seat => seat.CoverMaterial).HasMaxLength(60);
+        builder.Property(seat => seat.ShellMaterial).HasMaxLength(60);
+        builder.Property(seat => seat.SeatWidthCm).HasPrecision(5, 1);
+        builder.Property(seat => seat.MaxUserWeightKg).HasPrecision(5, 1);
+    }
+}
+
+internal class MonitorStandConfiguration : IEntityTypeConfiguration<MonitorStand>
+{
+    public void Configure(EntityTypeBuilder<MonitorStand> builder)
+    {
+        builder.ToTable("MonitorStands");
+
+        builder.Property(stand => stand.MountStyle).HasConversion<string>().HasMaxLength(15);
+        builder.Property(stand => stand.MaxScreenSizeInch).HasPrecision(4, 1);
+        builder.Property(stand => stand.MaxLoadPerMonitorKg).HasPrecision(5, 1);
+        builder.Property(stand => stand.VesaPatterns).HasMaxLength(60);
     }
 }

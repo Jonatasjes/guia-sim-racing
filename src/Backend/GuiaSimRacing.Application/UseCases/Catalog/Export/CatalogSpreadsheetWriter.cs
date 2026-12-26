@@ -15,6 +15,9 @@ internal static class CatalogSpreadsheetWriter
 
     private static readonly string[] ComponentColumns = ["SKU", "Status", "Brand", "Model", "Series", "WeightKg", "Connection", "Notes", "ImageUrls"];
 
+    // Cockpits, bancos e suportes de monitor: sem a coluna Connection, como na planilha de cadastro.
+    private static readonly string[] StructureColumns = ["SKU", "Status", "Brand", "Model", "Series", "WeightKg", "Notes", "ImageUrls"];
+
     public static byte[] Write(List<Component> components, List<Product> products, List<Compatibility> compatibilities)
     {
         using var workbook = new XLWorkbook();
@@ -69,6 +72,33 @@ internal static class CatalogSpreadsheetWriter
             ["AccessoryType"],
             accessory => [CatalogValueParser.ToText(accessory.AccessoryType)]);
 
+        WriteStructures(workbook, "Cockpits", components.OfType<Cockpit>(),
+            ["CockpitType", "Foldable", "FrameMaterial", "ProfileSize", "MaxTorqueNm", "WheelBaseMounts", "SeatIncluded", "SeatType",
+                "IncludesShifterMount", "IncludesMonitorMount", "MaxUserWeightKg", "LengthCm", "WidthCm", "HeightCm"],
+            cockpit =>
+            [
+                Text(cockpit.CockpitType), YesNo(cockpit.Foldable), Text(cockpit.FrameMaterial), cockpit.ProfileSize, cockpit.MaxTorqueNm,
+                CatalogValueParser.FlagsToText(cockpit.WheelBaseMounts), YesNo(cockpit.SeatIncluded), Text(cockpit.SeatType),
+                YesNo(cockpit.IncludesShifterMount), YesNo(cockpit.IncludesMonitorMount), cockpit.MaxUserWeightKg,
+                cockpit.LengthCm, cockpit.WidthCm, cockpit.HeightCm
+            ]);
+
+        WriteStructures(workbook, "Seats", components.OfType<Seat>(),
+            ["SeatType", "CoverMaterial", "ShellMaterial", "MountTypes", "SlidersIncluded", "SeatWidthCm", "MaxUserWeightKg"],
+            seat =>
+            [
+                Text(seat.SeatType), seat.CoverMaterial, seat.ShellMaterial, CatalogValueParser.FlagsToText(seat.MountTypes),
+                YesNo(seat.SlidersIncluded), seat.SeatWidthCm, seat.MaxUserWeightKg
+            ]);
+
+        WriteStructures(workbook, "MonitorStands", components.OfType<MonitorStand>(),
+            ["MountStyle", "MonitorCount", "MaxScreenSizeInch", "MaxLoadPerMonitorKg", "VesaPatterns", "AdjustableHeight"],
+            stand =>
+            [
+                Text(stand.MountStyle), stand.MonitorCount, stand.MaxScreenSizeInch, stand.MaxLoadPerMonitorKg, stand.VesaPatterns,
+                YesNo(stand.AdjustableHeight)
+            ]);
+
         WriteSheet(workbook, "Products",
             ["SKU", "Status", "Name", "Brand", "Model", "Series", "ProductType", "Platforms", "Url", "ImageUrls", "WeightKg",
                 "Connection", "Notes", "TargetLevel", "LevelNotes"],
@@ -115,6 +145,18 @@ internal static class CatalogSpreadsheetWriter
         {
             component.Sku, CatalogValueParser.ToText(component.Status), component.Brand, component.Model, component.Series,
             component.WeightKg, CatalogValueParser.FlagsToText(component.Connection), component.Notes, Images(component.ImageUrls)
+        }.Concat(typeValues(component)).ToArray()));
+    }
+
+    /// <summary>Aba de cockpits, bancos ou suportes de monitor: as colunas comuns (sem Connection) e depois as do tipo.</summary>
+    private static void WriteStructures<T>(
+        XLWorkbook workbook, string sheetName, IEnumerable<T> components, string[] typeColumns, Func<T, object?[]> typeValues)
+        where T : Component
+    {
+        WriteSheet(workbook, sheetName, [.. StructureColumns, .. typeColumns], components.Select(component => new object?[]
+        {
+            component.Sku, CatalogValueParser.ToText(component.Status), component.Brand, component.Model, component.Series,
+            component.WeightKg, component.Notes, Images(component.ImageUrls)
         }.Concat(typeValues(component)).ToArray()));
     }
 

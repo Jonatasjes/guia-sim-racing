@@ -7,5 +7,8 @@ public enum ComponentType
     Pedal = 2,
     Shifter = 3,
     Handbrake = 4,
-    Accessory = 5
+    Accessory = 5,
+    Cockpit = 6,
+    Seat = 7,
+    MonitorStand = 8
 }

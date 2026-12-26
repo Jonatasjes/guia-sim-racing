@@ -41,6 +41,9 @@ public class ResponseComponentJson
     public ResponseShifterDetailsJson? Shifter { get; set; }
     public ResponseHandbrakeDetailsJson? Handbrake { get; set; }
     public ResponseAccessoryDetailsJson? Accessory { get; set; }
+    public ResponseCockpitDetailsJson? Cockpit { get; set; }
+    public ResponseSeatDetailsJson? Seat { get; set; }
+    public ResponseMonitorStandDetailsJson? MonitorStand { get; set; }
 
     /// <summary>Compatibilidades em que esse componente aparece, como origem ou como destino.</summary>
     public List<ResponseCompatibilityJson> Compatibilities { get; set; } = [];

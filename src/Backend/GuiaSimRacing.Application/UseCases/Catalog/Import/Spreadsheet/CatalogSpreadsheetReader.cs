@@ -18,6 +18,9 @@ internal static class CatalogSpreadsheetReader
 
     private static readonly string[] ComponentColumns = ["SKU", "Status", "Brand", "Model", "Series", "WeightKg", "Connection", "Notes"];
 
+    // Cockpits, bancos e suportes de monitor não têm conexão elétrica: as abas deles não trazem a coluna Connection.
+    private static readonly string[] StructureColumns = ["SKU", "Status", "Brand", "Model", "Series", "WeightKg", "Notes"];
+
     public static CatalogSpreadsheet Read(Stream file)
     {
         XLWorkbook workbook;
@@ -41,6 +44,9 @@ internal static class CatalogSpreadsheetReader
             ReadShifters(workbook, catalog);
             ReadHandbrakes(workbook, catalog);
             ReadAccessories(workbook, catalog);
+            ReadCockpits(workbook, catalog);
+            ReadSeats(workbook, catalog);
+            ReadMonitorStands(workbook, catalog);
             ReadProducts(workbook, catalog);
             ReadProductComponents(workbook, catalog);
             ReadCompatibility(workbook, catalog);
@@ -166,6 +172,71 @@ internal static class CatalogSpreadsheetReader
         });
     }
 
+    private static void ReadCockpits(XLWorkbook workbook, CatalogSpreadsheet catalog)
+    {
+        string[] columns = [.. StructureColumns, "CockpitType", "Foldable", "FrameMaterial", "ProfileSize", "MaxTorqueNm", "WheelBaseMounts",
+            "SeatIncluded", "SeatType", "IncludesShifterMount", "IncludesMonitorMount", "MaxUserWeightKg", "LengthCm", "WidthCm", "HeightCm"];
+
+        ReadComponents(workbook, catalog, "Cockpits", columns, row => new Cockpit
+        {
+            CockpitType = row.OptionalEnum<CockpitType>("CockpitType"),
+            Foldable = row.OptionalBool("Foldable"),
+            FrameMaterial = row.OptionalEnum<FrameMaterial>("FrameMaterial"),
+            ProfileSize = row.OptionalText("ProfileSize", 20),
+            MaxTorqueNm = row.OptionalPositiveDecimal("MaxTorqueNm"),
+            WheelBaseMounts = row.Flags<MountType>("WheelBaseMounts"),
+            SeatIncluded = row.OptionalBool("SeatIncluded"),
+            SeatType = row.OptionalEnum<SeatType>("SeatType"),
+            IncludesShifterMount = row.OptionalBool("IncludesShifterMount"),
+            IncludesMonitorMount = row.OptionalBool("IncludesMonitorMount"),
+            MaxUserWeightKg = row.OptionalPositiveDecimal("MaxUserWeightKg"),
+            LengthCm = row.OptionalPositiveDecimal("LengthCm"),
+            WidthCm = row.OptionalPositiveDecimal("WidthCm"),
+            HeightCm = row.OptionalPositiveDecimal("HeightCm")
+        });
+    }
+
+    private static void ReadSeats(XLWorkbook workbook, CatalogSpreadsheet catalog)
+    {
+        string[] columns = [.. StructureColumns, "SeatType", "CoverMaterial", "ShellMaterial", "MountTypes", "SlidersIncluded",
+            "SeatWidthCm", "MaxUserWeightKg"];
+
+        ReadComponents(workbook, catalog, "Seats", columns, row => new Seat
+        {
+            SeatType = row.OptionalEnum<SeatType>("SeatType"),
+            CoverMaterial = row.OptionalText("CoverMaterial", 60),
+            ShellMaterial = row.OptionalText("ShellMaterial", 60),
+            MountTypes = row.Flags<MountType>("MountTypes"),
+            SlidersIncluded = row.OptionalBool("SlidersIncluded"),
+            SeatWidthCm = row.OptionalPositiveDecimal("SeatWidthCm"),
+            MaxUserWeightKg = row.OptionalPositiveDecimal("MaxUserWeightKg")
+        });
+    }
+
+    private static void ReadMonitorStands(XLWorkbook workbook, CatalogSpreadsheet catalog)
+    {
+        string[] columns = [.. StructureColumns, "MountStyle", "MonitorCount", "MaxScreenSizeInch", "MaxLoadPerMonitorKg",
+            "VesaPatterns", "AdjustableHeight"];
+
+        ReadComponents(workbook, catalog, "MonitorStands", columns, row =>
+        {
+            var stand = new MonitorStand
+            {
+                MountStyle = row.OptionalEnum<MonitorMountStyle>("MountStyle"),
+                MonitorCount = row.OptionalShort("MonitorCount"),
+                MaxScreenSizeInch = row.OptionalPositiveDecimal("MaxScreenSizeInch"),
+                MaxLoadPerMonitorKg = row.OptionalPositiveDecimal("MaxLoadPerMonitorKg"),
+                VesaPatterns = row.OptionalText("VesaPatterns", 60),
+                AdjustableHeight = row.OptionalBool("AdjustableHeight")
+            };
+
+            if (stand.MonitorCount == 0)
+                row.AddError(ResourceMessagesException.CATALOG_FIELD_MUST_BE_POSITIVE, "MonitorCount");
+
+            return stand;
+        });
+    }
+
     /// <summary>Lê as colunas comuns a todos os componentes e delega as específicas para <paramref name="createComponent"/>.</summary>
     private static void ReadComponents(
         XLWorkbook workbook,
@@ -193,7 +264,7 @@ internal static class CatalogSpreadsheetReader
             component.Model = row.RequiredText("Model", MODEL_MAX_LENGTH);
             component.Series = row.OptionalText("Series", SERIES_MAX_LENGTH);
             component.WeightKg = row.OptionalPositiveDecimal("WeightKg");
-            component.Connection = row.Flags<ConnectionType>("Connection");
+            component.Connection = sheet.HasColumn("Connection") ? row.Flags<ConnectionType>("Connection") : ConnectionType.None;
             component.Notes = row.OptionalText("Notes");
 
             if (hasImageColumn)

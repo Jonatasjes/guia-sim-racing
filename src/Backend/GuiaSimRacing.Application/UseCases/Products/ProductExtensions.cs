@@ -236,6 +236,51 @@ internal static class ProductExtensions
                     AccessoryType = (CommunicationEnums.AccessoryType)accessory.AccessoryType
                 };
                 break;
+
+            case Cockpit cockpit:
+                response.Cockpit = new ResponseCockpitDetailsJson
+                {
+                    CockpitType = (CommunicationEnums.CockpitType?)cockpit.CockpitType,
+                    Foldable = cockpit.Foldable,
+                    FrameMaterial = (CommunicationEnums.FrameMaterial?)cockpit.FrameMaterial,
+                    ProfileSize = cockpit.ProfileSize,
+                    MaxTorqueNm = cockpit.MaxTorqueNm,
+                    WheelBaseMounts = cockpit.WheelBaseMounts.ToFlagList<DomainEnums.MountType, CommunicationEnums.MountType>(),
+                    SeatIncluded = cockpit.SeatIncluded,
+                    SeatType = (CommunicationEnums.SeatType?)cockpit.SeatType,
+                    IncludesShifterMount = cockpit.IncludesShifterMount,
+                    IncludesMonitorMount = cockpit.IncludesMonitorMount,
+                    MaxUserWeightKg = cockpit.MaxUserWeightKg,
+                    LengthCm = cockpit.LengthCm,
+                    WidthCm = cockpit.WidthCm,
+                    HeightCm = cockpit.HeightCm
+                };
+                break;
+
+            case Seat seat:
+                response.Seat = new ResponseSeatDetailsJson
+                {
+                    SeatType = (CommunicationEnums.SeatType?)seat.SeatType,
+                    CoverMaterial = seat.CoverMaterial,
+                    ShellMaterial = seat.ShellMaterial,
+                    MountTypes = seat.MountTypes.ToFlagList<DomainEnums.MountType, CommunicationEnums.MountType>(),
+                    SlidersIncluded = seat.SlidersIncluded,
+                    SeatWidthCm = seat.SeatWidthCm,
+                    MaxUserWeightKg = seat.MaxUserWeightKg
+                };
+                break;
+
+            case MonitorStand stand:
+                response.MonitorStand = new ResponseMonitorStandDetailsJson
+                {
+                    MountStyle = (CommunicationEnums.MonitorMountStyle?)stand.MountStyle,
+                    MonitorCount = stand.MonitorCount,
+                    MaxScreenSizeInch = stand.MaxScreenSizeInch,
+                    MaxLoadPerMonitorKg = stand.MaxLoadPerMonitorKg,
+                    VesaPatterns = stand.VesaPatterns,
+                    AdjustableHeight = stand.AdjustableHeight
+                };
+                break;
         }
 
         return response;
