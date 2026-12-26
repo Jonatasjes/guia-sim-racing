@@ -28,6 +28,7 @@ public class RequestComparisonValidatorTests
         request.Slug = null;
         request.Summary = null;
         request.Content = null;
+        request.YoutubeUrl = null;
 
         new RequestComparisonValidator().Validate(request).IsValid.ShouldBeTrue();
     }
@@ -67,6 +68,27 @@ public class RequestComparisonValidatorTests
         request.Content = content;
 
         ShouldHaveSingleError(request, ResourceMessagesException.COMPARISON_CONTENT_REQUIRED);
+    }
+
+    [Theory]
+    [InlineData("youtube.com/watch?v=dQw4w9WgXcQ")]
+    [InlineData("https://vimeo.com/123456")]
+    [InlineData("javascript:alert(1)")]
+    public void Error_WhenVideoIsNotYoutubeLink(string url)
+    {
+        var request = RequestComparisonJsonBuilder.Build();
+        request.YoutubeUrl = url;
+
+        ShouldHaveSingleError(request, ResourceMessagesException.YOUTUBE_URL_INVALID);
+    }
+
+    [Fact]
+    public void Error_WhenVideoLinkIsTooLong()
+    {
+        var request = RequestComparisonJsonBuilder.Build();
+        request.YoutubeUrl = "https://www.youtube.com/watch?v=" + new string('a', 500);
+
+        ShouldHaveSingleError(request, ResourceMessagesException.YOUTUBE_URL_MAX_LENGTH);
     }
 
     [Theory]

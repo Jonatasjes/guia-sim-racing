@@ -14,6 +14,7 @@ internal class ComparisonConfiguration : IEntityTypeConfiguration<Comparison>
         builder.HasIndex(comparison => comparison.Slug).IsUnique();
         builder.Property(comparison => comparison.Title).HasMaxLength(200);
         builder.Property(comparison => comparison.Summary).HasMaxLength(500);
+        builder.Property(comparison => comparison.YoutubeUrl).HasMaxLength(500);
         builder.Property(comparison => comparison.Status).HasConversion<string>().HasMaxLength(20);
 
         builder.HasMany(comparison => comparison.Products)

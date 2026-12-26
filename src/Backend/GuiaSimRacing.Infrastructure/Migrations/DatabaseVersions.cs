@@ -17,4 +17,5 @@ internal abstract class DatabaseVersions
     internal const int PRODUCT_IS_ACTIVE = 13;
     internal const int TABLE_USERS = 14;
     internal const int PRODUCT_SLUG_AND_REVIEW_DATE = 15;
+    internal const int COMPARISON_YOUTUBE_URL = 16;
 }

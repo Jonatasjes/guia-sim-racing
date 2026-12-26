@@ -37,6 +37,7 @@ internal static class ComparisonExtensions
         comparison.Title = request.Title.Trim();
         comparison.Summary = TrimToNull(request.Summary);
         comparison.Content = TrimToNull(request.Content);
+        comparison.YoutubeUrl = TrimToNull(request.YoutubeUrl);
         comparison.Status = (DomainEnums.ComparisonStatus)request.Status;
         comparison.UpdatedAt = DateTime.UtcNow;
         comparison.SyncProducts(request.ProductIds);
@@ -49,6 +50,7 @@ internal static class ComparisonExtensions
     {
         var response = comparison.ToSummaryResponse<ResponseComparisonJson>();
         response.Content = comparison.Content;
+        response.YoutubeUrl = comparison.YoutubeUrl;
 
         return response;
     }

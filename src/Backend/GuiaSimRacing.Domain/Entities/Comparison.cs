@@ -14,6 +14,9 @@ public class Comparison : EntityBase
 
     /// <summary>Texto da comparação, em HTML.</summary>
     public string? Content { get; set; }
+
+    /// <summary>Link do vídeo da comparação no YouTube.</summary>
+    public string? YoutubeUrl { get; set; }
     public ComparisonStatus Status { get; set; } = ComparisonStatus.Draft;
 
     /// <summary>Última vez que a comparação foi salva, em UTC.</summary>

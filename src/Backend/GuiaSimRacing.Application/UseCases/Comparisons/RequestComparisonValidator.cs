@@ -1,4 +1,5 @@
 using FluentValidation;
+using GuiaSimRacing.Application.UseCases.Products.UpdateYoutubeUrl;
 using GuiaSimRacing.Communication.Enums;
 using GuiaSimRacing.Communication.Requests;
 using GuiaSimRacing.Domain.Entities;
@@ -41,6 +42,16 @@ public class RequestComparisonValidator : AbstractValidator<RequestComparisonJso
         RuleFor(request => request.Content)
             .NotEmpty().WithMessage(ResourceMessagesException.COMPARISON_CONTENT_REQUIRED)
             .When(request => request.Status == ComparisonStatus.Published);
+
+        // Vídeo opcional, com as mesmas regras do vídeo de review do produto.
+        When(request => string.IsNullOrWhiteSpace(request.YoutubeUrl) == false, () =>
+        {
+            RuleFor(request => request.YoutubeUrl)
+                .Must(url => url!.Trim().Length <= RequestUpdateYoutubeUrlValidator.URL_MAX_LENGTH)
+                .WithMessage(ResourceMessagesException.YOUTUBE_URL_MAX_LENGTH)
+                .Must(url => RequestUpdateYoutubeUrlValidator.IsYoutubeUrl(url!.Trim()))
+                .WithMessage(ResourceMessagesException.YOUTUBE_URL_INVALID);
+        });
 
         RuleFor(request => request.Status)
             .IsInEnum().WithMessage(ResourceMessagesException.COMPARISON_STATUS_INVALID);

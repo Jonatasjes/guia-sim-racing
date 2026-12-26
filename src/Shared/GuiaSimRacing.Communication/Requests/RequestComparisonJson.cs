@@ -21,6 +21,9 @@ public class RequestComparisonJson
     /// </summary>
     public string? Content { get; set; }
 
+    /// <summary>Link do vídeo da comparação no YouTube (youtube.com ou youtu.be). Vazio ou null: sem vídeo.</summary>
+    public string? YoutubeUrl { get; set; }
+
     /// <summary>Sem valor, a comparação fica como rascunho.</summary>
     public ComparisonStatus Status { get; set; }
 
