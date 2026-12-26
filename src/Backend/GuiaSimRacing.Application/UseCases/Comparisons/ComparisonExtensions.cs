@@ -64,6 +64,7 @@ internal static class ComparisonExtensions
         Title = comparison.Title,
         Summary = comparison.Summary,
         Content = comparison.Content,
+        YoutubeUrl = comparison.YoutubeUrl,
         ProductType = (CommunicationEnums.ProductType)comparison.Products.First().Product.ProductType,
         UpdatedAt = comparison.UpdatedAt,
         Products = comparison.OrderedProducts()

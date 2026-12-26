@@ -13,6 +13,9 @@ public class ResponseComparisonPageJson
     /// <summary>Texto da comparação, em HTML.</summary>
     public string? Content { get; set; }
 
+    /// <summary>Link do vídeo da comparação no YouTube.</summary>
+    public string? YoutubeUrl { get; set; }
+
     /// <summary>Tipo dos produtos comparados (é o mesmo em todos).</summary>
     public ProductType ProductType { get; set; }
 
