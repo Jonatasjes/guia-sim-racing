@@ -24,8 +24,8 @@ public class Setup : EntityBase
     public Platform Platforms { get; set; }
 
     /// <summary>
-    /// Quantos produtos o setup tinha ao ser salvo. Excluir um produto do catálogo tira ele do setup; por este
-    /// número dá para saber que falta um.
+    /// Quantos produtos, sem os opcionais, o setup tinha ao ser salvo. Excluir um produto do catálogo tira ele do
+    /// setup; por este número dá para saber que falta um.
     /// </summary>
     public short ProductCount { get; private set; }
 
@@ -34,31 +34,53 @@ public class Setup : EntityBase
     public ICollection<SetupProduct> Products { get; set; } = [];
 
     /// <summary>
-    /// Se todos os produtos escolhidos ainda existem e estão ativados. Sem um deles, o conjunto não é mais o
-    /// que foi recomendado e sai do site até ser salvo de novo. Os produtos precisam estar carregados.
+    /// Se todos os produtos escolhidos, sem contar os opcionais, ainda existem e estão ativados. Sem um deles, o
+    /// conjunto não é mais o que foi recomendado e sai do site até ser salvo de novo. Os produtos precisam estar
+    /// carregados.
     /// </summary>
     public bool IsComplete() =>
-        ProductCount > 0 && Products.Count(setupProduct => setupProduct.Product.IsActive) == ProductCount;
+        ProductCount > 0 &&
+        Products.Count(setupProduct => setupProduct.IsOptional == false && setupProduct.Product.IsActive) == ProductCount;
 
-    /// <summary>Deixa os produtos iguais aos informados, na mesma ordem, mexendo só no que mudou.</summary>
-    public void SetProducts(List<Guid> productIds)
+    /// <summary>
+    /// Deixa os produtos iguais aos informados, na mesma ordem, mexendo só no que mudou. Um produto não pode estar
+    /// nas duas listas.
+    /// </summary>
+    public void SetProducts(List<Guid> productIds, List<(Guid ProductId, string? Note)> options)
     {
+        var items = productIds
+            .Select(id => (ProductId: id, IsOptional: false, Note: (string?)null))
+            .Concat(options.Select(option => (option.ProductId, IsOptional: true, option.Note)))
+            .ToList();
+
         foreach (var current in Products.ToList())
         {
-            if (productIds.Contains(current.ProductId) == false)
+            if (items.Any(item => item.ProductId == current.ProductId) == false)
                 Products.Remove(current);
         }
 
-        for (var index = 0; index < productIds.Count; index++)
+        for (var index = 0; index < items.Count; index++)
         {
-            var current = Products.FirstOrDefault(setupProduct => setupProduct.ProductId == productIds[index]);
+            var item = items[index];
+            var current = Products.FirstOrDefault(setupProduct => setupProduct.ProductId == item.ProductId);
 
             if (current is null)
-                Products.Add(new SetupProduct { ProductId = productIds[index], DisplayOrder = (short)index });
-            else
-                current.DisplayOrder = (short)index;
+            {
+                current = new SetupProduct { ProductId = item.ProductId };
+                Products.Add(current);
+            }
+
+            current.IsOptional = item.IsOptional;
+            current.Note = item.Note;
+            current.DisplayOrder = (short)index;
         }
 
         ProductCount = (short)productIds.Count;
+    }
+
+    /// <summary>Deixa só o que o site pode mostrar. Para setups lidos sem rastreamento.</summary>
+    public void RemoveInactiveProducts()
+    {
+        Products = Products.Where(setupProduct => setupProduct.Product.IsActive).ToList();
     }
 }

@@ -125,7 +125,8 @@ SELECT "Sku", "Name", "Slug" FROM "Products" ORDER BY "Name";
 Um setup é um conjunto de produtos escolhido no admin (`/api/v1/setups`, tabelas `Setups` e `SetupProducts`).
 
 - **Total:** não fica no banco. É a soma do melhor preço à vista de cada produto, sem frete. Se um produto está sem preço atual, o total vem `null`, para não parecer mais barato do que é.
-- **Pendente (`isPending`):** se um produto é excluído ou desativado, o setup sai do site até ser salvo de novo.
+- **Opcionais (`options`):** outra opção para uma peça ou algo para depois, com uma observação. Não entram no total e, se forem desativados, só somem do setup.
+- **Pendente (`isPending`):** se um produto (que não seja opcional) é excluído ou desativado, o setup sai do site até ser salvo de novo.
 - **Avisos (`issues`), só para o admin:** falta base, volante ou pedais; produto sem preço; peça sem compatibilidade cadastrada com a base; peça obrigatória fora do setup; plataforma não confirmada. Não bloqueiam a publicação. As regras estão em `UseCases/Setups/SetupChecker.cs`.
 
 ## Coleta automática de preços

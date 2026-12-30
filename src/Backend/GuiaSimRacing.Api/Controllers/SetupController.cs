@@ -69,7 +69,7 @@ public class SetupController : ControllerBase
     /// Cria um setup.
     /// </summary>
     /// <remarks>
-    /// A ordem de productIds é a ordem de exibição. Sem slug, ele é gerado a partir do título. A plataforma só é
+    /// A ordem de productIds é a ordem de exibição. Os opcionais (options) não entram no total. Sem slug, ele é gerado a partir do título. A plataforma só é
     /// obrigatória para publicar. Os avisos (issues) não impedem de salvar nem de publicar.
     /// </remarks>
     [HttpPost]
@@ -83,7 +83,7 @@ public class SetupController : ControllerBase
     }
 
     /// <summary>
-    /// Substitui todos os dados do setup, incluindo a lista de produtos.
+    /// Substitui todos os dados do setup, incluindo as listas de produtos e de opcionais.
     /// </summary>
     /// <remarks>
     /// Campos opcionais não enviados ficam vazios, e sem status o setup volta a ser rascunho. A exceção é o

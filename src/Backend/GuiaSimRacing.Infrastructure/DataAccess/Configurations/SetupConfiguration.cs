@@ -30,6 +30,7 @@ internal class SetupProductConfiguration : IEntityTypeConfiguration<SetupProduct
         builder.ToTable("SetupProducts");
 
         builder.HasKey(setupProduct => new { setupProduct.SetupId, setupProduct.ProductId });
+        builder.Property(setupProduct => setupProduct.Note).HasMaxLength(200);
 
         // Excluir um produto tira ele do setup, sem excluir o setup, que fica incompleto.
         builder.HasOne(setupProduct => setupProduct.Product)

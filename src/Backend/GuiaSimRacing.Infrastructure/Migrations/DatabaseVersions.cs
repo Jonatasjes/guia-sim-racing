@@ -20,4 +20,5 @@ internal abstract class DatabaseVersions
     internal const int COMPARISON_YOUTUBE_URL = 16;
     internal const int COCKPITS_SEATS_MONITOR_STANDS = 17;
     internal const int TABLE_SETUPS = 18;
+    internal const int SETUP_OPTIONAL_PRODUCTS = 19;
 }

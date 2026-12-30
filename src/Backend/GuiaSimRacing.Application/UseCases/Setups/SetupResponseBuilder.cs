@@ -66,10 +66,14 @@ public class SetupResponseBuilder
 
     private static T ToResponse<T>(Setup setup, Dictionary<Guid, ProductPricing> pricings) where T : ResponseSetupSummaryJson, new()
     {
-        var products = setup.Products
+        var items = setup.Products
             .OrderBy(setupProduct => setupProduct.DisplayOrder)
-            .Select(setupProduct => setupProduct.Product.ToCardResponse(pricings.GetValueOrDefault(setupProduct.ProductId)))
+            .Select(setupProduct => (
+                setupProduct.IsOptional,
+                setupProduct.Note,
+                Product: setupProduct.Product.ToCardResponse(pricings.GetValueOrDefault(setupProduct.ProductId))))
             .ToList();
+        var products = items.Where(item => item.IsOptional == false).Select(item => item.Product).ToList();
 
         return new T
         {
@@ -84,7 +88,11 @@ public class SetupResponseBuilder
                 ? products.Sum(product => product.BestPrice!.CashPrice)
                 : null,
             UpdatedAt = setup.UpdatedAt,
-            Products = products
+            Products = products,
+            Options = items
+                .Where(item => item.IsOptional)
+                .Select(item => new ResponseSetupOptionJson { Product = item.Product, Note = item.Note })
+                .ToList()
         };
     }
 }

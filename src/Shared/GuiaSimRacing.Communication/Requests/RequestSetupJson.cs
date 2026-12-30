@@ -26,4 +26,10 @@ public class RequestSetupJson
 
     /// <summary>Produtos do setup, na ordem de exibição. Pelo menos 1 (um kit completo já é um setup), sem repetir.</summary>
     public List<Guid> ProductIds { get; set; } = [];
+
+    /// <summary>
+    /// Outras opções ou itens para comprar depois, na ordem de exibição. Não entram no total. Um produto não pode
+    /// estar aqui e em productIds.
+    /// </summary>
+    public List<RequestSetupOptionJson> Options { get; set; } = [];
 }

@@ -18,7 +18,7 @@ public class ResponseSetupSummaryJson
     public bool IsPending { get; set; }
 
     /// <summary>
-    /// Soma do melhor preço à vista de cada produto, sem o frete. Null se algum está sem preço atual: um total
+    /// Soma do melhor preço à vista de cada produto, sem o frete e sem os opcionais. Null se algum está sem preço atual: um total
     /// parcial pareceria mais barato do que é.
     /// </summary>
     public decimal? TotalPrice { get; set; }
@@ -28,6 +28,9 @@ public class ResponseSetupSummaryJson
 
     /// <summary>Produtos do setup, na ordem de exibição, cada um com o melhor preço.</summary>
     public List<ResponseProductCardJson> Products { get; set; } = [];
+
+    /// <summary>Produtos opcionais, na ordem de exibição. Não entram no total.</summary>
+    public List<ResponseSetupOptionJson> Options { get; set; } = [];
 
     /// <summary>O que vale conferir no setup. Só para o admin; para o site vem sempre vazia.</summary>
     public List<ResponseSetupIssueJson> Issues { get; set; } = [];

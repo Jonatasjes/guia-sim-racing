@@ -1023,5 +1023,14 @@ namespace GuiaSimRacing.Exceptions {
                 return ResourceManager.GetString("SETUP_PRODUCTS_NOT_FOUND", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Os comentários dos opcionais podem ter no máximo {0} caracteres..
+        /// </summary>
+        public static string SETUP_NOTE_MAX_LENGTH {
+            get {
+                return ResourceManager.GetString("SETUP_NOTE_MAX_LENGTH", resourceCulture);
+            }
+        }
     }
 }

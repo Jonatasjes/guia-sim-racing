@@ -47,6 +47,19 @@ public class RequestSetupValidatorTests
         ErrorsOf(request).ShouldBe([ResourceMessagesException.SETUP_PRODUCTS_DUPLICATED]);
     }
 
+    [Fact]
+    public void Error_WhenOptionIsAlreadyInTheSetupOrNoteIsTooLong()
+    {
+        var request = Build();
+        request.Options = [new RequestSetupOptionJson { ProductId = request.ProductIds[0], Note = new string('a', 201) }];
+
+        ErrorsOf(request).ShouldBe(
+            [
+                ResourceMessagesException.SETUP_PRODUCTS_DUPLICATED,
+                string.Format(ResourceMessagesException.SETUP_NOTE_MAX_LENGTH, 200)
+            ]);
+    }
+
     private static List<string> ErrorsOf(RequestSetupJson request) =>
         new RequestSetupValidator().Validate(request).Errors.Select(error => error.ErrorMessage).ToList();
 

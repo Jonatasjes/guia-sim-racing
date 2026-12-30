@@ -11,6 +11,8 @@ public class RequestSetupValidator : AbstractValidator<RequestSetupJson>
     public const int TITLE_MAX_LENGTH = 200;
     public const int SUMMARY_MAX_LENGTH = 500;
 
+    public const int NOTE_MAX_LENGTH = 200;
+
     /// <summary>Folga grande para um texto longo com marcação HTML.</summary>
     public const int CONTENT_MAX_LENGTH = 100_000;
 
@@ -48,8 +50,20 @@ public class RequestSetupValidator : AbstractValidator<RequestSetupJson>
             .When(request => request.Status == SetupStatus.Published);
 
         RuleFor(request => request.ProductIds)
-            .NotEmpty().WithMessage(ResourceMessagesException.SETUP_PRODUCTS_REQUIRED)
-            .Must(ids => ids.Distinct().Count() == ids.Count)
+            .NotEmpty().WithMessage(ResourceMessagesException.SETUP_PRODUCTS_REQUIRED);
+
+        // Vale para as duas listas juntas: um produto é do setup ou é opcional.
+        RuleFor(request => request)
+            .Must(request =>
+            {
+                var ids = request.ProductIds.Concat(request.Options.Select(option => option.ProductId)).ToList();
+
+                return ids.Distinct().Count() == ids.Count;
+            })
             .WithMessage(ResourceMessagesException.SETUP_PRODUCTS_DUPLICATED);
+
+        RuleForEach(request => request.Options)
+            .Must(option => (option.Note?.Trim().Length ?? 0) <= NOTE_MAX_LENGTH)
+            .WithMessage(string.Format(ResourceMessagesException.SETUP_NOTE_MAX_LENGTH, NOTE_MAX_LENGTH));
     }
 }

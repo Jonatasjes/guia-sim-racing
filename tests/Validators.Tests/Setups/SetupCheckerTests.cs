@@ -98,6 +98,32 @@ public class SetupCheckerTests
     }
 
     [Fact]
+    public void Options_AreCheckedAgainstTheSetup_ButAreNotRequired()
+    {
+        var cockpit = new Cockpit();
+        var option = Product(cockpit);
+        var setup = Build(Platform.Pc, Product(_base, _wheel, _pedal));
+        AddOption(setup, option);
+        var priced = new HashSet<Guid> { setup.Products.First().ProductId };
+
+        // Sem preço, um opcional não é problema: ele não entra no total.
+        SetupChecker.Check(setup, [Link(_base, cockpit)], priced).ShouldBeEmpty();
+        SetupChecker.Check(setup, [], priced).ShouldHaveSingleItem().Type.ShouldBe(SetupIssueType.NotCompatible);
+
+        option.IsActive = false;
+        setup.IsComplete().ShouldBeTrue();
+    }
+
+    [Fact]
+    public void Options_DoNotFillAMissingPart()
+    {
+        var setup = Build(Platform.Pc, Product(_base, _wheel));
+        AddOption(setup, Product(_pedal));
+
+        Check(setup, Link(_pedal, _base)).ShouldHaveSingleItem().ComponentType.ShouldBe(ComponentType.Pedal);
+    }
+
+    [Fact]
     public void IsComplete_OnlyWithEveryProductActive()
     {
         var setup = Build(Platform.Pc, Product(_base), Product(_wheel));
@@ -117,12 +143,19 @@ public class SetupCheckerTests
     private static Setup Build(Platform platforms, params Product[] products)
     {
         var setup = new Setup { Platforms = platforms };
-        setup.SetProducts(products.Select(product => product.Id).ToList());
+        setup.SetProducts(products.Select(product => product.Id).ToList(), []);
 
         foreach (var setupProduct in setup.Products)
             setupProduct.Product = products.Single(product => product.Id == setupProduct.ProductId);
 
         return setup;
+    }
+
+    private static void AddOption(Setup setup, Product product)
+    {
+        var products = setup.Products.Select(item => item.ProductId).ToList();
+        setup.SetProducts(products, [(product.Id, "Outra opção")]);
+        setup.Products.Single(item => item.ProductId == product.Id).Product = product;
     }
 
     private static Product Product(params Component[] parts) => new()

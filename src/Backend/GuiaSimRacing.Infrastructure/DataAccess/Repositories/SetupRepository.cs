@@ -27,17 +27,28 @@ internal sealed class SetupRepository : ISetupWriteOnlyRepository, ISetupReadOnl
 
     public async Task<List<Setup>> GetAll(bool onlyVisible)
     {
-        return await WithProducts(onlyVisible ? Visible() : _dbContext.Setups)
+        var setups = await WithProducts(onlyVisible ? Visible() : _dbContext.Setups)
             .OrderByDescending(setup => setup.UpdatedAt)
             .ThenBy(setup => setup.Id)
             .ToListAsync();
+
+        if (onlyVisible)
+            setups.ForEach(setup => setup.RemoveInactiveProducts());
+
+        return setups;
     }
 
     public async Task<Setup?> GetById(Guid id) =>
         await WithProducts(_dbContext.Setups).SingleOrDefaultAsync(setup => setup.Id == id);
 
-    public async Task<Setup?> GetVisibleBySlug(string slug) =>
-        await WithProducts(Visible()).SingleOrDefaultAsync(setup => setup.Slug == slug);
+    public async Task<Setup?> GetVisibleBySlug(string slug)
+    {
+        var setup = await WithProducts(Visible()).SingleOrDefaultAsync(setup => setup.Slug == slug);
+
+        setup?.RemoveInactiveProducts();
+
+        return setup;
+    }
 
     public async Task<bool> ExistsBySlug(string slug, Guid? ignoredId)
     {
@@ -60,7 +71,7 @@ internal sealed class SetupRepository : ISetupWriteOnlyRepository, ISetupReadOnl
         return _dbContext.Setups.Where(setup =>
             setup.Status == SetupStatus.Published &&
             setup.ProductCount > 0 &&
-            setup.Products.Count(setupProduct => setupProduct.Product.IsActive) == setup.ProductCount);
+            setup.Products.Count(setupProduct => setupProduct.IsOptional == false && setupProduct.Product.IsActive) == setup.ProductCount);
     }
 
     // Os componentes vêm junto para a imagem do produto e para conferir as compatibilidades.

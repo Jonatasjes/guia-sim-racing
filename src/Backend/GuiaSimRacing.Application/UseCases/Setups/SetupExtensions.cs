@@ -18,9 +18,10 @@ internal static class SetupExtensions
         if (result.IsValid == false)
             throw new ErrorOnValidationException(result.Errors.Select(error => error.ErrorMessage).Distinct().ToList());
 
-        var types = await productRepository.GetTypesByIds(request.ProductIds);
+        var ids = request.ProductIds.Concat(request.Options.Select(option => option.ProductId)).ToList();
+        var types = await productRepository.GetTypesByIds(ids);
 
-        if (types.Count != request.ProductIds.Count)
+        if (types.Count != ids.Count)
             throw new ErrorOnValidationException([ResourceMessagesException.SETUP_PRODUCTS_NOT_FOUND]);
     }
 
@@ -35,7 +36,9 @@ internal static class SetupExtensions
             DomainEnums.Platform.None,
             (all, platform) => all | Enum.Parse<DomainEnums.Platform>(platform.ToString()));
         setup.UpdatedAt = DateTime.UtcNow;
-        setup.SetProducts(request.ProductIds);
+        setup.SetProducts(
+            request.ProductIds,
+            request.Options.Select(option => (option.ProductId, TrimToNull(option.Note))).ToList());
     }
 
     private static string? TrimToNull(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();

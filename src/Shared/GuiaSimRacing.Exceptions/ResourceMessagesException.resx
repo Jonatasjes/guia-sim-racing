@@ -362,4 +362,7 @@
   <data name="SETUP_PRODUCTS_NOT_FOUND" xml:space="preserve">
     <value>Um ou mais produtos do setup não foram encontrados.</value>
   </data>
+  <data name="SETUP_NOTE_MAX_LENGTH" xml:space="preserve">
+    <value>Os comentários dos opcionais podem ter no máximo {0} caracteres.</value>
+  </data>
 </root>

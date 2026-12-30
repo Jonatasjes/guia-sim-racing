@@ -18,10 +18,8 @@ public static class SetupChecker
     public static List<ResponseSetupIssueJson> Check(
         Setup setup, List<Compatibility> compatibilities, IReadOnlySet<Guid> pricedProductIds)
     {
-        var products = setup.Products
-            .OrderBy(setupProduct => setupProduct.DisplayOrder)
-            .Select(setupProduct => setupProduct.Product)
-            .ToList();
+        var items = setup.Products.OrderBy(setupProduct => setupProduct.DisplayOrder).ToList();
+        var products = items.Where(item => item.IsOptional == false).Select(item => item.Product).ToList();
         var parts = products.SelectMany(Parts).ToList();
         var issues = MissingParts(parts).ToList();
 
@@ -32,6 +30,10 @@ public static class SetupChecker
 
             issues.AddRange(CheckProduct(setup, product, parts, compatibilities));
         }
+
+        // Cada opcional é conferido com o setup, e não com os outros opcionais: ele pode ser comprado sem eles.
+        foreach (var product in items.Where(item => item.IsOptional).Select(item => item.Product))
+            issues.AddRange(CheckProduct(setup, product, parts.Union(Parts(product)).ToList(), compatibilities));
 
         return issues;
     }
