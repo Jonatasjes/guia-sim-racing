@@ -897,5 +897,131 @@ namespace GuiaSimRacing.Exceptions {
                 return ResourceManager.GetString("NEW_PASSWORD_SAME_AS_CURRENT", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Setup não encontrado..
+        /// </summary>
+        public static string SETUP_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("SETUP_NOT_FOUND", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Informe o título do setup..
+        /// </summary>
+        public static string SETUP_TITLE_REQUIRED {
+            get {
+                return ResourceManager.GetString("SETUP_TITLE_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O título do setup pode ter no máximo {0} caracteres..
+        /// </summary>
+        public static string SETUP_TITLE_MAX_LENGTH {
+            get {
+                return ResourceManager.GetString("SETUP_TITLE_MAX_LENGTH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O endereço deve ter só letras minúsculas sem acento, números e hífens (ex.: primeiro-setup)..
+        /// </summary>
+        public static string SETUP_SLUG_INVALID {
+            get {
+                return ResourceManager.GetString("SETUP_SLUG_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O endereço pode ter no máximo {0} caracteres..
+        /// </summary>
+        public static string SETUP_SLUG_MAX_LENGTH {
+            get {
+                return ResourceManager.GetString("SETUP_SLUG_MAX_LENGTH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Já existe um setup com o endereço '{0}'..
+        /// </summary>
+        public static string SETUP_SLUG_ALREADY_EXISTS {
+            get {
+                return ResourceManager.GetString("SETUP_SLUG_ALREADY_EXISTS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O resumo do setup pode ter no máximo {0} caracteres..
+        /// </summary>
+        public static string SETUP_SUMMARY_MAX_LENGTH {
+            get {
+                return ResourceManager.GetString("SETUP_SUMMARY_MAX_LENGTH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O texto do setup pode ter no máximo {0} caracteres..
+        /// </summary>
+        public static string SETUP_CONTENT_MAX_LENGTH {
+            get {
+                return ResourceManager.GetString("SETUP_CONTENT_MAX_LENGTH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O status do setup não é válido..
+        /// </summary>
+        public static string SETUP_STATUS_INVALID {
+            get {
+                return ResourceManager.GetString("SETUP_STATUS_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Uma das plataformas não é válida..
+        /// </summary>
+        public static string SETUP_PLATFORM_INVALID {
+            get {
+                return ResourceManager.GetString("SETUP_PLATFORM_INVALID", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Escolha onde o setup funciona antes de publicar..
+        /// </summary>
+        public static string SETUP_PLATFORMS_REQUIRED {
+            get {
+                return ResourceManager.GetString("SETUP_PLATFORMS_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Adicione pelo menos um produto ao setup..
+        /// </summary>
+        public static string SETUP_PRODUCTS_REQUIRED {
+            get {
+                return ResourceManager.GetString("SETUP_PRODUCTS_REQUIRED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to O mesmo produto não pode aparecer duas vezes no setup..
+        /// </summary>
+        public static string SETUP_PRODUCTS_DUPLICATED {
+            get {
+                return ResourceManager.GetString("SETUP_PRODUCTS_DUPLICATED", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Um ou mais produtos do setup não foram encontrados..
+        /// </summary>
+        public static string SETUP_PRODUCTS_NOT_FOUND {
+            get {
+                return ResourceManager.GetString("SETUP_PRODUCTS_NOT_FOUND", resourceCulture);
+            }
+        }
     }
 }

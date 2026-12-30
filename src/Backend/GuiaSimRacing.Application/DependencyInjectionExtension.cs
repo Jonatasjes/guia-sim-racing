@@ -40,6 +40,13 @@ using GuiaSimRacing.Application.UseCases.Sellers.Create;
 using GuiaSimRacing.Application.UseCases.Sellers.GetAll;
 using GuiaSimRacing.Application.UseCases.Sellers.GetSoldBy;
 using GuiaSimRacing.Application.UseCases.Sellers.Update;
+using GuiaSimRacing.Application.UseCases.Setups;
+using GuiaSimRacing.Application.UseCases.Setups.Create;
+using GuiaSimRacing.Application.UseCases.Setups.Delete;
+using GuiaSimRacing.Application.UseCases.Setups.GetAll;
+using GuiaSimRacing.Application.UseCases.Setups.GetById;
+using GuiaSimRacing.Application.UseCases.Setups.GetBySlug;
+using GuiaSimRacing.Application.UseCases.Setups.Update;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace GuiaSimRacing.Application;
@@ -80,6 +87,13 @@ public static class DependencyInjectionExtension
         services.AddScoped<ICreateComparisonUseCase, CreateComparisonUseCase>();
         services.AddScoped<IUpdateComparisonUseCase, UpdateComparisonUseCase>();
         services.AddScoped<IDeleteComparisonUseCase, DeleteComparisonUseCase>();
+        services.AddScoped<SetupResponseBuilder>();
+        services.AddScoped<IGetAllSetupsUseCase, GetAllSetupsUseCase>();
+        services.AddScoped<IGetSetupByIdUseCase, GetSetupByIdUseCase>();
+        services.AddScoped<IGetSetupBySlugUseCase, GetSetupBySlugUseCase>();
+        services.AddScoped<ICreateSetupUseCase, CreateSetupUseCase>();
+        services.AddScoped<IUpdateSetupUseCase, UpdateSetupUseCase>();
+        services.AddScoped<IDeleteSetupUseCase, DeleteSetupUseCase>();
         services.AddScoped<IGetPaginatedReviewsUseCase, GetPaginatedReviewsUseCase>();
         services.AddScoped<ICreateSellerUseCase, CreateSellerUseCase>();
         services.AddScoped<IGetAllSellersUseCase, GetAllSellersUseCase>();

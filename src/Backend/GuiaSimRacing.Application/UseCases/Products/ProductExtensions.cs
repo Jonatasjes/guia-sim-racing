@@ -374,7 +374,7 @@ internal static class ProductExtensions
     /// Na resposta viram uma lista, que é mais simples de consumir no front. A conversão é feita
     /// pelo nome, então os nomes precisam ser iguais nos dois enums.
     /// </summary>
-    private static List<TTarget> ToFlagList<TSource, TTarget>(this TSource flags)
+    internal static List<TTarget> ToFlagList<TSource, TTarget>(this TSource flags)
         where TSource : struct, Enum
         where TTarget : struct, Enum
     {

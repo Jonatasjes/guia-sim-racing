@@ -7,6 +7,7 @@ using GuiaSimRacing.Domain.Repositories.Component;
 using GuiaSimRacing.Domain.Repositories.Listing;
 using GuiaSimRacing.Domain.Repositories.Product;
 using GuiaSimRacing.Domain.Repositories.Seller;
+using GuiaSimRacing.Domain.Repositories.Setup;
 using GuiaSimRacing.Domain.Repositories.User;
 using GuiaSimRacing.Domain.Security;
 using GuiaSimRacing.Infrastructure.DataAccess.Repositories;
@@ -68,6 +69,10 @@ public static class DependencyInjectionExtension
         services.AddScoped<IComparisonWriteOnlyRepository, ComparisonRepository>();
         services.AddScoped<IComparisonReadOnlyRepository, ComparisonRepository>();
         services.AddScoped<IComparisonUpdateOnlyRepository, ComparisonRepository>();
+
+        services.AddScoped<ISetupWriteOnlyRepository, SetupRepository>();
+        services.AddScoped<ISetupReadOnlyRepository, SetupRepository>();
+        services.AddScoped<ISetupUpdateOnlyRepository, SetupRepository>();
 
         services.AddScoped<ISellerWriteOnlyRepository, SellerRepository>();
         services.AddScoped<ISellerReadOnlyRepository, SellerRepository>();

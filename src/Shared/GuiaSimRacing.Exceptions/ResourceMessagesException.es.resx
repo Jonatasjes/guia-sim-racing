@@ -320,4 +320,46 @@
   <data name="NEW_PASSWORD_SAME_AS_CURRENT" xml:space="preserve">
     <value>La nueva contraseña debe ser diferente de la actual.</value>
   </data>
+  <data name="SETUP_NOT_FOUND" xml:space="preserve">
+    <value>Setup no encontrado.</value>
+  </data>
+  <data name="SETUP_TITLE_REQUIRED" xml:space="preserve">
+    <value>Indique el título del setup.</value>
+  </data>
+  <data name="SETUP_TITLE_MAX_LENGTH" xml:space="preserve">
+    <value>El título del setup puede tener como máximo {0} caracteres.</value>
+  </data>
+  <data name="SETUP_SLUG_INVALID" xml:space="preserve">
+    <value>El slug debe tener solo letras minúsculas sin acento, números y guiones (ej.: primer-setup).</value>
+  </data>
+  <data name="SETUP_SLUG_MAX_LENGTH" xml:space="preserve">
+    <value>El slug puede tener como máximo {0} caracteres.</value>
+  </data>
+  <data name="SETUP_SLUG_ALREADY_EXISTS" xml:space="preserve">
+    <value>Ya existe un setup con el slug '{0}'.</value>
+  </data>
+  <data name="SETUP_SUMMARY_MAX_LENGTH" xml:space="preserve">
+    <value>El resumen del setup puede tener como máximo {0} caracteres.</value>
+  </data>
+  <data name="SETUP_CONTENT_MAX_LENGTH" xml:space="preserve">
+    <value>El texto del setup puede tener como máximo {0} caracteres.</value>
+  </data>
+  <data name="SETUP_STATUS_INVALID" xml:space="preserve">
+    <value>El estado del setup no es válido.</value>
+  </data>
+  <data name="SETUP_PLATFORM_INVALID" xml:space="preserve">
+    <value>Una de las plataformas no es válida.</value>
+  </data>
+  <data name="SETUP_PLATFORMS_REQUIRED" xml:space="preserve">
+    <value>Elija dónde funciona el setup antes de publicar.</value>
+  </data>
+  <data name="SETUP_PRODUCTS_REQUIRED" xml:space="preserve">
+    <value>Agregue al menos un producto al setup.</value>
+  </data>
+  <data name="SETUP_PRODUCTS_DUPLICATED" xml:space="preserve">
+    <value>El mismo producto no puede aparecer dos veces en el setup.</value>
+  </data>
+  <data name="SETUP_PRODUCTS_NOT_FOUND" xml:space="preserve">
+    <value>No se encontraron uno o más productos del setup.</value>
+  </data>
 </root>

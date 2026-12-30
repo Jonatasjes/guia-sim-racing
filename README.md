@@ -51,6 +51,8 @@ No Visual Studio, botão direito no projeto > **Gerenciar Segredos do Usuário**
 
 Use variáveis de ambiente, com valores diferentes dos locais: `Jwt__SigningKey` na API e `Collection__ApiKey` na API e no worker.
 
+Se o PostgreSQL de produção tiver o JIT ligado (padrão no Linux), acrescente `Options=-c jit=off` à connection string. As consultas de produtos juntam muitas tabelas, e o JIT leva mais tempo para compilar do que para buscar: num teste, a lista de setups caiu de 1 s para 0,04 s.
+
 ## Autenticação
 
 O admin entra com e-mail e senha em `POST /api/v1/auth/login` e recebe um JWT de 8 horas.
@@ -59,11 +61,11 @@ Todo endpoint nasce fechado e exige o token do admin. As exceções são marcada
 
 | Quem | Como se identifica | O que acessa |
 | --- | --- | --- |
-| Visitante do site (`[AllowAnonymous]`) | Não se identifica | `home`, `products`, `products/filter`, `products/{id}`, `products/slug/{slug}`, `products/{id}/comparisons`, `products/{id}/prices`, `products/{id}/prices/history`, `comparisons`, `comparisons/slug/{slug}` e `reviews` |
+| Visitante do site (`[AllowAnonymous]`) | Não se identifica | `home`, `products`, `products/filter`, `products/{id}`, `products/slug/{slug}`, `products/{id}/comparisons`, `products/{id}/prices`, `products/{id}/prices/history`, `comparisons`, `comparisons/slug/{slug}`, `setups`, `setups/slug/{slug}` e `reviews` |
 | Coleta de preços | Header `X-Api-Key` | Listar anúncios, lançar preço e registrar erro da coleta |
 | Admin | `Authorization: Bearer <token>` | Tudo |
 
-Nos endpoints do site, quem não tem login não recebe produtos desativados, anúncios inativos, preços suspeitos, erros da coleta, nem comparações em rascunho ou pendentes. Com o token do admin, os mesmos endpoints devolvem tudo, menos `home` e `reviews`, que são sempre iguais aos do visitante.
+Nos endpoints do site, quem não tem login não recebe produtos desativados, anúncios inativos, preços suspeitos, erros da coleta, nem comparações e setups em rascunho ou pendentes. Com o token do admin, os mesmos endpoints devolvem tudo, menos `home` e `reviews`, que são sempre iguais aos do visitante.
 
 ### Criar o usuário
 
@@ -117,6 +119,14 @@ Para revisar todos:
 ```sql
 SELECT "Sku", "Name", "Slug" FROM "Products" ORDER BY "Name";
 ```
+
+## Setups prontos
+
+Um setup é um conjunto de produtos escolhido no admin (`/api/v1/setups`, tabelas `Setups` e `SetupProducts`).
+
+- **Total:** não fica no banco. É a soma do melhor preço à vista de cada produto, sem frete. Se um produto está sem preço atual, o total vem `null`, para não parecer mais barato do que é.
+- **Pendente (`isPending`):** se um produto é excluído ou desativado, o setup sai do site até ser salvo de novo.
+- **Avisos (`issues`), só para o admin:** falta base, volante ou pedais; produto sem preço; peça sem compatibilidade cadastrada com a base; peça obrigatória fora do setup; plataforma não confirmada. Não bloqueiam a publicação. As regras estão em `UseCases/Setups/SetupChecker.cs`.
 
 ## Coleta automática de preços
 

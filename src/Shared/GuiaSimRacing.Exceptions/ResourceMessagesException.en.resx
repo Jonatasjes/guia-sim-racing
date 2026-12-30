@@ -320,4 +320,46 @@
   <data name="NEW_PASSWORD_SAME_AS_CURRENT" xml:space="preserve">
     <value>The new password must be different from the current one.</value>
   </data>
+  <data name="SETUP_NOT_FOUND" xml:space="preserve">
+    <value>Setup not found.</value>
+  </data>
+  <data name="SETUP_TITLE_REQUIRED" xml:space="preserve">
+    <value>Enter the setup title.</value>
+  </data>
+  <data name="SETUP_TITLE_MAX_LENGTH" xml:space="preserve">
+    <value>The setup title can have at most {0} characters.</value>
+  </data>
+  <data name="SETUP_SLUG_INVALID" xml:space="preserve">
+    <value>The slug must contain only unaccented lowercase letters, numbers and hyphens (e.g. first-setup).</value>
+  </data>
+  <data name="SETUP_SLUG_MAX_LENGTH" xml:space="preserve">
+    <value>The slug can have at most {0} characters.</value>
+  </data>
+  <data name="SETUP_SLUG_ALREADY_EXISTS" xml:space="preserve">
+    <value>A setup with the slug '{0}' already exists.</value>
+  </data>
+  <data name="SETUP_SUMMARY_MAX_LENGTH" xml:space="preserve">
+    <value>The setup summary can have at most {0} characters.</value>
+  </data>
+  <data name="SETUP_CONTENT_MAX_LENGTH" xml:space="preserve">
+    <value>The setup text can have at most {0} characters.</value>
+  </data>
+  <data name="SETUP_STATUS_INVALID" xml:space="preserve">
+    <value>The setup status is not valid.</value>
+  </data>
+  <data name="SETUP_PLATFORM_INVALID" xml:space="preserve">
+    <value>One of the platforms is not valid.</value>
+  </data>
+  <data name="SETUP_PLATFORMS_REQUIRED" xml:space="preserve">
+    <value>Choose where the setup works before publishing.</value>
+  </data>
+  <data name="SETUP_PRODUCTS_REQUIRED" xml:space="preserve">
+    <value>Add at least one product to the setup.</value>
+  </data>
+  <data name="SETUP_PRODUCTS_DUPLICATED" xml:space="preserve">
+    <value>The same product cannot appear twice in the setup.</value>
+  </data>
+  <data name="SETUP_PRODUCTS_NOT_FOUND" xml:space="preserve">
+    <value>One or more products in the setup were not found.</value>
+  </data>
 </root>

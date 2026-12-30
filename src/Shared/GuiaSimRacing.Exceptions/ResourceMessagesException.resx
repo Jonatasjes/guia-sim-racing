@@ -320,4 +320,46 @@
   <data name="NEW_PASSWORD_SAME_AS_CURRENT" xml:space="preserve">
     <value>A nova senha deve ser diferente da atual.</value>
   </data>
+  <data name="SETUP_NOT_FOUND" xml:space="preserve">
+    <value>Setup não encontrado.</value>
+  </data>
+  <data name="SETUP_TITLE_REQUIRED" xml:space="preserve">
+    <value>Informe o título do setup.</value>
+  </data>
+  <data name="SETUP_TITLE_MAX_LENGTH" xml:space="preserve">
+    <value>O título do setup pode ter no máximo {0} caracteres.</value>
+  </data>
+  <data name="SETUP_SLUG_INVALID" xml:space="preserve">
+    <value>O endereço deve ter só letras minúsculas sem acento, números e hífens (ex.: primeiro-setup).</value>
+  </data>
+  <data name="SETUP_SLUG_MAX_LENGTH" xml:space="preserve">
+    <value>O endereço pode ter no máximo {0} caracteres.</value>
+  </data>
+  <data name="SETUP_SLUG_ALREADY_EXISTS" xml:space="preserve">
+    <value>Já existe um setup com o endereço '{0}'.</value>
+  </data>
+  <data name="SETUP_SUMMARY_MAX_LENGTH" xml:space="preserve">
+    <value>O resumo do setup pode ter no máximo {0} caracteres.</value>
+  </data>
+  <data name="SETUP_CONTENT_MAX_LENGTH" xml:space="preserve">
+    <value>O texto do setup pode ter no máximo {0} caracteres.</value>
+  </data>
+  <data name="SETUP_STATUS_INVALID" xml:space="preserve">
+    <value>O status do setup não é válido.</value>
+  </data>
+  <data name="SETUP_PLATFORM_INVALID" xml:space="preserve">
+    <value>Uma das plataformas não é válida.</value>
+  </data>
+  <data name="SETUP_PLATFORMS_REQUIRED" xml:space="preserve">
+    <value>Escolha onde o setup funciona antes de publicar.</value>
+  </data>
+  <data name="SETUP_PRODUCTS_REQUIRED" xml:space="preserve">
+    <value>Adicione pelo menos um produto ao setup.</value>
+  </data>
+  <data name="SETUP_PRODUCTS_DUPLICATED" xml:space="preserve">
+    <value>O mesmo produto não pode aparecer duas vezes no setup.</value>
+  </data>
+  <data name="SETUP_PRODUCTS_NOT_FOUND" xml:space="preserve">
+    <value>Um ou mais produtos do setup não foram encontrados.</value>
+  </data>
 </root>
